@@ -10,13 +10,13 @@
 @media(prefers-reduced-motion:reduce){.att-dot::after{animation:none}}
 @media(max-width:700px){.hero .att{justify-content:flex-start;border-radius:14px}.att-sep{display:none}}
 </style>
-<div class="att-row"><a class="att" href="#news" aria-label="In the news: 938K+ views, 10.0 million combined followers, 51 countries and regions"><i class="att-dot" aria-hidden="true"></i><span><b data-to="938071" data-fmt="k">938K+</b> views</span><span class="att-sep" aria-hidden="true"></span><span><b data-to="10034727" data-fmt="m">10.0M</b> followers reached</span><span class="att-sep" aria-hidden="true"></span><span><b data-to="51">51</b> countries and regions</span><span class="att-sep" aria-hidden="true"></span><span><b data-to="20">20</b> languages</span></a></div>
+<div class="att-row"><a class="att" href="#news" aria-label="In the news: 1.0M+ views, 10.0 million combined followers, 51 countries and regions"><i class="att-dot" aria-hidden="true"></i><span><b data-to="1009766" data-fmt="k">1.0M+</b> views</span><span class="att-sep" aria-hidden="true"></span><span><b data-to="10034727" data-fmt="m">10.0M</b> followers reached</span><span class="att-sep" aria-hidden="true"></span><span><b data-to="51">51</b> countries and regions</span><span class="att-sep" aria-hidden="true"></span><span><b data-to="20">20</b> languages</span></a></div>
 <script>
 (function(){
   var a=document.querySelector('.att'); if(!a) return;
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var bs=[].slice.call(a.querySelectorAll('b[data-to]'));
-  function fmt(v,f){if(f==='k')return Math.floor(v/1000)+'K+';if(f==='m')return (v/1e6).toFixed(1)+'M';return Math.round(v)+'';}
+  function fmt(v,f){if(f==='k')return v>=1e6?(Math.floor(v/1e5)/10).toFixed(1)+'M+':Math.floor(v/1000)+'K+';if(f==='m')return (v/1e6).toFixed(1)+'M';return Math.round(v)+'';}
   var t0=null, T=1600;
   function tick(t){if(t0===null)t0=t;var u=Math.min(1,(t-t0)/T),e=1-Math.pow(1-u,3);
     bs.forEach(function(b){b.textContent=fmt(+b.getAttribute('data-to')*e,b.getAttribute('data-fmt'));});
