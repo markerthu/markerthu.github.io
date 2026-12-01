@@ -37,10 +37,7 @@ PAPER_MATCH = {
 # into TF-OPD's entry; the live profile split it back out by 2026-11-16 (TF-OPD = 1).
 # SerpAPI's cache can still show the merged 8, so until the date below no fetched
 # value raises these entries. Keys are PAPER_MATCH keys or Scholar citation ids.
-HOLD = {
-    "2610.22236": "2026-11-30",
-    "EjmzseUAAAAJ:bEWYMUwI8FkC": "2026-11-30",
-}
+HOLD = {}   # TF-OPD hold expired 2026-11-30 (re-added entry hMod-77fHWUC shows its true value)
 
 # Entries he deleted from Scholar. A SerpAPI response that still lists one is a cache
 # from before the deletion: its totals still count that entry, and the monotonic guard
