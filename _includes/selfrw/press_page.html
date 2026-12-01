@@ -285,7 +285,7 @@ Research</span><span class="pr-pm">Nov 30 &middot; 126 views</span></a></li></ul
 (function(){
   /* what people said: the second-tier cards (class t2) each show with probability P on this page load; the two halves of a
      track stay identical so the -50% loop is seamless; the loop speed follows the number of cards shown */
-  var P=0.18;
+  var P=0.7;
   [].forEach.call(document.querySelectorAll('.pr-say .pr-row'),function(row){
     var t=row.querySelector('.pr-track'); if(!t) return;
     var on={},seen={};
