@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-01",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-01T10:18:19Z",
+  "_refreshed": "2026-12-01T11:18:16Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 5222,
+  "_total": 5254,
   "_days": 30,
   "_range": "Nov. 2nd - Dec. 1st",
   "locations": [
@@ -18,15 +18,15 @@
     {
       "code": "US",
       "name": "California, US",
-      "count": 675,
+      "count": 680,
       "cx": 60.0,
       "cy": 46.9,
-      "r": 3.93
+      "r": 3.94
     },
     {
       "code": "IN",
       "name": "India",
-      "count": 338,
+      "count": 341,
       "cx": 263.6,
       "cy": 60.0,
       "r": 3.31
@@ -34,7 +34,7 @@
     {
       "code": "JP",
       "name": "Japan",
-      "count": 243,
+      "count": 245,
       "cx": 316.0,
       "cy": 48.3,
       "r": 3.08
@@ -66,10 +66,18 @@
     {
       "code": "DE",
       "name": "Germany",
-      "count": 125,
+      "count": 127,
       "cx": 190.7,
       "cy": 33.0,
       "r": 2.72
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "count": 124,
+      "cx": 176.9,
+      "cy": 30.1,
+      "r": 2.71
     },
     {
       "code": "US",
@@ -80,28 +88,20 @@
       "r": 2.71
     },
     {
+      "code": "KR",
+      "name": "South Korea",
+      "count": 123,
+      "cx": 307.5,
+      "cy": 47.3,
+      "r": 2.71
+    },
+    {
       "code": "US",
       "name": "Massachusetts, US",
       "count": 122,
       "cx": 108.5,
       "cy": 41.8,
       "r": 2.71
-    },
-    {
-      "code": "KR",
-      "name": "South Korea",
-      "count": 121,
-      "cx": 307.5,
-      "cy": 47.3,
-      "r": 2.7
-    },
-    {
-      "code": "GB",
-      "name": "United Kingdom",
-      "count": 120,
-      "cx": 176.9,
-      "cy": 30.1,
-      "r": 2.7
     },
     {
       "code": "HK",
@@ -272,19 +272,19 @@
       "r": 2.24
     },
     {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "count": 29,
+      "cx": 234.2,
+      "cy": 59.8,
+      "r": 2.24
+    },
+    {
       "code": "US",
       "name": "Minnesota, US",
       "count": 28,
       "cx": 86.3,
       "cy": 37.4,
-      "r": 2.23
-    },
-    {
-      "code": "AE",
-      "name": "United Arab Emirates",
-      "count": 27,
-      "cx": 234.2,
-      "cy": 59.8,
       "r": 2.23
     },
     {
@@ -296,6 +296,22 @@
       "r": 2.22
     },
     {
+      "code": "PL",
+      "name": "Poland",
+      "count": 24,
+      "cx": 199.5,
+      "cy": 32.3,
+      "r": 2.2
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "count": 24,
+      "cx": 216.9,
+      "cy": 45.6,
+      "r": 2.2
+    },
+    {
       "code": "FI",
       "name": "Finland",
       "count": 23,
@@ -304,19 +320,11 @@
       "r": 2.19
     },
     {
-      "code": "PL",
-      "name": "Poland",
+      "code": "SE",
+      "name": "Sweden",
       "count": 23,
-      "cx": 199.5,
-      "cy": 32.3,
-      "r": 2.19
-    },
-    {
-      "code": "TR",
-      "name": "Turkey",
-      "count": 23,
-      "cx": 216.9,
-      "cy": 45.6,
+      "cx": 196.6,
+      "cy": 21.3,
       "r": 2.19
     },
     {
@@ -330,10 +338,18 @@
     {
       "code": "IL",
       "name": "Israel",
-      "count": 20,
+      "count": 21,
       "cx": 215.1,
       "cy": 52.0,
-      "r": 2.17
+      "r": 2.18
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "count": 21,
+      "cx": 205.2,
+      "cy": 38.1,
+      "r": 2.18
     },
     {
       "code": "LK",
@@ -341,14 +357,6 @@
       "count": 20,
       "cx": 260.9,
       "cy": 76.4,
-      "r": 2.17
-    },
-    {
-      "code": "RO",
-      "name": "Romania",
-      "count": 20,
-      "cx": 205.2,
-      "cy": 38.1,
       "r": 2.17
     },
     {
@@ -374,14 +382,6 @@
       "cx": 285.9,
       "cy": 67.3,
       "r": 2.16
-    },
-    {
-      "code": "SE",
-      "name": "Sweden",
-      "count": 18,
-      "cx": 196.6,
-      "cy": 21.3,
-      "r": 2.15
     },
     {
       "code": "AT",
@@ -456,6 +456,14 @@
       "r": 2.11
     },
     {
+      "code": "BE",
+      "name": "Belgium",
+      "count": 14,
+      "cx": 184.4,
+      "cy": 33.3,
+      "r": 2.11
+    },
+    {
       "code": "US",
       "name": "Kentucky, US",
       "count": 13,
@@ -478,31 +486,23 @@
       "cx": 189.6,
       "cy": 27.7,
       "r": 2.1
-    },
-    {
-      "code": "BE",
-      "name": "Belgium",
-      "count": 12,
-      "cx": 184.4,
-      "cy": 33.3,
-      "r": 2.08
     }
   ],
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "count": 2989
+      "count": 2994
     },
     {
       "code": "IN",
       "name": "India",
-      "count": 338
+      "count": 341
     },
     {
       "code": "JP",
       "name": "Japan",
-      "count": 243
+      "count": 245
     },
     {
       "code": "SG",
@@ -517,17 +517,17 @@
     {
       "code": "DE",
       "name": "Germany",
-      "count": 125
-    },
-    {
-      "code": "KR",
-      "name": "South Korea",
-      "count": 121
+      "count": 127
     },
     {
       "code": "GB",
       "name": "United Kingdom",
-      "count": 120
+      "count": 124
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "count": 123
     },
     {
       "code": "HK",
@@ -577,7 +577,7 @@
     {
       "code": "AE",
       "name": "United Arab Emirates",
-      "count": 27
+      "count": 29
     },
     {
       "code": "CN",
@@ -585,33 +585,38 @@
       "count": 25
     },
     {
+      "code": "PL",
+      "name": "Poland",
+      "count": 24
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "count": 24
+    },
+    {
       "code": "FI",
       "name": "Finland",
       "count": 23
     },
     {
-      "code": "PL",
-      "name": "Poland",
-      "count": 23
-    },
-    {
-      "code": "TR",
-      "name": "Turkey",
+      "code": "SE",
+      "name": "Sweden",
       "count": 23
     },
     {
       "code": "IL",
       "name": "Israel",
-      "count": 20
-    },
-    {
-      "code": "LK",
-      "name": "Sri Lanka",
-      "count": 20
+      "count": 21
     },
     {
       "code": "RO",
       "name": "Romania",
+      "count": 21
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
       "count": 20
     },
     {
@@ -623,11 +628,6 @@
       "code": "VN",
       "name": "Vietnam",
       "count": 19
-    },
-    {
-      "code": "SE",
-      "name": "Sweden",
-      "count": 18
     },
     {
       "code": "AT",
@@ -650,14 +650,14 @@
       "count": 15
     },
     {
+      "code": "BE",
+      "name": "Belgium",
+      "count": 14
+    },
+    {
       "code": "DK",
       "name": "Denmark",
       "count": 13
-    },
-    {
-      "code": "BE",
-      "name": "Belgium",
-      "count": 12
     },
     {
       "code": "EG",
@@ -760,6 +760,11 @@
       "count": 4
     },
     {
+      "code": "KE",
+      "name": "Kenya",
+      "count": 4
+    },
+    {
       "code": "NO",
       "name": "Norway",
       "count": 4
@@ -797,11 +802,6 @@
     {
       "code": "HR",
       "name": "Croatia",
-      "count": 3
-    },
-    {
-      "code": "KE",
-      "name": "Kenya",
       "count": 3
     },
     {
@@ -972,7 +972,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "California",
-      "count": 675,
+      "count": 680,
       "located": true
     },
     {
@@ -1141,27 +1141,27 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 2833
+      "count": 2849
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 909
+      "count": 914
     },
     {
       "path": "/cv",
       "title": "CV — Jiajun Fan",
-      "count": 306
+      "count": 309
     },
     {
       "path": "/publications",
       "title": "Publications — Jiajun Fan",
-      "count": 279
+      "count": 281
     },
     {
       "path": "/projects",
       "title": "",
-      "count": 159
+      "count": 160
     },
     {
       "path": "/projects/self-rewriting/press",
@@ -1176,7 +1176,7 @@
     {
       "path": "/year-archive",
       "title": "Blog - Jiajun Fan",
-      "count": 93
+      "count": 94
     },
     {
       "path": "/publication/2026-11-17-Self-Rewriting",
@@ -1191,7 +1191,7 @@
     {
       "path": "/contact",
       "title": "Contact - Jiajun Fan",
-      "count": 62
+      "count": 64
     },
     {
       "path": "/projects/adrpo",
@@ -1201,11 +1201,16 @@
     {
       "path": "/projects/speechgym",
       "title": "SpeechGym — Training Voice Agents with RL | Jiajun Fan",
-      "count": 20
+      "count": 21
     },
     {
       "path": "/projects/audiorsi",
       "title": "AudioRSI — Recursively Self-Improving Audio Reasoners | Jiajun Fan",
+      "count": 19
+    },
+    {
+      "path": "/projects/procedure-aware-rl",
+      "title": "Procedure-Aware RL for Tool-Augmented LLMs | COLM 2026",
       "count": 19
     },
     {
@@ -1216,11 +1221,6 @@
     {
       "path": "/projects/tf-opd",
       "title": "TF-OPD — Training-Free On-Policy Distillation | Jiajun Fan",
-      "count": 18
-    },
-    {
-      "path": "/projects/procedure-aware-rl",
-      "title": "Procedure-Aware RL for Tool-Augmented LLMs | COLM 2026",
       "count": 18
     },
     {
@@ -1268,47 +1268,47 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 1708
+      "count": 1712
     },
     {
       "name": "www.linkedin.com",
       "id": "www.linkedin.com",
-      "count": 658
+      "count": 664
     },
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 561
+      "count": 566
     },
     {
       "name": "Google",
       "id": "Google",
-      "count": 507
+      "count": 509
     },
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 492
+      "count": 494
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
       "id": "www.jiajunfan.com/projects/self-rewriting",
-      "count": 285
+      "count": 286
     },
     {
       "name": "com.linkedin.android",
       "id": "com.linkedin.android",
-      "count": 183
+      "count": 184
     },
     {
       "name": "www.jiajunfan.com/projects",
       "id": "www.jiajunfan.com/projects",
-      "count": 145
+      "count": 146
     },
     {
       "name": "www.jiajunfan.com/publications",
       "id": "www.jiajunfan.com/publications",
-      "count": 91
+      "count": 93
     },
     {
       "name": "scholar.google.com",
@@ -1318,7 +1318,7 @@
     {
       "name": "www.jiajunfan.com/cv",
       "id": "www.jiajunfan.com/cv",
-      "count": 67
+      "count": 70
     },
     {
       "name": "www.jiajunfan.com/year-archive",
@@ -1336,13 +1336,13 @@
       "count": 45
     },
     {
-      "name": "Hacker News",
-      "id": "Hacker News",
-      "count": 24
-    },
-    {
       "name": "teams.public.onecdn.static.microsoft",
       "id": "teams.public.onecdn.static.microsoft",
+      "count": 25
+    },
+    {
+      "name": "Hacker News",
+      "id": "Hacker News",
       "count": 24
     },
     {
@@ -1395,12 +1395,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3346
+      "count": 3369
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 1596
+      "count": 1605
     },
     {
       "name": "(unknown)",
@@ -1422,22 +1422,22 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 1954
+      "count": 1968
     },
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1545
+      "count": 1552
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 961
+      "count": 965
     },
     {
       "name": "Android",
       "id": "Android",
-      "count": 609
+      "count": 616
     },
     {
       "name": "Linux",
@@ -1564,81 +1564,213 @@
     },
     {
       "day": "2026-12-01",
-      "n": 139
+      "n": 171
     }
   ],
   "periods": {
-    "today": 139,
+    "today": 171,
     "yesterday": 761,
-    "d7": 2709,
+    "d7": 2741,
     "d7_prev": 2235,
-    "d30": 5222,
+    "d30": 5254,
     "d30_prev": 852,
-    "day_frac": 0.096,
+    "day_frac": 0.138,
     "yesterday_day": "2026-11-30"
   },
-  "_last_visit": "2026-12-01 02:16",
+  "_last_visit": "2026-12-01 03:09",
   "recent": [
     {
-      "date": "2026-12-01 02:16",
-      "ts": "2026-12-01T10:16:37Z",
-      "loc": "Florida, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "402px",
+      "date": "2026-12-01 03:09",
+      "ts": "2026-12-01T11:09:44Z",
+      "loc": "United Kingdom",
+      "path": "/contact",
+      "ref": "www.jiajunfan.com/publications",
+      "browser": "Safari 18.6",
+      "system": "iOS 18.6",
+      "screen": "375px",
       "first": true
     },
     {
-      "date": "2026-12-01 02:16",
-      "ts": "2026-12-01T10:16:42Z",
-      "loc": "Florida, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "402px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 02:13",
-      "ts": "2026-12-01T10:13:44Z",
-      "loc": "California, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Safari 27.2",
-      "system": "iOS 18.7",
-      "screen": "414px",
+      "date": "2026-12-01 03:09",
+      "ts": "2026-12-01T11:09:53Z",
+      "loc": "United Kingdom",
+      "path": "/contact",
+      "ref": "www.jiajunfan.com/publications",
+      "browser": "Safari 18.6",
+      "system": "iOS 18.6",
+      "screen": "375px",
       "first": false
     },
     {
-      "date": "2026-12-01 02:12",
-      "ts": "2026-12-01T10:12:33Z",
-      "loc": "India",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 158",
-      "system": "Android 10",
-      "screen": "1205px",
+      "date": "2026-12-01 03:08",
+      "ts": "2026-12-01T11:08:20Z",
+      "loc": "United Kingdom",
+      "path": "/publications",
+      "ref": "www.jiajunfan.com/cv",
+      "browser": "Safari 18.6",
+      "system": "iOS 18.6",
+      "screen": "375px",
       "first": true
     },
     {
-      "date": "2026-12-01 02:11",
-      "ts": "2026-12-01T10:11:27Z",
-      "loc": "Germany",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Safari 26.6",
-      "system": "macOS 10.15",
-      "screen": "2048px",
+      "date": "2026-12-01 03:07",
+      "ts": "2026-12-01T11:07:52Z",
+      "loc": "United Kingdom",
+      "path": "/",
+      "ref": "t.co",
+      "browser": "Safari 18.6",
+      "system": "iOS 18.6",
+      "screen": "375px",
       "first": true
     },
     {
-      "date": "2026-12-01 02:10",
-      "ts": "2026-12-01T10:10:31Z",
+      "date": "2026-12-01 03:07",
+      "ts": "2026-12-01T11:07:56Z",
       "loc": "United Kingdom",
       "path": "/cv",
+      "ref": "www.jiajunfan.com",
+      "browser": "Safari 18.6",
+      "system": "iOS 18.6",
+      "screen": "375px",
+      "first": true
+    },
+    {
+      "date": "2026-12-01 03:06",
+      "ts": "2026-12-01T11:06:29Z",
+      "loc": "Vietnam",
+      "path": "/projects/self-rewriting",
+      "ref": "www.linkedin.com",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1920px",
+      "first": false
+    },
+    {
+      "date": "2026-12-01 03:04",
+      "ts": "2026-12-01T11:04:13Z",
+      "loc": "Japan",
+      "path": "/projects/self-rewriting",
+      "ref": "www.linkedin.com",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
+    {
+      "date": "2026-12-01 03:04",
+      "ts": "2026-12-01T11:04:17Z",
+      "loc": "Japan",
+      "path": "/projects/self-rewriting",
+      "ref": "www.linkedin.com",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": false
+    },
+    {
+      "date": "2026-12-01 03:04",
+      "ts": "2026-12-01T11:04:51Z",
+      "loc": "Sweden",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Safari 27.2",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
+    {
+      "date": "2026-12-01 03:03",
+      "ts": "2026-12-01T11:03:05Z",
+      "loc": "Sweden",
+      "path": "/cv",
+      "ref": "www.jiajunfan.com/year-archive",
+      "browser": "Chrome 158",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": false
+    },
+    {
+      "date": "2026-12-01 03:03",
+      "ts": "2026-12-01T11:03:08Z",
+      "loc": "Sweden",
+      "path": "/contact",
+      "ref": "www.jiajunfan.com/cv",
+      "browser": "Chrome 158",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": true
+    },
+    {
+      "date": "2026-12-01 03:03",
+      "ts": "2026-12-01T11:03:11Z",
+      "loc": "Sweden",
+      "path": "/publications",
+      "ref": "www.jiajunfan.com/contact",
+      "browser": "Chrome 158",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": false
+    },
+    {
+      "date": "2026-12-01 03:03",
+      "ts": "2026-12-01T11:03:13Z",
+      "loc": "Sweden",
+      "path": "/projects",
+      "ref": "www.jiajunfan.com/publications",
+      "browser": "Chrome 158",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": false
+    },
+    {
+      "date": "2026-12-01 03:03",
+      "ts": "2026-12-01T11:03:17Z",
+      "loc": "Sweden",
+      "path": "/year-archive",
+      "ref": "www.jiajunfan.com/projects",
+      "browser": "Chrome 158",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": false
+    },
+    {
+      "date": "2026-12-01 03:03",
+      "ts": "2026-12-01T11:03:46Z",
+      "loc": "Sweden",
+      "path": "/publications",
+      "ref": "www.jiajunfan.com/year-archive",
+      "browser": "Chrome 158",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": false
+    },
+    {
+      "date": "2026-12-01 03:03",
+      "ts": "2026-12-01T11:03:49Z",
+      "loc": "Sweden",
+      "path": "/projects",
+      "ref": "www.jiajunfan.com/publications",
+      "browser": "Chrome 158",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": false
+    },
+    {
+      "date": "2026-12-01 03:02",
+      "ts": "2026-12-01T11:02:54Z",
+      "loc": "Sweden",
+      "path": "/publications",
+      "ref": "www.jiajunfan.com/cv",
+      "browser": "Chrome 158",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": true
+    },
+    {
+      "date": "2026-12-01 03:02",
+      "ts": "2026-12-01T11:02:56Z",
+      "loc": "Sweden",
+      "path": "/projects",
       "ref": "www.jiajunfan.com/publications",
       "browser": "Chrome 158",
       "system": "Android 10",
@@ -1646,270 +1778,138 @@
       "first": true
     },
     {
-      "date": "2026-12-01 02:10",
-      "ts": "2026-12-01T10:10:50Z",
-      "loc": "United Kingdom",
-      "path": "/",
-      "ref": "",
+      "date": "2026-12-01 03:02",
+      "ts": "2026-12-01T11:02:59Z",
+      "loc": "Sweden",
+      "path": "/year-archive",
+      "ref": "www.jiajunfan.com/projects",
       "browser": "Chrome 158",
       "system": "Android 10",
       "screen": "412px",
       "first": true
     },
     {
-      "date": "2026-12-01 02:09",
-      "ts": "2026-12-01T10:09:47Z",
-      "loc": "United Kingdom",
-      "path": "/projects/self-rewriting",
-      "ref": "",
+      "date": "2026-12-01 03:01",
+      "ts": "2026-12-01T11:01:11Z",
+      "loc": "Illinois, US",
+      "path": "/",
+      "ref": "www.jiajunfan.com/projects/self-rewriting",
       "browser": "Chrome 158",
-      "system": "Android 10",
-      "screen": "412px",
+      "system": "macOS 10.15",
+      "screen": "1512px",
       "first": false
     },
     {
-      "date": "2026-12-01 02:09",
-      "ts": "2026-12-01T10:09:57Z",
-      "loc": "United Kingdom",
-      "path": "/publications",
+      "date": "2026-12-01 03:01",
+      "ts": "2026-12-01T11:01:13Z",
+      "loc": "Illinois, US",
+      "path": "/visitors",
+      "ref": "www.jiajunfan.com",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": false
+    },
+    {
+      "date": "2026-12-01 03:01",
+      "ts": "2026-12-01T11:01:24Z",
+      "loc": "Illinois, US",
+      "path": "/",
       "ref": "www.jiajunfan.com/projects/self-rewriting",
       "browser": "Chrome 158",
-      "system": "Android 10",
-      "screen": "412px",
-      "first": true
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": false
     },
     {
-      "date": "2026-12-01 02:07",
-      "ts": "2026-12-01T10:07:34Z",
-      "loc": "Ireland",
+      "date": "2026-12-01 03:01",
+      "ts": "2026-12-01T11:01:29Z",
+      "loc": "Illinois, US",
+      "path": "/projects/self-rewriting",
+      "ref": "www.jiajunfan.com",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": false
+    },
+    {
+      "date": "2026-12-01 02:58",
+      "ts": "2026-12-01T10:58:54Z",
+      "loc": "India",
       "path": "/projects/self-rewriting",
       "ref": "www.linkedin.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1536px",
+      "browser": "Chrome 156",
+      "system": "Android 10",
+      "screen": "384px",
       "first": true
     },
     {
-      "date": "2026-12-01 02:06",
-      "ts": "2026-12-01T10:06:07Z",
-      "loc": "Virginia, US",
+      "date": "2026-12-01 02:57",
+      "ts": "2026-12-01T10:57:40Z",
+      "loc": "Germany",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "393px",
+      "first": true
+    },
+    {
+      "date": "2026-12-01 02:56",
+      "ts": "2026-12-01T10:56:11Z",
+      "loc": "United Arab Emirates",
+      "path": "/",
+      "ref": "www.jiajunfan.com/projects/self-rewriting",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1710px",
+      "first": true
+    },
+    {
+      "date": "2026-12-01 02:56",
+      "ts": "2026-12-01T10:56:47Z",
+      "loc": "Germany",
       "path": "/projects/self-rewriting",
       "ref": "www.linkedin.com",
       "browser": "Safari 11.0",
       "system": "iOS 18.7",
-      "screen": "402px",
+      "screen": "393px",
       "first": true
     },
     {
-      "date": "2026-12-01 02:06",
-      "ts": "2026-12-01T10:06:17Z",
-      "loc": "Virginia, US",
+      "date": "2026-12-01 02:55",
+      "ts": "2026-12-01T10:55:37Z",
+      "loc": "United Arab Emirates",
       "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Safari 18.6",
+      "ref": "www.oreilly.com",
+      "browser": "Chrome 158",
       "system": "macOS 10.15",
-      "screen": "1728px",
+      "screen": "1710px",
       "first": true
     },
     {
-      "date": "2026-12-01 02:05",
-      "ts": "2026-12-01T10:05:15Z",
-      "loc": "United Kingdom",
+      "date": "2026-12-01 02:55",
+      "ts": "2026-12-01T10:55:41Z",
+      "loc": "Illinois, US",
       "path": "/projects/self-rewriting",
-      "ref": "",
+      "ref": "www.jiajunfan.com",
       "browser": "Chrome 158",
-      "system": "Android 10",
-      "screen": "412px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 02:02",
-      "ts": "2026-12-01T10:02:17Z",
-      "loc": "Belgium",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Firefox 160",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 02:02",
-      "ts": "2026-12-01T10:02:58Z",
-      "loc": "Japan",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 158",
-      "system": "Android 10",
-      "screen": "427px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:58",
-      "ts": "2026-12-01T09:58:50Z",
-      "loc": "Bangladesh",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 134",
-      "system": "Android 10",
-      "screen": "360px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:57",
-      "ts": "2026-12-01T09:57:28Z",
-      "loc": "Ireland",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Firefox 156",
       "system": "macOS 10.15",
       "screen": "1512px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:57",
-      "ts": "2026-12-01T09:57:39Z",
-      "loc": "Singapore",
-      "path": "/",
-      "ref": "www.jiajunfan.com/projects/self-rewriting",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1440px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:56",
-      "ts": "2026-12-01T09:56:09Z",
-      "loc": "Singapore",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1440px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:56",
-      "ts": "2026-12-01T09:56:36Z",
-      "loc": "Switzerland",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Safari 17.6",
-      "system": "macOS 10.15",
-      "screen": "2560px",
       "first": false
     },
     {
-      "date": "2026-12-01 01:55",
-      "ts": "2026-12-01T09:55:12Z",
-      "loc": "Spain",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
+      "date": "2026-12-01 02:54",
+      "ts": "2026-12-01T10:54:16Z",
+      "loc": "California, US",
+      "path": "/projects/procedure-aware-rl",
+      "ref": "www.jiajunfan.com",
       "browser": "Chrome 158",
       "system": "macOS 10.15",
       "screen": "1470px",
       "first": true
-    },
-    {
-      "date": "2026-12-01 01:53",
-      "ts": "2026-12-01T09:53:06Z",
-      "loc": "Japan",
-      "path": "/projects/self-rewriting",
-      "ref": "Google",
-      "browser": "Chrome 141",
-      "system": "Linux",
-      "screen": "2560px",
-      "first": false
-    },
-    {
-      "date": "2026-12-01 01:53",
-      "ts": "2026-12-01T09:53:09Z",
-      "loc": "Japan",
-      "path": "/",
-      "ref": "www.jiajunfan.com/projects/self-rewriting",
-      "browser": "Chrome 141",
-      "system": "Linux",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:53",
-      "ts": "2026-12-01T09:53:20Z",
-      "loc": "Japan",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 141",
-      "system": "Linux",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:52",
-      "ts": "2026-12-01T09:52:03Z",
-      "loc": "South Korea",
-      "path": "/",
-      "ref": "t.co",
-      "browser": "Safari 18.5",
-      "system": "iOS 18.5",
-      "screen": "430px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:52",
-      "ts": "2026-12-01T09:52:04Z",
-      "loc": "Poland",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Safari 26.6",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:52",
-      "ts": "2026-12-01T09:52:18Z",
-      "loc": "Poland",
-      "path": "/publications",
-      "ref": "www.jiajunfan.com/projects/self-rewriting",
-      "browser": "Safari 26.6",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:52",
-      "ts": "2026-12-01T09:52:19Z",
-      "loc": "South Korea",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 18.5",
-      "system": "iOS 18.5",
-      "screen": "430px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:51",
-      "ts": "2026-12-01T09:51:13Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "t.co",
-      "browser": "",
-      "system": "iOS 27.2",
-      "screen": "420px",
-      "first": true
-    },
-    {
-      "date": "2026-12-01 01:51",
-      "ts": "2026-12-01T09:51:22Z",
-      "loc": "Illinois, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "",
-      "system": "iOS 27.2",
-      "screen": "420px",
-      "first": true
     }
   ],
-  "_recent_total": 11889,
+  "_recent_total": 11939,
   "_recent_shown": 30
 }
