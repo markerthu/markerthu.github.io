@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-03",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-03T17:18:16Z",
+  "_refreshed": "2026-12-03T18:18:58Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6357,
+  "_total": 6359,
   "_days": 30,
   "_range": "Nov. 4th - Dec. 3rd",
   "locations": [
@@ -18,7 +18,7 @@
     {
       "code": "US",
       "name": "California, US",
-      "count": 793,
+      "count": 794,
       "cx": 60.0,
       "cy": 46.9,
       "r": 4.04
@@ -201,19 +201,19 @@
     },
     {
       "code": "US",
+      "name": "Maryland, US",
+      "count": 53,
+      "cx": 103.3,
+      "cy": 45.1,
+      "r": 2.38
+    },
+    {
+      "code": "US",
       "name": "Michigan, US",
       "count": 53,
       "cx": 93.6,
       "cy": 38.6,
       "r": 2.38
-    },
-    {
-      "code": "US",
-      "name": "Maryland, US",
-      "count": 52,
-      "cx": 103.3,
-      "cy": 45.1,
-      "r": 2.37
     },
     {
       "code": "NL",
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3482
+      "count": 3484
     },
     {
       "code": "IN",
@@ -1002,7 +1002,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "California",
-      "count": 793,
+      "count": 794,
       "located": true
     },
     {
@@ -1078,15 +1078,15 @@
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Michigan",
+      "name": "Maryland",
       "count": 53,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Maryland",
-      "count": 52,
+      "name": "Michigan",
+      "count": 53,
       "located": true
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3424
+      "count": 3425
     },
     {
       "path": "/",
@@ -1196,7 +1196,7 @@
     {
       "path": "/projects/self-rewriting/press",
       "title": "In the news: Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 116
+      "count": 117
     },
     {
       "path": "/projects/self-upgrading",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2027
+      "count": 2029
     },
     {
       "name": "www.linkedin.com",
@@ -1430,7 +1430,7 @@
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2011
+      "count": 2013
     },
     {
       "name": "(unknown)",
@@ -1452,12 +1452,12 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2285
+      "count": 2286
     },
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1901
+      "count": 1902
     },
     {
       "name": "Windows",
@@ -1594,21 +1594,43 @@
     },
     {
       "day": "2026-12-03",
-      "n": 68
+      "n": 70
     }
   ],
   "periods": {
-    "today": 68,
+    "today": 70,
     "yesterday": 285,
-    "d7": 3353,
+    "d7": 3355,
     "d7_prev": 2326,
-    "d30": 6357,
+    "d30": 6359,
     "d30_prev": 853,
-    "day_frac": 0.388,
+    "day_frac": 0.429,
     "yesterday_day": "2026-12-02"
   },
-  "_last_visit": "2026-12-03 09:13",
+  "_last_visit": "2026-12-03 10:17",
   "recent": [
+    {
+      "date": "2026-12-03 10:17",
+      "ts": "2026-12-03T18:17:13Z",
+      "loc": "California, US",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Safari 26.5",
+      "system": "iOS 18.7",
+      "screen": "428px",
+      "first": true
+    },
+    {
+      "date": "2026-12-03 09:26",
+      "ts": "2026-12-03T17:26:35Z",
+      "loc": "Maryland, US",
+      "path": "/projects/self-rewriting/press",
+      "ref": "",
+      "browser": "Safari 26.6",
+      "system": "macOS 10.15",
+      "screen": "1728px",
+      "first": true
+    },
     {
       "date": "2026-12-03 09:13",
       "ts": "2026-12-03T17:13:45Z",
@@ -1916,30 +1938,8 @@
       "system": "Windows 10",
       "screen": "1800px",
       "first": true
-    },
-    {
-      "date": "2026-12-03 05:04",
-      "ts": "2026-12-03T13:04:34Z",
-      "loc": "Germany",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "2048px",
-      "first": false
-    },
-    {
-      "date": "2026-12-03 04:55",
-      "ts": "2026-12-03T12:55:37Z",
-      "loc": "Texas, US",
-      "path": "/projects/self-rewriting",
-      "ref": "com.linkedin.android",
-      "browser": "Chrome 158",
-      "system": "Android 10",
-      "screen": "412px",
-      "first": true
     }
   ],
-  "_recent_total": 13492,
+  "_recent_total": 13494,
   "_recent_shown": 30
 }
