@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-04",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-04T23:18:26Z",
+  "_refreshed": "2026-12-05T00:14:19Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6628,
+  "_total": 6630,
   "_days": 30,
   "_range": "Nov. 5th - Dec. 4th",
   "locations": [
@@ -18,7 +18,7 @@
     {
       "code": "US",
       "name": "California, US",
-      "count": 832,
+      "count": 833,
       "cx": 60.0,
       "cy": 46.9,
       "r": 4.02
@@ -121,18 +121,18 @@
     },
     {
       "code": "US",
-      "name": "New Jersey, US",
-      "count": 122,
-      "cx": 105.3,
-      "cy": 43.8,
+      "name": "Texas, US",
+      "count": 123,
+      "cx": 81.4,
+      "cy": 52.8,
       "r": 2.65
     },
     {
       "code": "US",
-      "name": "Texas, US",
+      "name": "New Jersey, US",
       "count": 122,
-      "cx": 81.4,
-      "cy": 52.8,
+      "cx": 105.3,
+      "cy": 43.8,
       "r": 2.65
     },
     {
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3653
+      "count": 3655
     },
     {
       "code": "IN",
@@ -1002,7 +1002,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "California",
-      "count": 832,
+      "count": 833,
       "located": true
     },
     {
@@ -1036,14 +1036,14 @@
     {
       "country": "US",
       "country_name": "United States",
-      "name": "New Jersey",
-      "count": 122,
+      "name": "Texas",
+      "count": 123,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Texas",
+      "name": "New Jersey",
       "count": 122,
       "located": true
     },
@@ -1171,12 +1171,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3551
+      "count": 3552
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1207
+      "count": 1208
     },
     {
       "path": "/cv",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 718
+      "count": 719
     },
     {
       "name": "t.co",
@@ -1338,7 +1338,7 @@
     {
       "name": "www.jiajunfan.com/publications",
       "id": "www.jiajunfan.com/publications",
-      "count": 114
+      "count": 115
     },
     {
       "name": "scholar.google.com",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4195
+      "count": 4197
     },
     {
       "name": "Safari",
@@ -1452,7 +1452,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2401
+      "count": 2403
     },
     {
       "name": "iOS",
@@ -1594,21 +1594,43 @@
     },
     {
       "day": "2026-12-04",
-      "n": 104
+      "n": 106
     }
   ],
   "periods": {
-    "today": 104,
+    "today": 106,
     "yesterday": 257,
-    "d7": 3377,
+    "d7": 3379,
     "d7_prev": 2270,
-    "d30": 6628,
+    "d30": 6630,
     "d30_prev": 849,
-    "day_frac": 0.637,
+    "day_frac": 0.676,
     "yesterday_day": "2026-12-03"
   },
-  "_last_visit": "2026-12-04 15:12",
+  "_last_visit": "2026-12-04 15:45",
   "recent": [
+    {
+      "date": "2026-12-04 15:45",
+      "ts": "2026-12-04T23:45:47Z",
+      "loc": "California, US",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
+    {
+      "date": "2026-12-04 15:32",
+      "ts": "2026-12-04T23:32:10Z",
+      "loc": "Texas, US",
+      "path": "/projects/self-rewriting",
+      "ref": "www.jiajunfan.com/publications",
+      "browser": "Chrome 156",
+      "system": "macOS 10.15",
+      "screen": "1440px",
+      "first": true
+    },
     {
       "date": "2026-12-04 15:12",
       "ts": "2026-12-04T23:12:39Z",
@@ -1916,30 +1938,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": false
-    },
-    {
-      "date": "2026-12-04 11:44",
-      "ts": "2026-12-04T19:44:39Z",
-      "loc": "Illinois, US",
-      "path": "/projects/self-upgrading",
-      "ref": "Google",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
-    },
-    {
-      "date": "2026-12-04 11:40",
-      "ts": "2026-12-04T19:40:56Z",
-      "loc": "Illinois, US",
-      "path": "/projects/self-rewriting",
-      "ref": "Google",
-      "browser": "Chrome 157",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": true
     }
   ],
-  "_recent_total": 13870,
+  "_recent_total": 13872,
   "_recent_shown": 30
 }
