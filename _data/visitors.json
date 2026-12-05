@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-05",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-05T08:18:05Z",
+  "_refreshed": "2026-12-05T08:30:36Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6673,
+  "_total": 6675,
   "_days": 30,
   "_range": "Nov. 6th - Dec. 5th",
   "locations": [
@@ -34,7 +34,7 @@
     {
       "code": "JP",
       "name": "Japan",
-      "count": 289,
+      "count": 291,
       "cx": 316.0,
       "cy": 48.3,
       "r": 3.12
@@ -502,7 +502,7 @@
     {
       "code": "JP",
       "name": "Japan",
-      "count": 289
+      "count": 291
     },
     {
       "code": "SG",
@@ -1171,12 +1171,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3570
+      "count": 3571
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1215
+      "count": 1216
     },
     {
       "path": "/cv",
@@ -1318,7 +1318,7 @@
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 539
+      "count": 540
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
@@ -1343,7 +1343,7 @@
     {
       "name": "scholar.google.com",
       "id": "scholar.google.com",
-      "count": 110
+      "count": 111
     },
     {
       "name": "www.jiajunfan.com/cv",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4216
+      "count": 4218
     },
     {
       "name": "Safari",
@@ -1452,7 +1452,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2408
+      "count": 2410
     },
     {
       "name": "iOS",
@@ -1594,21 +1594,43 @@
     },
     {
       "day": "2026-12-05",
-      "n": 1
+      "n": 3
     }
   ],
   "periods": {
-    "today": 1,
+    "today": 3,
     "yesterday": 161,
-    "d7": 3089,
+    "d7": 3091,
     "d7_prev": 2303,
-    "d30": 6673,
+    "d30": 6675,
     "d30_prev": 830,
-    "day_frac": 0.012,
+    "day_frac": 0.021,
     "yesterday_day": "2026-12-04"
   },
-  "_last_visit": "2026-12-05 00:10",
+  "_last_visit": "2026-12-05 00:21",
   "recent": [
+    {
+      "date": "2026-12-05 00:21",
+      "ts": "2026-12-05T08:21:26Z",
+      "loc": "Japan",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "Chrome 156",
+      "system": "macOS 10.15",
+      "screen": "1470px",
+      "first": true
+    },
+    {
+      "date": "2026-12-05 00:21",
+      "ts": "2026-12-05T08:21:50Z",
+      "loc": "Japan",
+      "path": "/",
+      "ref": "scholar.google.com",
+      "browser": "Chrome 156",
+      "system": "macOS 10.15",
+      "screen": "1470px",
+      "first": true
+    },
     {
       "date": "2026-12-05 00:10",
       "ts": "2026-12-05T08:10:54Z",
@@ -1916,30 +1938,8 @@
       "system": "iOS 18.7",
       "screen": "466px",
       "first": false
-    },
-    {
-      "date": "2026-12-04 21:10",
-      "ts": "2026-12-05T05:10:07Z",
-      "loc": "Maryland, US",
-      "path": "/contact",
-      "ref": "www.jiajunfan.com/publications",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-04 21:09",
-      "ts": "2026-12-05T05:09:53Z",
-      "loc": "Maryland, US",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "2560px",
-      "first": true
     }
   ],
-  "_recent_total": 13949,
+  "_recent_total": 13951,
   "_recent_shown": 30
 }
