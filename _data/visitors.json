@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-05",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-05T10:18:26Z",
+  "_refreshed": "2026-12-05T11:18:13Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6689,
+  "_total": 6692,
   "_days": 30,
   "_range": "Nov. 6th - Dec. 5th",
   "locations": [
@@ -154,7 +154,7 @@
     {
       "code": "FR",
       "name": "France",
-      "count": 108,
+      "count": 109,
       "cx": 183.3,
       "cy": 37.0,
       "r": 2.61
@@ -537,7 +537,7 @@
     {
       "code": "FR",
       "name": "France",
-      "count": 108
+      "count": 109
     },
     {
       "code": "IT",
@@ -875,6 +875,11 @@
       "count": 2
     },
     {
+      "code": "GP",
+      "name": "Guadeloupe",
+      "count": 2
+    },
+    {
       "code": "KZ",
       "name": "Kazakhstan",
       "count": 2
@@ -982,11 +987,6 @@
     {
       "code": "QA",
       "name": "Qatar",
-      "count": 1
-    },
-    {
-      "code": "SY",
-      "name": "Syria",
       "count": 1
     }
   ],
@@ -1171,12 +1171,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3578
+      "count": 3580
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1219
+      "count": 1220
     },
     {
       "path": "/cv",
@@ -1368,7 +1368,7 @@
     {
       "name": "www.youtube.com",
       "id": "www.youtube.com",
-      "count": 30
+      "count": 33
     },
     {
       "name": "teams.public.onecdn.static.microsoft",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4229
+      "count": 4231
     },
     {
       "name": "Safari",
@@ -1440,7 +1440,7 @@
     {
       "name": "Firefox",
       "id": "Firefox",
-      "count": 169
+      "count": 170
     },
     {
       "name": "Dalvik",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1309
+      "count": 1311
     },
     {
       "name": "Android",
@@ -1472,7 +1472,7 @@
     {
       "name": "Linux",
       "id": "Linux",
-      "count": 273
+      "count": 274
     }
   ],
   "daily": [
@@ -1594,21 +1594,76 @@
     },
     {
       "day": "2026-12-05",
-      "n": 17
+      "n": 20
     }
   ],
   "periods": {
-    "today": 17,
+    "today": 20,
     "yesterday": 161,
-    "d7": 3105,
+    "d7": 3108,
     "d7_prev": 2303,
-    "d30": 6689,
+    "d30": 6692,
     "d30_prev": 830,
-    "day_frac": 0.096,
+    "day_frac": 0.138,
     "yesterday_day": "2026-12-04"
   },
-  "_last_visit": "2026-12-05 02:13",
+  "_last_visit": "2026-12-05 03:05",
   "recent": [
+    {
+      "date": "2026-12-05 03:05",
+      "ts": "2026-12-05T11:05:29Z",
+      "loc": "Guadeloupe",
+      "path": "/",
+      "ref": "www.youtube.com",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": false
+    },
+    {
+      "date": "2026-12-05 03:03",
+      "ts": "2026-12-05T11:03:54Z",
+      "loc": "Guadeloupe",
+      "path": "/",
+      "ref": "www.youtube.com",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-05 03:02",
+      "ts": "2026-12-05T11:02:50Z",
+      "loc": "Guadeloupe",
+      "path": "/projects/self-rewriting",
+      "ref": "www.youtube.com",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-05 03:00",
+      "ts": "2026-12-05T11:00:31Z",
+      "loc": "Vietnam",
+      "path": "/projects/self-rewriting",
+      "ref": "teams.public.onecdn.static.microsoft",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": false
+    },
+    {
+      "date": "2026-12-05 02:41",
+      "ts": "2026-12-05T10:41:40Z",
+      "loc": "France",
+      "path": "/projects/self-rewriting",
+      "ref": "www.youtube.com",
+      "browser": "Firefox 161",
+      "system": "Linux",
+      "screen": "1920px",
+      "first": true
+    },
     {
       "date": "2026-12-05 02:13",
       "ts": "2026-12-05T10:13:43Z",
@@ -1883,63 +1938,8 @@
       "system": "Windows 10",
       "screen": "1536px",
       "first": false
-    },
-    {
-      "date": "2026-12-04 22:46",
-      "ts": "2026-12-05T06:46:45Z",
-      "loc": "Illinois, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1536px",
-      "first": true
-    },
-    {
-      "date": "2026-12-04 22:45",
-      "ts": "2026-12-05T06:45:30Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 156",
-      "system": "Android 16",
-      "screen": "400px",
-      "first": true
-    },
-    {
-      "date": "2026-12-04 22:41",
-      "ts": "2026-12-05T06:41:37Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1536px",
-      "first": false
-    },
-    {
-      "date": "2026-12-04 22:41",
-      "ts": "2026-12-05T06:41:39Z",
-      "loc": "Illinois, US",
-      "path": "/visitors",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1536px",
-      "first": false
-    },
-    {
-      "date": "2026-12-04 22:38",
-      "ts": "2026-12-05T06:38:37Z",
-      "loc": "Illinois, US",
-      "path": "/visitors",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1536px",
-      "first": false
     }
   ],
-  "_recent_total": 13966,
+  "_recent_total": 13971,
   "_recent_shown": 30
 }
