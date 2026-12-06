@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-05",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-06T01:18:06Z",
+  "_refreshed": "2026-12-06T02:18:18Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6750,
+  "_total": 6752,
   "_days": 30,
   "_range": "Nov. 6th - Dec. 5th",
   "locations": [
@@ -1594,21 +1594,43 @@
     },
     {
       "day": "2026-12-05",
-      "n": 78
+      "n": 80
     }
   ],
   "periods": {
-    "today": 78,
+    "today": 80,
     "yesterday": 161,
-    "d7": 3166,
+    "d7": 3168,
     "d7_prev": 2303,
-    "d30": 6750,
+    "d30": 6752,
     "d30_prev": 830,
-    "day_frac": 0.72,
+    "day_frac": 0.762,
     "yesterday_day": "2026-12-04"
   },
-  "_last_visit": "2026-12-05 17:11",
+  "_last_visit": "2026-12-05 17:45",
   "recent": [
+    {
+      "date": "2026-12-05 17:45",
+      "ts": "2026-12-06T01:45:43Z",
+      "loc": "Connecticut, US",
+      "path": "/",
+      "ref": "",
+      "browser": "Chrome 116",
+      "system": "Android 16",
+      "screen": "400px",
+      "first": true
+    },
+    {
+      "date": "2026-12-05 17:39",
+      "ts": "2026-12-06T01:39:40Z",
+      "loc": "Illinois, US",
+      "path": "/projects/self-rewriting",
+      "ref": "www.jiajunfan.com",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
     {
       "date": "2026-12-05 17:11",
       "ts": "2026-12-06T01:11:29Z",
@@ -1916,30 +1938,8 @@
       "system": "macOS 10.15",
       "screen": "1710px",
       "first": true
-    },
-    {
-      "date": "2026-12-05 11:14",
-      "ts": "2026-12-05T19:14:39Z",
-      "loc": "Connecticut, US",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Chrome 157",
-      "system": "macOS 10.15",
-      "screen": "1710px",
-      "first": true
-    },
-    {
-      "date": "2026-12-05 11:00",
-      "ts": "2026-12-05T19:00:11Z",
-      "loc": "Colorado, US",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1920px",
-      "first": true
     }
   ],
-  "_recent_total": 14043,
+  "_recent_total": 14045,
   "_recent_shown": 30
 }
