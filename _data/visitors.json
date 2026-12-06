@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-06",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-06T13:59:39Z",
+  "_refreshed": "2026-12-06T15:18:24Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6807,
+  "_total": 6816,
   "_days": 30,
   "_range": "Nov. 7th - Dec. 6th",
   "locations": [
@@ -34,7 +34,7 @@
     {
       "code": "JP",
       "name": "Japan",
-      "count": 295,
+      "count": 296,
       "cx": 316.0,
       "cy": 48.3,
       "r": 3.13
@@ -114,10 +114,18 @@
     {
       "code": "US",
       "name": "Oregon, US",
-      "count": 136,
+      "count": 137,
       "cx": 59.2,
       "cy": 39.7,
       "r": 2.7
+    },
+    {
+      "code": "US",
+      "name": "Texas, US",
+      "count": 125,
+      "cx": 81.4,
+      "cy": 52.8,
+      "r": 2.66
     },
     {
       "code": "US",
@@ -125,14 +133,6 @@
       "count": 124,
       "cx": 105.3,
       "cy": 43.8,
-      "r": 2.66
-    },
-    {
-      "code": "US",
-      "name": "Texas, US",
-      "count": 124,
-      "cx": 81.4,
-      "cy": 52.8,
       "r": 2.66
     },
     {
@@ -290,10 +290,10 @@
     {
       "code": "US",
       "name": "North Carolina, US",
-      "count": 39,
+      "count": 40,
       "cx": 100.9,
       "cy": 48.5,
-      "r": 2.28
+      "r": 2.29
     },
     {
       "code": "US",
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3737
+      "count": 3740
     },
     {
       "code": "IN",
@@ -502,7 +502,7 @@
     {
       "code": "JP",
       "name": "Japan",
-      "count": 295
+      "count": 296
     },
     {
       "code": "SG",
@@ -785,6 +785,11 @@
       "count": 5
     },
     {
+      "code": "SN",
+      "name": "Senegal",
+      "count": 5
+    },
+    {
       "code": "TN",
       "name": "Tunisia",
       "count": 5
@@ -983,11 +988,6 @@
       "code": "PY",
       "name": "Paraguay",
       "count": 1
-    },
-    {
-      "code": "QA",
-      "name": "Qatar",
-      "count": 1
     }
   ],
   "regions": [
@@ -1030,20 +1030,20 @@
       "country": "US",
       "country_name": "United States",
       "name": "Oregon",
-      "count": 136,
-      "located": true
-    },
-    {
-      "country": "US",
-      "country_name": "United States",
-      "name": "New Jersey",
-      "count": 124,
+      "count": 137,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
       "name": "Texas",
+      "count": 125,
+      "located": true
+    },
+    {
+      "country": "US",
+      "country_name": "United States",
+      "name": "New Jersey",
       "count": 124,
       "located": true
     },
@@ -1114,7 +1114,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "North Carolina",
-      "count": 39,
+      "count": 40,
       "located": true
     },
     {
@@ -1171,17 +1171,17 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3637
+      "count": 3640
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1239
+      "count": 1240
     },
     {
       "path": "/cv",
       "title": "CV — Jiajun Fan",
-      "count": 425
+      "count": 426
     },
     {
       "path": "/publications",
@@ -1191,7 +1191,7 @@
     {
       "path": "/projects",
       "title": "",
-      "count": 217
+      "count": 218
     },
     {
       "path": "/projects/self-upgrading",
@@ -1206,7 +1206,7 @@
     {
       "path": "/visitors",
       "title": "Visitors — Jiajun Fan",
-      "count": 116
+      "count": 117
     },
     {
       "path": "/year-archive",
@@ -1221,7 +1221,7 @@
     {
       "path": "/contact",
       "title": "Contact - Jiajun Fan",
-      "count": 72
+      "count": 73
     },
     {
       "path": "/projects/adrpo",
@@ -1231,7 +1231,7 @@
     {
       "path": "/projects/speechgym",
       "title": "SpeechGym — Training Voice Agents with RL | Jiajun Fan",
-      "count": 29
+      "count": 30
     },
     {
       "path": "/404.html",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2159
+      "count": 2161
     },
     {
       "name": "www.linkedin.com",
@@ -1308,7 +1308,7 @@
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 789
+      "count": 790
     },
     {
       "name": "Google",
@@ -1318,12 +1318,12 @@
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 544
+      "count": 545
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
       "id": "www.jiajunfan.com/projects/self-rewriting",
-      "count": 356
+      "count": 358
     },
     {
       "name": "com.linkedin.android",
@@ -1333,7 +1333,7 @@
     {
       "name": "www.jiajunfan.com/projects",
       "id": "www.jiajunfan.com/projects",
-      "count": 172
+      "count": 173
     },
     {
       "name": "www.jiajunfan.com/publications",
@@ -1363,7 +1363,7 @@
     {
       "name": "huggingface.co",
       "id": "huggingface.co",
-      "count": 52
+      "count": 53
     },
     {
       "name": "www.youtube.com",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4321
+      "count": 4329
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2114
+      "count": 2115
     },
     {
       "name": "(unknown)",
@@ -1452,7 +1452,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2457
+      "count": 2458
     },
     {
       "name": "iOS",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1351
+      "count": 1358
     },
     {
       "name": "Android",
@@ -1472,7 +1472,7 @@
     {
       "name": "Linux",
       "id": "Linux",
-      "count": 283
+      "count": 284
     }
   ],
   "daily": [
@@ -1594,21 +1594,131 @@
     },
     {
       "day": "2026-12-06",
-      "n": 30
+      "n": 39
     }
   ],
   "periods": {
-    "today": 30,
+    "today": 39,
     "yesterday": 118,
-    "d7": 2592,
+    "d7": 2601,
     "d7_prev": 2609,
-    "d30": 6807,
+    "d30": 6816,
     "d30_prev": 821,
-    "day_frac": 0.249,
+    "day_frac": 0.304,
     "yesterday_day": "2026-12-05"
   },
-  "_last_visit": "2026-12-06 05:52",
+  "_last_visit": "2026-12-06 07:03",
   "recent": [
+    {
+      "date": "2026-12-06 07:03",
+      "ts": "2026-12-06T15:03:01Z",
+      "loc": "North Carolina, US",
+      "path": "/visitors",
+      "ref": "",
+      "browser": "Chrome 154",
+      "system": "Windows 10",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2026-12-06 06:33",
+      "ts": "2026-12-06T14:33:02Z",
+      "loc": "Senegal",
+      "path": "/contact",
+      "ref": "www.jiajunfan.com",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-06 06:31",
+      "ts": "2026-12-06T14:31:10Z",
+      "loc": "Senegal",
+      "path": "/projects",
+      "ref": "www.jiajunfan.com/projects/self-rewriting",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-06 06:31",
+      "ts": "2026-12-06T14:31:53Z",
+      "loc": "Senegal",
+      "path": "/",
+      "ref": "www.jiajunfan.com/projects",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-06 06:26",
+      "ts": "2026-12-06T14:26:08Z",
+      "loc": "Senegal",
+      "path": "/cv",
+      "ref": "www.jiajunfan.com/projects/self-rewriting",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-06 06:26",
+      "ts": "2026-12-06T14:26:16Z",
+      "loc": "Senegal",
+      "path": "/projects/self-rewriting",
+      "ref": "huggingface.co",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": false
+    },
+    {
+      "date": "2026-12-06 06:24",
+      "ts": "2026-12-06T14:24:34Z",
+      "loc": "Senegal",
+      "path": "/projects/self-rewriting",
+      "ref": "huggingface.co",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-06 06:21",
+      "ts": "2026-12-06T14:21:21Z",
+      "loc": "Oregon, US",
+      "path": "/projects/speechgym",
+      "ref": "",
+      "browser": "Chrome 158",
+      "system": "Linux",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-06 06:19",
+      "ts": "2026-12-06T14:19:44Z",
+      "loc": "Japan",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1500px",
+      "first": true
+    },
+    {
+      "date": "2026-12-06 06:11",
+      "ts": "2026-12-06T14:11:59Z",
+      "loc": "Texas, US",
+      "path": "/projects/self-rewriting",
+      "ref": "sentiers.media",
+      "browser": "Safari 26.4",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
     {
       "date": "2026-12-06 05:52",
       "ts": "2026-12-06T13:52:56Z",
@@ -1828,118 +1938,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": false
-    },
-    {
-      "date": "2026-12-06 03:56",
-      "ts": "2026-12-06T11:56:10Z",
-      "loc": "Illinois, US",
-      "path": "/visitors",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
-    },
-    {
-      "date": "2026-12-06 03:42",
-      "ts": "2026-12-06T11:42:19Z",
-      "loc": "Ohio, US",
-      "path": "/projects/self-rewriting",
-      "ref": "sentiers.media",
-      "browser": "Chrome 151",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-06 03:34",
-      "ts": "2026-12-06T11:34:21Z",
-      "loc": "Pennsylvania, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Safari 26.1",
-      "system": "iOS 18.7",
-      "screen": "402px",
-      "first": true
-    },
-    {
-      "date": "2026-12-06 03:34",
-      "ts": "2026-12-06T11:34:35Z",
-      "loc": "Pennsylvania, US",
-      "path": "/contact",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 26.1",
-      "system": "iOS 18.7",
-      "screen": "402px",
-      "first": true
-    },
-    {
-      "date": "2026-12-06 03:04",
-      "ts": "2026-12-06T11:04:59Z",
-      "loc": "California, US",
-      "path": "/projects/self-rewriting",
-      "ref": "sentiers.media",
-      "browser": "Chrome 153",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-06 03:03",
-      "ts": "2026-12-06T11:03:47Z",
-      "loc": "United States",
-      "path": "/projects/self-rewriting",
-      "ref": "sentiers.media",
-      "browser": "Chrome 142",
-      "system": "Windows 10",
-      "screen": "800px",
-      "first": true
-    },
-    {
-      "date": "2026-12-06 03:03",
-      "ts": "2026-12-06T11:03:57Z",
-      "loc": "United States",
-      "path": "/projects/self-rewriting",
-      "ref": "sentiers.media",
-      "browser": "Chrome 142",
-      "system": "Windows 10",
-      "screen": "800px",
-      "first": true
-    },
-    {
-      "date": "2026-12-06 02:42",
-      "ts": "2026-12-06T10:42:31Z",
-      "loc": "Israel",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1536px",
-      "first": true
-    },
-    {
-      "date": "2026-12-06 02:26",
-      "ts": "2026-12-06T10:26:37Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
-    },
-    {
-      "date": "2026-12-06 02:26",
-      "ts": "2026-12-06T10:26:45Z",
-      "loc": "Illinois, US",
-      "path": "/visitors",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
     }
   ],
-  "_recent_total": 14140,
+  "_recent_total": 14150,
   "_recent_shown": 30
 }
