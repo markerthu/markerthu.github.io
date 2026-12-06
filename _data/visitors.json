@@ -1,16 +1,16 @@
 {
-  "_updated": "2026-12-05",
+  "_updated": "2026-12-06",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-06T07:18:12Z",
+  "_refreshed": "2026-12-06T08:18:12Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6790,
+  "_total": 6777,
   "_days": 30,
-  "_range": "Nov. 6th - Dec. 5th",
+  "_range": "Nov. 7th - Dec. 6th",
   "locations": [
     {
       "code": "US",
       "name": "Illinois, US",
-      "count": 959,
+      "count": 961,
       "cx": 90.8,
       "cy": 44.6,
       "r": 4.2
@@ -18,10 +18,10 @@
     {
       "code": "US",
       "name": "California, US",
-      "count": 845,
+      "count": 856,
       "cx": 60.0,
       "cy": 46.9,
-      "r": 4.05
+      "r": 4.07
     },
     {
       "code": "IN",
@@ -42,7 +42,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 242,
+      "count": 246,
       "cx": 283.8,
       "cy": 82.7,
       "r": 3.01
@@ -82,26 +82,34 @@
     {
       "code": "US",
       "name": "New York, US",
-      "count": 178,
+      "count": 181,
       "cx": 104.5,
       "cy": 41.4,
-      "r": 2.83
+      "r": 2.84
     },
     {
       "code": "US",
       "name": "Massachusetts, US",
-      "count": 160,
+      "count": 163,
       "cx": 108.5,
       "cy": 41.8,
-      "r": 2.78
+      "r": 2.79
     },
     {
       "code": "US",
       "name": "Washington, US",
-      "count": 146,
+      "count": 148,
       "cx": 58.1,
       "cy": 36.6,
       "r": 2.74
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong",
+      "count": 139,
+      "cx": 294.2,
+      "cy": 61.7,
+      "r": 2.71
     },
     {
       "code": "US",
@@ -109,14 +117,6 @@
       "count": 136,
       "cx": 59.2,
       "cy": 39.7,
-      "r": 2.7
-    },
-    {
-      "code": "HK",
-      "name": "Hong Kong",
-      "count": 134,
-      "cx": 294.2,
-      "cy": 61.7,
       "r": 2.7
     },
     {
@@ -138,15 +138,15 @@
     {
       "code": "US",
       "name": "Virginia, US",
-      "count": 118,
+      "count": 120,
       "cx": 101.3,
       "cy": 46.3,
-      "r": 2.64
+      "r": 2.65
     },
     {
       "code": "US",
       "name": "United States, other regions",
-      "count": 118,
+      "count": 119,
       "cx": 89.6,
       "cy": 45.7,
       "r": 2.64
@@ -185,18 +185,18 @@
     },
     {
       "code": "US",
-      "name": "Maryland, US",
-      "count": 61,
-      "cx": 103.3,
-      "cy": 45.1,
+      "name": "Georgia, US",
+      "count": 62,
+      "cx": 97.0,
+      "cy": 51.7,
       "r": 2.41
     },
     {
       "code": "US",
-      "name": "Georgia, US",
-      "count": 60,
-      "cx": 97.0,
-      "cy": 51.7,
+      "name": "Maryland, US",
+      "count": 61,
+      "cx": 103.3,
+      "cy": 45.1,
       "r": 2.4
     },
     {
@@ -205,7 +205,7 @@
       "count": 59,
       "cx": 96.7,
       "cy": 55.1,
-      "r": 2.4
+      "r": 2.39
     },
     {
       "code": "US",
@@ -232,20 +232,20 @@
       "r": 2.36
     },
     {
+      "code": "AU",
+      "name": "Australia",
+      "count": 46,
+      "cx": 313.2,
+      "cy": 107.8,
+      "r": 2.33
+    },
+    {
       "code": "TW",
       "name": "Taiwan",
       "count": 46,
       "cx": 301.0,
       "cy": 60.3,
       "r": 2.33
-    },
-    {
-      "code": "AU",
-      "name": "Australia",
-      "count": 45,
-      "cx": 313.2,
-      "cy": 107.8,
-      "r": 2.32
     },
     {
       "code": "VN",
@@ -282,7 +282,7 @@
     {
       "code": "US",
       "name": "Indiana, US",
-      "count": 41,
+      "count": 42,
       "cx": 93.3,
       "cy": 45.2,
       "r": 2.3
@@ -290,7 +290,7 @@
     {
       "code": "US",
       "name": "North Carolina, US",
-      "count": 38,
+      "count": 39,
       "cx": 100.9,
       "cy": 48.5,
       "r": 2.28
@@ -336,6 +336,14 @@
       "r": 2.22
     },
     {
+      "code": "PL",
+      "name": "Poland",
+      "count": 28,
+      "cx": 199.5,
+      "cy": 32.3,
+      "r": 2.21
+    },
+    {
       "code": "SE",
       "name": "Sweden",
       "count": 28,
@@ -360,12 +368,12 @@
       "r": 2.2
     },
     {
-      "code": "PL",
-      "name": "Poland",
-      "count": 26,
-      "cx": 199.5,
-      "cy": 32.3,
-      "r": 2.2
+      "code": "US",
+      "name": "Connecticut, US",
+      "count": 25,
+      "cx": 107.3,
+      "cy": 42.4,
+      "r": 2.19
     },
     {
       "code": "PK",
@@ -374,14 +382,6 @@
       "cx": 249.4,
       "cy": 53.2,
       "r": 2.19
-    },
-    {
-      "code": "US",
-      "name": "Connecticut, US",
-      "count": 24,
-      "cx": 107.3,
-      "cy": 42.4,
-      "r": 2.18
     },
     {
       "code": "US",
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3693
+      "count": 3722
     },
     {
       "code": "IN",
@@ -507,7 +507,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 242
+      "count": 246
     },
     {
       "code": "CA",
@@ -532,7 +532,7 @@
     {
       "code": "HK",
       "name": "Hong Kong",
-      "count": 134
+      "count": 139
     },
     {
       "code": "FR",
@@ -555,14 +555,14 @@
       "count": 53
     },
     {
-      "code": "TW",
-      "name": "Taiwan",
+      "code": "AU",
+      "name": "Australia",
       "count": 46
     },
     {
-      "code": "AU",
-      "name": "Australia",
-      "count": 45
+      "code": "TW",
+      "name": "Taiwan",
+      "count": 46
     },
     {
       "code": "VN",
@@ -600,6 +600,11 @@
       "count": 29
     },
     {
+      "code": "PL",
+      "name": "Poland",
+      "count": 28
+    },
+    {
       "code": "SE",
       "name": "Sweden",
       "count": 28
@@ -608,11 +613,6 @@
       "code": "TR",
       "name": "Turkey",
       "count": 27
-    },
-    {
-      "code": "PL",
-      "name": "Poland",
-      "count": 26
     },
     {
       "code": "PK",
@@ -995,35 +995,35 @@
       "country": "US",
       "country_name": "United States",
       "name": "Illinois",
-      "count": 959,
+      "count": 961,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
       "name": "California",
-      "count": 845,
+      "count": 856,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
       "name": "New York",
-      "count": 178,
+      "count": 181,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
       "name": "Massachusetts",
-      "count": 160,
+      "count": 163,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
       "name": "Washington",
-      "count": 146,
+      "count": 148,
       "located": true
     },
     {
@@ -1051,7 +1051,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Virginia",
-      "count": 118,
+      "count": 120,
       "located": true
     },
     {
@@ -1064,15 +1064,15 @@
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Maryland",
-      "count": 61,
+      "name": "Georgia",
+      "count": 62,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Georgia",
-      "count": 60,
+      "name": "Maryland",
+      "count": 61,
       "located": true
     },
     {
@@ -1107,14 +1107,14 @@
       "country": "US",
       "country_name": "United States",
       "name": "Indiana",
-      "count": 41,
+      "count": 42,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
       "name": "North Carolina",
-      "count": 38,
+      "count": 39,
       "located": true
     },
     {
@@ -1142,7 +1142,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Connecticut",
-      "count": 24,
+      "count": 25,
       "located": true
     },
     {
@@ -1171,32 +1171,32 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3608
+      "count": 3622
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1225
+      "count": 1234
     },
     {
       "path": "/cv",
       "title": "CV — Jiajun Fan",
-      "count": 420
+      "count": 424
     },
     {
       "path": "/publications",
       "title": "Publications — Jiajun Fan",
-      "count": 340
+      "count": 341
     },
     {
       "path": "/projects",
       "title": "",
-      "count": 213
+      "count": 217
     },
     {
       "path": "/projects/self-upgrading",
       "title": "Self-Upgrading Embodied Agents | Jiajun Fan",
-      "count": 134
+      "count": 136
     },
     {
       "path": "/projects/self-rewriting/press",
@@ -1206,7 +1206,7 @@
     {
       "path": "/visitors",
       "title": "Visitors — Jiajun Fan",
-      "count": 113
+      "count": 112
     },
     {
       "path": "/year-archive",
@@ -1221,7 +1221,7 @@
     {
       "path": "/contact",
       "title": "Contact - Jiajun Fan",
-      "count": 70
+      "count": 71
     },
     {
       "path": "/projects/adrpo",
@@ -1254,14 +1254,14 @@
       "count": 21
     },
     {
-      "path": "/projects/procedure-aware-rl",
-      "title": "Procedure-Aware RL for Tool-Augmented LLMs | COLM 2026",
-      "count": 21
-    },
-    {
       "path": "/projects/cesar",
       "title": "CESAR — Audio LLM Reasoning | ICLR 2026",
       "count": 21
+    },
+    {
+      "path": "/projects/procedure-aware-rl",
+      "title": "Procedure-Aware RL for Tool-Augmented LLMs | COLM 2026",
+      "count": 18
     },
     {
       "path": "/projects/proteinzero",
@@ -1298,42 +1298,42 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2144
+      "count": 2155
     },
     {
       "name": "www.linkedin.com",
       "id": "www.linkedin.com",
-      "count": 852
+      "count": 853
     },
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 775
+      "count": 781
     },
     {
       "name": "Google",
       "id": "Google",
-      "count": 740
+      "count": 751
     },
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 541
+      "count": 542
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
       "id": "www.jiajunfan.com/projects/self-rewriting",
-      "count": 354
+      "count": 355
     },
     {
       "name": "com.linkedin.android",
       "id": "com.linkedin.android",
-      "count": 232
+      "count": 233
     },
     {
       "name": "www.jiajunfan.com/projects",
       "id": "www.jiajunfan.com/projects",
-      "count": 171
+      "count": 172
     },
     {
       "name": "www.jiajunfan.com/publications",
@@ -1343,12 +1343,12 @@
     {
       "name": "scholar.google.com",
       "id": "scholar.google.com",
-      "count": 112
+      "count": 109
     },
     {
       "name": "www.jiajunfan.com/cv",
       "id": "www.jiajunfan.com/cv",
-      "count": 98
+      "count": 100
     },
     {
       "name": "www.jiajunfan.com/year-archive",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4268
+      "count": 4305
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2097
+      "count": 2101
     },
     {
       "name": "(unknown)",
@@ -1452,34 +1452,30 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2437
+      "count": 2454
     },
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1967
+      "count": 1968
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1325
+      "count": 1340
     },
     {
       "name": "Android",
       "id": "Android",
-      "count": 748
+      "count": 751
     },
     {
       "name": "Linux",
       "id": "Linux",
-      "count": 277
+      "count": 282
     }
   ],
   "daily": [
-    {
-      "day": "2026-11-06",
-      "n": 13
-    },
     {
       "day": "2026-11-07",
       "n": 18
@@ -1595,20 +1591,35 @@
     {
       "day": "2026-12-05",
       "n": 118
+    },
+    {
+      "day": "2026-12-06",
+      "n": 0
     }
   ],
   "periods": {
-    "today": 118,
-    "yesterday": 161,
-    "d7": 3206,
-    "d7_prev": 2303,
-    "d30": 6790,
-    "d30_prev": 830,
-    "day_frac": 0.971,
-    "yesterday_day": "2026-12-04"
+    "today": 0,
+    "yesterday": 118,
+    "d7": 2562,
+    "d7_prev": 2609,
+    "d30": 6777,
+    "d30_prev": 821,
+    "day_frac": 0.013,
+    "yesterday_day": "2026-12-05"
   },
-  "_last_visit": "2026-12-05 23:07",
+  "_last_visit": "2026-12-05 23:25",
   "recent": [
+    {
+      "date": "2026-12-05 23:25",
+      "ts": "2026-12-06T07:25:28Z",
+      "loc": "Washington, US",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": false
+    },
     {
       "date": "2026-12-05 23:07",
       "ts": "2026-12-06T07:07:10Z",
@@ -1927,19 +1938,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": false
-    },
-    {
-      "date": "2026-12-05 20:27",
-      "ts": "2026-12-06T04:27:50Z",
-      "loc": "Poland",
-      "path": "/projects/self-rewriting",
-      "ref": "com.linkedin.android",
-      "browser": "Chrome 135",
-      "system": "Android 10",
-      "screen": "393px",
-      "first": true
     }
   ],
-  "_recent_total": 14097,
+  "_recent_total": 14098,
   "_recent_shown": 30
 }
