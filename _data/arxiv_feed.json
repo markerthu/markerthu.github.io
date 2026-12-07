@@ -1,86 +1,86 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "papers": [
     {
-      "id": "2611.37876",
-      "title": "Argus: From Rasterized-Camera Self-Play to Real-Camera Driving",
-      "authors": "Yuan Yin, Elias Ramzi, Tuan-Hung Vu et al.",
-      "summary": "Self-play reinforcement learning (RL) in simulation lets driving scale with compute rather than with logged human data, but learning from scratch takes billions of steps, so observations must be cheap…",
-      "date": "2026-11-27",
+      "id": "2612.06768",
+      "title": "ReLPO: Resolution-Lifted Policy Optimization for RL Post-Training of Autoregressive--Diffusion Language Models",
+      "authors": "Junde Wu, Jiayuan Zhu, Minhao Hu et al.",
+      "summary": "Autoregressive (AR)--diffusion hybrid language models combine revisable latent refinement with irreversible token realization, creating a distinct challenge for reinforcement learning (RL) post-traini…",
+      "date": "2026-12-04",
+      "tag": "Flow Matching",
+      "url": "https://arxiv.org/abs/2612.06768"
+    },
+    {
+      "id": "2612.07676",
+      "title": "Minimalist Recursive Self-Improvement: Autonomous Strategy Evolution and Its Stability Limits",
+      "authors": "Yuxiang Lu, Dongjie Wang, Yanjie Fu et al.",
+      "summary": "Does sustained reasoning improvement require greater complexity in training design, training compute, and inference compute? We study Qwen2.5-Math-1.5B on a fixed, predominantly K12 mathematics corpus…",
+      "date": "2026-12-04",
       "tag": "Self-Improvement",
-      "url": "https://arxiv.org/abs/2611.37876"
+      "url": "https://arxiv.org/abs/2612.07676"
     },
     {
-      "id": "2611.36868",
-      "title": "Gated Recursive Self-Improvement for Robot Policies: From Self-Practice to Program Adaptation",
-      "authors": "Zeyu Wang, Xian Wang, Yuxuan Li et al.",
-      "summary": "We study how a robot policy can keep improving over many rounds of practice with simulator success feedback, without costly new demonstrations. Existing self-training methods can improve policies from…",
-      "date": "2026-11-27",
+      "id": "2612.04596",
+      "title": "Generalized Residual Closure: A Unified Theory of Continual Learning and Recursive Self-Improvement",
+      "authors": "DongXu Li",
+      "summary": "Continual learning becomes a single mathematical problem when a learning system is treated as a causal process that must keep its future-relevant relations usable while incorporating new interaction. …",
+      "date": "2026-12-02",
       "tag": "Self-Improvement",
-      "url": "https://arxiv.org/abs/2611.36868"
+      "url": "https://arxiv.org/abs/2612.04596"
     },
     {
-      "id": "2611.37191",
-      "title": "SPRM: From Cooperative Games to Marginal-Contribution Process Reward Modeling",
-      "authors": "Yu Bao, Pak Lon Ip, Qiyu Ruan et al.",
-      "summary": "Process reward models provide step-level feedback for reasoning, but reliable process supervision remains difficult to obtain: human annotations are costly, Monte Carlo rollouts require large sampling…",
-      "date": "2026-11-27",
-      "tag": "Reasoning",
-      "url": "https://arxiv.org/abs/2611.37191"
+      "id": "2612.03276",
+      "title": "EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents",
+      "authors": "Zhifeng Gu, Ying Chen, Zhe Hu et al.",
+      "summary": "As environments and task demands change, previously useful experience may become less effective, requiring embodied agents to continually evolve their stored experience. Experiences are inherently int…",
+      "date": "2026-12-02",
+      "tag": "Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.03276"
     },
     {
-      "id": "2611.37434",
-      "title": "What to Reinforce: Long-Horizon Value-Guided Preference Optimization for Test-Time Adaptation in Vision-Language Navigation",
-      "authors": "Zihao Zhang, Zhoujie Shi, Aming Wu et al.",
-      "summary": "Test-time adaptation (TTA) enables Vision-and-Language Navigation (VLN) agents to adapt to unseen environments using navigation experience. However, when supervision only indicates whether a navigatio…",
-      "date": "2026-11-27",
-      "tag": "Reasoning",
-      "url": "https://arxiv.org/abs/2611.37434"
-    },
-    {
-      "id": "2611.36766",
-      "title": "Beyond Majority Vote: Judge-Guided Test-Time Reinforcement Learning for Vision-Language Models",
-      "authors": "Parsa Esmaeilkhani, Longin Jan Lateck",
-      "summary": "Test-time reinforcement learning (RL) adapts a vision-language model (VLM) to a new distribution using only unlabeled questions, typically by rewarding the answer that most of the model's samples agre…",
-      "date": "2026-11-27",
-      "tag": "Reasoning",
-      "url": "https://arxiv.org/abs/2611.36766"
-    },
-    {
-      "id": "2611.35529",
-      "title": "Endogenous Forgetting in RL Post-Training",
-      "authors": "Jingyan Shen, Stephanie Milani, Akshay Krishnamurthy et al.",
-      "summary": "A central challenge in scaling reinforcement learning (RL) for LLM post-training is how models continue to learn new behaviors while preserving previously acquired ones. We study endogenous forgetting…",
-      "date": "2026-11-26",
+      "id": "2612.02728",
+      "title": "Hyperparameter Transfer For Reinforcement Learning Post-Training",
+      "authors": "Yihe Dong, Gage DeZoort, Mufan Li",
+      "summary": "Reinforcement learning (RL) post-training of language models can be unstable and sensitive to hyperparameter choices, requiring extensive tuning that is particularly costly for larger models. We inves…",
+      "date": "2026-12-01",
       "tag": "RL Training",
-      "url": "https://arxiv.org/abs/2611.35529"
+      "url": "https://arxiv.org/abs/2612.02728"
     },
     {
-      "id": "2611.36706",
-      "title": "MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution",
-      "authors": "Litong Liu, Tianxin Wei, Yuanchen Bei et al.",
-      "summary": "Effective memory management enables personalized agents to use historical interactions and adapt to evolving user needs, and recent advances in reinforcement learning (RL) have opened new opportunitie…",
-      "date": "2026-11-26",
+      "id": "2612.00939",
+      "title": "Mixture of Policies: Routing Generalist, Specialist, and Self-Improving Policies for BEHAVIOR-1K 2026",
+      "authors": "Wei Han, Zixuan Zhou, Guanglong Huang et al.",
+      "summary": "We describe our solution to the 2026 BEHAVIOR-1K challenge: 100 long-horizon household tasks on the R1Pro mobile manipulator in OmniGibson, half of them new this year. The solution is a per-task route…",
+      "date": "2026-12-01",
       "tag": "Self-Improvement",
-      "url": "https://arxiv.org/abs/2611.36706"
+      "url": "https://arxiv.org/abs/2612.00939"
     },
     {
-      "id": "2611.36174",
-      "title": "TS-RSI: Recursive Self-Improvement in Long-Term Time Series Forecasting",
-      "authors": "Xinhua Miao, Bowei Yang, Zhengong Cai",
-      "summary": "Forecasting systems increasingly let LLMs write programs and revise them from validation feedback, a loop of recursive self-improvement (RSI). We introduce TS-RSI, a pre-registered testbed on long-ter…",
-      "date": "2026-11-26",
-      "tag": "Self-Improvement",
-      "url": "https://arxiv.org/abs/2611.36174"
+      "id": "2612.02167",
+      "title": "Duet-PRM: Factorizing Plan Reliability and Step Correctness in Process Reward Models",
+      "authors": "Zhimin Lin, Morunliu Yang, Chen Zhong et al.",
+      "summary": "Process reward models (PRMs) provide fine-grained supervision for multi-step reasoning, but most existing approaches collapse different sources of reasoning failure into a single step-level reward. We…",
+      "date": "2026-12-01",
+      "tag": "Reasoning",
+      "url": "https://arxiv.org/abs/2612.02167"
     },
     {
-      "id": "2611.36732",
-      "title": "MedFrame-R1: Reliable Reinforcement Learning Framework for a Baseline Medical MLLM with Multimodal Reasoning",
-      "authors": "Shayan Nasiriboukani, Sara Atito, Umar Marikkar et al.",
-      "summary": "Reinforcement learning (RL) with rewards from LLM judges is increasingly used to improve medical multimodal large language models (MLLMs), yet the reliability and reproducibility of these pipelines re…",
-      "date": "2026-11-26",
-      "tag": "Multimodal",
-      "url": "https://arxiv.org/abs/2611.36732"
+      "id": "2612.01457",
+      "title": "Redraft, Don't Resample: When Test-Time Compute Scales in Generative 3D Reconstruction",
+      "authors": "Xinrun Li, Jianyun Xu, Xingliang Liu et al.",
+      "summary": "Generative 3D reconstruction completes geometry that the input never shows, from a single image of an object to a multi-view capture of a real room. Its structural errors, such as a missing leg or an …",
+      "date": "2026-12-01",
+      "tag": "Reasoning",
+      "url": "https://arxiv.org/abs/2612.01457"
+    },
+    {
+      "id": "2612.01277",
+      "title": "The Price of Imperfect Process Rewards: Bias Floors and Finite-Budget Reversals",
+      "authors": "Yunhe Li, Yuke Wang, Mengzhe Ruan et al.",
+      "summary": "A learned process reward model (PRM) provides feedback at each step, whereas its reward estimates may be inaccurate, which can lead to suboptimal policies. We compare policy learning from a fixed PRM …",
+      "date": "2026-12-01",
+      "tag": "Reasoning",
+      "url": "https://arxiv.org/abs/2612.01277"
     }
   ]
 }
