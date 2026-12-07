@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-07",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-07T22:18:32Z",
+  "_refreshed": "2026-12-07T23:18:06Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6996,
+  "_total": 6998,
   "_days": 30,
   "_range": "Nov. 8th - Dec. 7th",
   "locations": [
@@ -137,18 +137,18 @@
     },
     {
       "code": "US",
-      "name": "United States, other regions",
-      "count": 123,
-      "cx": 89.6,
-      "cy": 45.7,
+      "name": "Virginia, US",
+      "count": 124,
+      "cx": 101.3,
+      "cy": 46.3,
       "r": 2.65
     },
     {
       "code": "US",
-      "name": "Virginia, US",
-      "count": 122,
-      "cx": 101.3,
-      "cy": 46.3,
+      "name": "United States, other regions",
+      "count": 123,
+      "cx": 89.6,
+      "cy": 45.7,
       "r": 2.65
     },
     {
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3832
+      "count": 3834
     },
     {
       "code": "IN",
@@ -1051,7 +1051,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Virginia",
-      "count": 122,
+      "count": 124,
       "located": true
     },
     {
@@ -1176,7 +1176,7 @@
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1285
+      "count": 1286
     },
     {
       "path": "/cv",
@@ -1241,7 +1241,7 @@
     {
       "path": "/projects/tf-opd",
       "title": "TF-OPD — Training-Free On-Policy Distillation | Jiajun Fan",
-      "count": 23
+      "count": 24
     },
     {
       "path": "/projects/lbc",
@@ -1308,12 +1308,12 @@
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 820
+      "count": 821
     },
     {
       "name": "Google",
       "id": "Google",
-      "count": 783
+      "count": 784
     },
     {
       "name": "t.co",
@@ -1430,7 +1430,7 @@
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2178
+      "count": 2180
     },
     {
       "name": "(unknown)",
@@ -1457,7 +1457,7 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2024
+      "count": 2026
     },
     {
       "name": "Windows",
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-07",
-      "n": 70
+      "n": 72
     }
   ],
   "periods": {
-    "today": 70,
+    "today": 72,
     "yesterday": 167,
-    "d7": 2038,
+    "d7": 2040,
     "d7_prev": 2831,
-    "d30": 6996,
+    "d30": 6998,
     "d30_prev": 814,
-    "day_frac": 0.596,
+    "day_frac": 0.637,
     "yesterday_day": "2026-12-06"
   },
-  "_last_visit": "2026-12-07 13:29",
+  "_last_visit": "2026-12-07 15:03",
   "recent": [
+    {
+      "date": "2026-12-07 15:03",
+      "ts": "2026-12-07T23:03:29Z",
+      "loc": "Virginia, US",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Safari 26.6",
+      "system": "iOS 18.7",
+      "screen": "440px",
+      "first": true
+    },
+    {
+      "date": "2026-12-07 15:03",
+      "ts": "2026-12-07T23:03:47Z",
+      "loc": "Virginia, US",
+      "path": "/projects/tf-opd",
+      "ref": "www.jiajunfan.com",
+      "browser": "Safari 26.6",
+      "system": "iOS 18.7",
+      "screen": "440px",
+      "first": true
+    },
     {
       "date": "2026-12-07 13:29",
       "ts": "2026-12-07T21:29:29Z",
@@ -1921,30 +1943,8 @@
       "system": "Android 15",
       "screen": "378px",
       "first": true
-    },
-    {
-      "date": "2026-12-07 08:05",
-      "ts": "2026-12-07T16:05:40Z",
-      "loc": "India",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 158",
-      "system": "Android 10",
-      "screen": "412px",
-      "first": true
-    },
-    {
-      "date": "2026-12-07 07:46",
-      "ts": "2026-12-07T15:46:57Z",
-      "loc": "Vietnam",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": false
     }
   ],
-  "_recent_total": 14396,
+  "_recent_total": 14398,
   "_recent_shown": 30
 }
