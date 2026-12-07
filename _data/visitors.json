@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-07",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-07T21:18:04Z",
+  "_refreshed": "2026-12-07T22:18:32Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6993,
+  "_total": 6996,
   "_days": 30,
   "_range": "Nov. 8th - Dec. 7th",
   "locations": [
@@ -248,6 +248,14 @@
       "r": 2.35
     },
     {
+      "code": "US",
+      "name": "Indiana, US",
+      "count": 47,
+      "cx": 93.3,
+      "cy": 45.2,
+      "r": 2.33
+    },
+    {
       "code": "TW",
       "name": "Taiwan",
       "count": 47,
@@ -261,14 +269,6 @@
       "count": 45,
       "cx": 285.9,
       "cy": 67.3,
-      "r": 2.31
-    },
-    {
-      "code": "US",
-      "name": "Indiana, US",
-      "count": 44,
-      "cx": 93.3,
-      "cy": 45.2,
       "r": 2.31
     },
     {
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3829
+      "count": 3832
     },
     {
       "code": "IN",
@@ -1100,7 +1100,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Indiana",
-      "count": 44,
+      "count": 47,
       "located": true
     },
     {
@@ -1176,7 +1176,7 @@
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1284
+      "count": 1285
     },
     {
       "path": "/cv",
@@ -1186,12 +1186,12 @@
     {
       "path": "/publications",
       "title": "Publications — Jiajun Fan",
-      "count": 347
+      "count": 348
     },
     {
       "path": "/projects",
       "title": "",
-      "count": 225
+      "count": 226
     },
     {
       "path": "/projects/self-upgrading",
@@ -1308,12 +1308,12 @@
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 819
+      "count": 820
     },
     {
       "name": "Google",
       "id": "Google",
-      "count": 782
+      "count": 783
     },
     {
       "name": "t.co",
@@ -1333,7 +1333,7 @@
     {
       "name": "www.jiajunfan.com/projects",
       "id": "www.jiajunfan.com/projects",
-      "count": 177
+      "count": 178
     },
     {
       "name": "www.jiajunfan.com/publications",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4444
+      "count": 4447
     },
     {
       "name": "Safari",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1386
+      "count": 1389
     },
     {
       "name": "Android",
@@ -1599,21 +1599,54 @@
     },
     {
       "day": "2026-12-07",
-      "n": 67
+      "n": 70
     }
   ],
   "periods": {
-    "today": 67,
+    "today": 70,
     "yesterday": 167,
-    "d7": 2035,
+    "d7": 2038,
     "d7_prev": 2831,
-    "d30": 6993,
+    "d30": 6996,
     "d30_prev": 814,
-    "day_frac": 0.553,
+    "day_frac": 0.596,
     "yesterday_day": "2026-12-06"
   },
-  "_last_visit": "2026-12-07 12:57",
+  "_last_visit": "2026-12-07 13:29",
   "recent": [
+    {
+      "date": "2026-12-07 13:29",
+      "ts": "2026-12-07T21:29:29Z",
+      "loc": "Indiana, US",
+      "path": "/publications",
+      "ref": "www.jiajunfan.com/projects",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-07 13:28",
+      "ts": "2026-12-07T21:28:52Z",
+      "loc": "Indiana, US",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-07 13:28",
+      "ts": "2026-12-07T21:28:53Z",
+      "loc": "Indiana, US",
+      "path": "/projects",
+      "ref": "www.jiajunfan.com",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
     {
       "date": "2026-12-07 12:57",
       "ts": "2026-12-07T20:57:17Z",
@@ -1910,41 +1943,8 @@
       "system": "Windows 10",
       "screen": "2560px",
       "first": false
-    },
-    {
-      "date": "2026-12-07 07:35",
-      "ts": "2026-12-07T15:35:35Z",
-      "loc": "India",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1470px",
-      "first": true
-    },
-    {
-      "date": "2026-12-07 07:35",
-      "ts": "2026-12-07T15:35:36Z",
-      "loc": "India",
-      "path": "/projects/self-rewriting",
-      "ref": "www.bing.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1440px",
-      "first": true
-    },
-    {
-      "date": "2026-12-07 07:33",
-      "ts": "2026-12-07T15:33:07Z",
-      "loc": "India",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "Chrome 158",
-      "system": "Android 16",
-      "screen": "412px",
-      "first": true
     }
   ],
-  "_recent_total": 14393,
+  "_recent_total": 14396,
   "_recent_shown": 30
 }
