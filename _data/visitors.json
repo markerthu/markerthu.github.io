@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-08",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-08T12:18:08Z",
+  "_refreshed": "2026-12-08T13:18:09Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7054,
+  "_total": 7056,
   "_days": 30,
   "_range": "Nov. 9th - Dec. 8th",
   "locations": [
@@ -138,10 +138,10 @@
     {
       "code": "US",
       "name": "Virginia, US",
-      "count": 123,
+      "count": 124,
       "cx": 101.3,
       "cy": 46.3,
-      "r": 2.65
+      "r": 2.66
     },
     {
       "code": "US",
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3855
+      "count": 3856
     },
     {
       "code": "IN",
@@ -685,6 +685,11 @@
       "count": 13
     },
     {
+      "code": "CZ",
+      "name": "Czechia",
+      "count": 11
+    },
+    {
       "code": "MY",
       "name": "Malaysia",
       "count": 11
@@ -693,11 +698,6 @@
       "code": "TH",
       "name": "Thailand",
       "count": 11
-    },
-    {
-      "code": "CZ",
-      "name": "Czechia",
-      "count": 10
     },
     {
       "code": "PH",
@@ -1051,7 +1051,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Virginia",
-      "count": 123,
+      "count": 124,
       "located": true
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3748
+      "count": 3749
     },
     {
       "path": "/",
@@ -1231,7 +1231,7 @@
     {
       "path": "/projects/speechgym",
       "title": "SpeechGym — Training Voice Agents with RL | Jiajun Fan",
-      "count": 32
+      "count": 33
     },
     {
       "path": "/404.html",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2206
+      "count": 2207
     },
     {
       "name": "www.linkedin.com",
@@ -1373,7 +1373,7 @@
     {
       "name": "teams.public.onecdn.static.microsoft",
       "id": "teams.public.onecdn.static.microsoft",
-      "count": 29
+      "count": 30
     },
     {
       "name": "www.jiajunfan.com/contact",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4475
+      "count": 4476
     },
     {
       "name": "Safari",
@@ -1440,7 +1440,7 @@
     {
       "name": "Firefox",
       "id": "Firefox",
-      "count": 174
+      "count": 175
     },
     {
       "name": "Dalvik",
@@ -1452,7 +1452,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2558
+      "count": 2559
     },
     {
       "name": "iOS",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1404
+      "count": 1405
     },
     {
       "name": "Android",
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-08",
-      "n": 22
+      "n": 24
     }
   ],
   "periods": {
-    "today": 22,
+    "today": 24,
     "yesterday": 115,
-    "d7": 1125,
+    "d7": 1127,
     "d7_prev": 3550,
-    "d30": 7054,
+    "d30": 7056,
     "d30_prev": 797,
-    "day_frac": 0.179,
+    "day_frac": 0.221,
     "yesterday_day": "2026-12-07"
   },
-  "_last_visit": "2026-12-08 04:07",
+  "_last_visit": "2026-12-08 05:12",
   "recent": [
+    {
+      "date": "2026-12-08 05:12",
+      "ts": "2026-12-08T13:12:25Z",
+      "loc": "Czechia",
+      "path": "/projects/self-rewriting",
+      "ref": "teams.public.onecdn.static.microsoft",
+      "browser": "Firefox 161",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
+    {
+      "date": "2026-12-08 04:41",
+      "ts": "2026-12-08T12:41:17Z",
+      "loc": "Virginia, US",
+      "path": "/projects/speechgym",
+      "ref": "",
+      "browser": "Chrome 148",
+      "system": "Windows 10",
+      "screen": "1800px",
+      "first": true
+    },
     {
       "date": "2026-12-08 04:07",
       "ts": "2026-12-08T12:07:06Z",
@@ -1921,30 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1470px",
       "first": true
-    },
-    {
-      "date": "2026-12-07 23:25",
-      "ts": "2026-12-08T07:25:03Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": false
-    },
-    {
-      "date": "2026-12-07 23:25",
-      "ts": "2026-12-08T07:25:05Z",
-      "loc": "Illinois, US",
-      "path": "/visitors",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": true
     }
   ],
-  "_recent_total": 14470,
+  "_recent_total": 14472,
   "_recent_shown": 30
 }
