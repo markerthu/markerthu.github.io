@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-07",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-08T01:18:32Z",
+  "_refreshed": "2026-12-08T02:18:24Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7006,
+  "_total": 7008,
   "_days": 30,
   "_range": "Nov. 8th - Dec. 7th",
   "locations": [
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-07",
-      "n": 80
+      "n": 82
     }
   ],
   "periods": {
-    "today": 80,
+    "today": 82,
     "yesterday": 167,
-    "d7": 2048,
+    "d7": 2050,
     "d7_prev": 2831,
-    "d30": 7006,
+    "d30": 7008,
     "d30_prev": 814,
-    "day_frac": 0.721,
+    "day_frac": 0.762,
     "yesterday_day": "2026-12-06"
   },
-  "_last_visit": "2026-12-07 17:13",
+  "_last_visit": "2026-12-07 17:41",
   "recent": [
+    {
+      "date": "2026-12-07 17:41",
+      "ts": "2026-12-08T01:41:07Z",
+      "loc": "California, US",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "2048px",
+      "first": true
+    },
+    {
+      "date": "2026-12-07 17:29",
+      "ts": "2026-12-08T01:29:58Z",
+      "loc": "South Korea",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1576px",
+      "first": true
+    },
     {
       "date": "2026-12-07 17:13",
       "ts": "2026-12-08T01:13:30Z",
@@ -1921,30 +1943,8 @@
       "system": "iOS 18.7",
       "screen": "375px",
       "first": true
-    },
-    {
-      "date": "2026-12-07 11:32",
-      "ts": "2026-12-07T19:32:54Z",
-      "loc": "California, US",
-      "path": "/projects",
-      "ref": "www.jiajunfan.com/publications",
-      "browser": "Chrome 157",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-07 11:31",
-      "ts": "2026-12-07T19:31:36Z",
-      "loc": "Texas, US",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "Firefox 161",
-      "system": "macOS 10.15",
-      "screen": "1710px",
-      "first": true
     }
   ],
-  "_recent_total": 14406,
+  "_recent_total": 14408,
   "_recent_shown": 30
 }
