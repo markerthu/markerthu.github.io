@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-08",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-08T11:18:30Z",
+  "_refreshed": "2026-12-08T12:18:08Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7052,
+  "_total": 7054,
   "_days": 30,
   "_range": "Nov. 9th - Dec. 8th",
   "locations": [
@@ -26,7 +26,7 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 417,
+      "count": 418,
       "cx": 263.6,
       "cy": 60.0,
       "r": 3.37
@@ -58,10 +58,10 @@
     {
       "code": "KR",
       "name": "South Korea",
-      "count": 195,
+      "count": 196,
       "cx": 307.5,
       "cy": 47.3,
-      "r": 2.87
+      "r": 2.88
     },
     {
       "code": "DE",
@@ -497,7 +497,7 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 417
+      "count": 418
     },
     {
       "code": "JP",
@@ -517,7 +517,7 @@
     {
       "code": "KR",
       "name": "South Korea",
-      "count": 195
+      "count": 196
     },
     {
       "code": "DE",
@@ -1176,7 +1176,7 @@
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1299
+      "count": 1300
     },
     {
       "path": "/cv",
@@ -1231,7 +1231,7 @@
     {
       "path": "/projects/speechgym",
       "title": "SpeechGym — Training Voice Agents with RL | Jiajun Fan",
-      "count": 31
+      "count": 32
     },
     {
       "path": "/404.html",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 794
+      "count": 796
     },
     {
       "name": "t.co",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4473
+      "count": 4475
     },
     {
       "name": "Safari",
@@ -1452,7 +1452,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2557
+      "count": 2558
     },
     {
       "name": "iOS",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1403
+      "count": 1404
     },
     {
       "name": "Android",
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-08",
-      "n": 20
+      "n": 22
     }
   ],
   "periods": {
-    "today": 20,
+    "today": 22,
     "yesterday": 115,
-    "d7": 1123,
+    "d7": 1125,
     "d7_prev": 3550,
-    "d30": 7052,
+    "d30": 7054,
     "d30_prev": 797,
-    "day_frac": 0.138,
+    "day_frac": 0.179,
     "yesterday_day": "2026-12-07"
   },
-  "_last_visit": "2026-12-08 03:13",
+  "_last_visit": "2026-12-08 04:07",
   "recent": [
+    {
+      "date": "2026-12-08 04:07",
+      "ts": "2026-12-08T12:07:06Z",
+      "loc": "South Korea",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2026-12-08 03:41",
+      "ts": "2026-12-08T11:41:13Z",
+      "loc": "India",
+      "path": "/projects/speechgym",
+      "ref": "Google",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1920px",
+      "first": true
+    },
     {
       "date": "2026-12-08 03:13",
       "ts": "2026-12-08T11:13:41Z",
@@ -1921,30 +1943,8 @@
       "system": "iOS 27.2",
       "screen": "430px",
       "first": true
-    },
-    {
-      "date": "2026-12-07 23:23",
-      "ts": "2026-12-08T07:23:01Z",
-      "loc": "Illinois, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": true
-    },
-    {
-      "date": "2026-12-07 23:22",
-      "ts": "2026-12-08T07:22:33Z",
-      "loc": "Texas, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "440px",
-      "first": true
     }
   ],
-  "_recent_total": 14468,
+  "_recent_total": 14470,
   "_recent_shown": 30
 }
