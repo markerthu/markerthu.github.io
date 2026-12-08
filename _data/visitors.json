@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-07",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-08T02:18:24Z",
+  "_refreshed": "2026-12-08T03:18:05Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7008,
+  "_total": 7010,
   "_days": 30,
   "_range": "Nov. 8th - Dec. 7th",
   "locations": [
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-07",
-      "n": 82
+      "n": 84
     }
   ],
   "periods": {
-    "today": 82,
+    "today": 84,
     "yesterday": 167,
-    "d7": 2050,
+    "d7": 2052,
     "d7_prev": 2831,
-    "d30": 7008,
+    "d30": 7010,
     "d30_prev": 814,
-    "day_frac": 0.762,
+    "day_frac": 0.803,
     "yesterday_day": "2026-12-06"
   },
-  "_last_visit": "2026-12-07 17:41",
+  "_last_visit": "2026-12-07 19:05",
   "recent": [
+    {
+      "date": "2026-12-07 19:05",
+      "ts": "2026-12-08T03:05:46Z",
+      "loc": "South Korea",
+      "path": "/year-archive",
+      "ref": "",
+      "browser": "Chrome 148",
+      "system": "Windows 10",
+      "screen": "1800px",
+      "first": true
+    },
+    {
+      "date": "2026-12-07 18:24",
+      "ts": "2026-12-08T02:24:11Z",
+      "loc": "Hong Kong",
+      "path": "/projects/self-upgrading",
+      "ref": "link.zhihu.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 18.7",
+      "screen": "402px",
+      "first": true
+    },
     {
       "date": "2026-12-07 17:41",
       "ts": "2026-12-08T01:41:07Z",
@@ -1921,30 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": true
-    },
-    {
-      "date": "2026-12-07 11:50",
-      "ts": "2026-12-07T19:50:01Z",
-      "loc": "Israel",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1536px",
-      "first": true
-    },
-    {
-      "date": "2026-12-07 11:38",
-      "ts": "2026-12-07T19:38:52Z",
-      "loc": "Spain",
-      "path": "/projects/self-rewriting",
-      "ref": "sentiers.media",
-      "browser": "Safari 18.7",
-      "system": "iOS 18.7",
-      "screen": "375px",
-      "first": true
     }
   ],
-  "_recent_total": 14408,
+  "_recent_total": 14410,
   "_recent_shown": 30
 }
