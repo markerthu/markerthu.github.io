@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-11",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-11T12:18:28Z",
+  "_refreshed": "2026-12-11T13:18:27Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7364,
+  "_total": 7366,
   "_days": 30,
   "_range": "Nov. 12th - Dec. 11th",
   "locations": [
@@ -154,7 +154,7 @@
     {
       "code": "US",
       "name": "Georgia, US",
-      "count": 119,
+      "count": 120,
       "cx": 97.0,
       "cy": 51.7,
       "r": 2.64
@@ -242,7 +242,7 @@
     {
       "code": "ES",
       "name": "Spain",
-      "count": 54,
+      "count": 55,
       "cx": 175.6,
       "cy": 43.8,
       "r": 2.37
@@ -416,19 +416,19 @@
       "r": 2.16
     },
     {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "count": 22,
+      "cx": 260.9,
+      "cy": 76.4,
+      "r": 2.16
+    },
+    {
       "code": "BD",
       "name": "Bangladesh",
       "count": 21,
       "cx": 270.6,
       "cy": 60.6,
-      "r": 2.15
-    },
-    {
-      "code": "LK",
-      "name": "Sri Lanka",
-      "count": 21,
-      "cx": 260.9,
-      "cy": 76.4,
       "r": 2.15
     },
     {
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4033
+      "count": 4034
     },
     {
       "code": "IN",
@@ -562,7 +562,7 @@
     {
       "code": "ES",
       "name": "Spain",
-      "count": 54
+      "count": 55
     },
     {
       "code": "TW",
@@ -625,13 +625,13 @@
       "count": 23
     },
     {
-      "code": "BD",
-      "name": "Bangladesh",
-      "count": 21
-    },
-    {
       "code": "LK",
       "name": "Sri Lanka",
+      "count": 22
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
       "count": 21
     },
     {
@@ -1058,7 +1058,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Georgia",
-      "count": 119,
+      "count": 120,
       "located": true
     },
     {
@@ -1171,12 +1171,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3871
+      "count": 3872
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1389
+      "count": 1390
     },
     {
       "path": "/cv",
@@ -1298,17 +1298,17 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2288
+      "count": 2289
+    },
+    {
+      "name": "www.linkedin.com",
+      "id": "www.linkedin.com",
+      "count": 889
     },
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
       "count": 889
-    },
-    {
-      "name": "www.linkedin.com",
-      "id": "www.linkedin.com",
-      "count": 888
     },
     {
       "name": "Google",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4652
+      "count": 4653
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2327
+      "count": 2328
     },
     {
       "name": "(unknown)",
@@ -1452,12 +1452,12 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2652
+      "count": 2653
     },
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2161
+      "count": 2162
     },
     {
       "name": "Windows",
@@ -1599,21 +1599,65 @@
     },
     {
       "day": "2026-12-11",
-      "n": 12
+      "n": 14
     }
   ],
   "periods": {
-    "today": 12,
+    "today": 14,
     "yesterday": 111,
-    "d7": 780,
+    "d7": 782,
     "d7_prev": 3434,
-    "d30": 7364,
+    "d30": 7366,
     "d30_prev": 770,
-    "day_frac": 0.179,
+    "day_frac": 0.221,
     "yesterday_day": "2026-12-10"
   },
-  "_last_visit": "2026-12-11 04:17",
+  "_last_visit": "2026-12-11 04:28",
   "recent": [
+    {
+      "date": "2026-12-11 04:28",
+      "ts": "2026-12-11T12:28:15Z",
+      "loc": "Austria",
+      "path": "/projects/self-rewriting",
+      "ref": "huggingface.co",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "2560px",
+      "first": false
+    },
+    {
+      "date": "2026-12-11 04:26",
+      "ts": "2026-12-11T12:26:09Z",
+      "loc": "Sri Lanka",
+      "path": "/projects/self-rewriting",
+      "ref": "www.linkedin.com",
+      "browser": "Chrome 150",
+      "system": "macOS 10.15",
+      "screen": "1440px",
+      "first": true
+    },
+    {
+      "date": "2026-12-11 04:23",
+      "ts": "2026-12-11T12:23:09Z",
+      "loc": "Georgia, US",
+      "path": "/",
+      "ref": "",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": true
+    },
+    {
+      "date": "2026-12-11 04:23",
+      "ts": "2026-12-11T12:23:22Z",
+      "loc": "Georgia, US",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": false
+    },
     {
       "date": "2026-12-11 04:17",
       "ts": "2026-12-11T12:17:15Z",
@@ -1899,52 +1943,8 @@
       "system": "iOS 27.2",
       "screen": "430px",
       "first": true
-    },
-    {
-      "date": "2026-12-10 20:31",
-      "ts": "2026-12-11T04:31:12Z",
-      "loc": "Virginia, US",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1728px",
-      "first": true
-    },
-    {
-      "date": "2026-12-10 20:17",
-      "ts": "2026-12-11T04:17:58Z",
-      "loc": "Georgia, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 27.2",
-      "system": "iOS 18.7",
-      "screen": "402px",
-      "first": true
-    },
-    {
-      "date": "2026-12-10 20:16",
-      "ts": "2026-12-11T04:16:50Z",
-      "loc": "Georgia, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Safari 26.5",
-      "system": "macOS 10.15",
-      "screen": "1352px",
-      "first": false
-    },
-    {
-      "date": "2026-12-10 20:15",
-      "ts": "2026-12-11T04:15:52Z",
-      "loc": "Georgia, US",
-      "path": "/cv",
-      "ref": "",
-      "browser": "Safari 26.5",
-      "system": "macOS 10.15",
-      "screen": "1352px",
-      "first": false
     }
   ],
-  "_recent_total": 14901,
+  "_recent_total": 14905,
   "_recent_shown": 30
 }
