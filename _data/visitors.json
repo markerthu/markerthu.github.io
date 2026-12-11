@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-11",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-11T08:18:32Z",
+  "_refreshed": "2026-12-11T09:18:08Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7352,
+  "_total": 7354,
   "_days": 30,
   "_range": "Nov. 12th - Dec. 11th",
   "locations": [
@@ -18,10 +18,10 @@
     {
       "code": "US",
       "name": "California, US",
-      "count": 929,
+      "count": 930,
       "cx": 60.0,
       "cy": 46.9,
-      "r": 4.14
+      "r": 4.15
     },
     {
       "code": "IN",
@@ -178,7 +178,7 @@
     {
       "code": "IT",
       "name": "Italy",
-      "count": 85,
+      "count": 86,
       "cx": 192.6,
       "cy": 40.9,
       "r": 2.51
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4031
+      "count": 4032
     },
     {
       "code": "IN",
@@ -542,7 +542,7 @@
     {
       "code": "IT",
       "name": "Italy",
-      "count": 85
+      "count": 86
     },
     {
       "code": "CH",
@@ -1002,7 +1002,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "California",
-      "count": 929,
+      "count": 930,
       "located": true
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3864
+      "count": 3865
     },
     {
       "path": "/",
@@ -1231,7 +1231,7 @@
     {
       "path": "/projects/speechgym",
       "title": "SpeechGym — Training Voice Agents with RL | Jiajun Fan",
-      "count": 35
+      "count": 36
     },
     {
       "path": "/projects/tf-opd",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 854
+      "count": 856
     },
     {
       "name": "t.co",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4641
+      "count": 4642
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2326
+      "count": 2327
     },
     {
       "name": "(unknown)",
@@ -1452,12 +1452,12 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2649
+      "count": 2650
     },
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2160
+      "count": 2161
     },
     {
       "name": "Windows",
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-11",
-      "n": 0
+      "n": 2
     }
   ],
   "periods": {
-    "today": 0,
+    "today": 2,
     "yesterday": 111,
-    "d7": 768,
+    "d7": 770,
     "d7_prev": 3434,
-    "d30": 7352,
+    "d30": 7354,
     "d30_prev": 770,
-    "day_frac": 0.013,
+    "day_frac": 0.054,
     "yesterday_day": "2026-12-10"
   },
-  "_last_visit": "2026-12-10 23:56",
+  "_last_visit": "2026-12-11 01:07",
   "recent": [
+    {
+      "date": "2026-12-11 01:07",
+      "ts": "2026-12-11T09:07:31Z",
+      "loc": "Italy",
+      "path": "/projects/self-rewriting",
+      "ref": "Google",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1440px",
+      "first": true
+    },
+    {
+      "date": "2026-12-11 00:39",
+      "ts": "2026-12-11T08:39:31Z",
+      "loc": "California, US",
+      "path": "/projects/speechgym",
+      "ref": "Google",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": true
+    },
     {
       "date": "2026-12-10 23:56",
       "ts": "2026-12-11T07:56:30Z",
@@ -1921,30 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": true
-    },
-    {
-      "date": "2026-12-10 18:55",
-      "ts": "2026-12-11T02:55:52Z",
-      "loc": "Georgia, US",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
-    },
-    {
-      "date": "2026-12-10 18:51",
-      "ts": "2026-12-11T02:51:16Z",
-      "loc": "Georgia, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Safari 27.3",
-      "system": "iOS 18.7",
-      "screen": "414px",
-      "first": false
     }
   ],
-  "_recent_total": 14885,
+  "_recent_total": 14887,
   "_recent_shown": 30
 }
