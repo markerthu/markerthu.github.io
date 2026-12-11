@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-11",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-11T10:18:04Z",
+  "_refreshed": "2026-12-11T11:18:28Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7357,
+  "_total": 7360,
   "_days": 30,
   "_range": "Nov. 12th - Dec. 11th",
   "locations": [
@@ -66,10 +66,10 @@
     {
       "code": "DE",
       "name": "Germany",
-      "count": 199,
+      "count": 201,
       "cx": 190.7,
       "cy": 33.0,
-      "r": 2.88
+      "r": 2.89
     },
     {
       "code": "KR",
@@ -432,6 +432,14 @@
       "r": 2.15
     },
     {
+      "code": "AT",
+      "name": "Austria",
+      "count": 20,
+      "cx": 193.5,
+      "cy": 36.4,
+      "r": 2.14
+    },
+    {
       "code": "BE",
       "name": "Belgium",
       "count": 20,
@@ -445,14 +453,6 @@
       "count": 19,
       "cx": 285.7,
       "cy": 46.7,
-      "r": 2.14
-    },
-    {
-      "code": "AT",
-      "name": "Austria",
-      "count": 19,
-      "cx": 193.5,
-      "cy": 36.4,
       "r": 2.14
     },
     {
@@ -522,7 +522,7 @@
     {
       "code": "DE",
       "name": "Germany",
-      "count": 199
+      "count": 201
     },
     {
       "code": "KR",
@@ -635,14 +635,14 @@
       "count": 21
     },
     {
-      "code": "BE",
-      "name": "Belgium",
+      "code": "AT",
+      "name": "Austria",
       "count": 20
     },
     {
-      "code": "AT",
-      "name": "Austria",
-      "count": 19
+      "code": "BE",
+      "name": "Belgium",
+      "count": 20
     },
     {
       "code": "ZA",
@@ -1171,12 +1171,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3868
+      "count": 3869
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1387
+      "count": 1388
     },
     {
       "path": "/cv",
@@ -1226,7 +1226,7 @@
     {
       "path": "/projects/adrpo",
       "title": "ADRPO — Adaptive Divergence for Generative Models | NeurIPS 2025",
-      "count": 45
+      "count": 46
     },
     {
       "path": "/projects/speechgym",
@@ -1301,19 +1301,19 @@
       "count": 2286
     },
     {
+      "name": "www.jiajunfan.com",
+      "id": "www.jiajunfan.com",
+      "count": 889
+    },
+    {
       "name": "www.linkedin.com",
       "id": "www.linkedin.com",
       "count": 888
     },
     {
-      "name": "www.jiajunfan.com",
-      "id": "www.jiajunfan.com",
-      "count": 888
-    },
-    {
       "name": "Google",
       "id": "Google",
-      "count": 857
+      "count": 858
     },
     {
       "name": "t.co",
@@ -1363,7 +1363,7 @@
     {
       "name": "huggingface.co",
       "id": "huggingface.co",
-      "count": 54
+      "count": 55
     },
     {
       "name": "www.youtube.com",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4645
+      "count": 4648
     },
     {
       "name": "Safari",
@@ -1452,7 +1452,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2651
+      "count": 2652
     },
     {
       "name": "iOS",
@@ -1467,7 +1467,7 @@
     {
       "name": "Android",
       "id": "Android",
-      "count": 799
+      "count": 801
     },
     {
       "name": "Linux",
@@ -1599,21 +1599,65 @@
     },
     {
       "day": "2026-12-11",
-      "n": 5
+      "n": 8
     }
   ],
   "periods": {
-    "today": 5,
+    "today": 8,
     "yesterday": 111,
-    "d7": 773,
+    "d7": 776,
     "d7_prev": 3434,
-    "d30": 7357,
+    "d30": 7360,
     "d30_prev": 770,
-    "day_frac": 0.095,
+    "day_frac": 0.138,
     "yesterday_day": "2026-12-10"
   },
-  "_last_visit": "2026-12-11 02:16",
+  "_last_visit": "2026-12-11 03:06",
   "recent": [
+    {
+      "date": "2026-12-11 03:06",
+      "ts": "2026-12-11T11:06:05Z",
+      "loc": "Germany",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Chrome 158",
+      "system": "Android 10",
+      "screen": "384px",
+      "first": true
+    },
+    {
+      "date": "2026-12-11 03:06",
+      "ts": "2026-12-11T11:06:27Z",
+      "loc": "Germany",
+      "path": "/projects/adrpo",
+      "ref": "www.jiajunfan.com",
+      "browser": "Chrome 158",
+      "system": "Android 10",
+      "screen": "384px",
+      "first": true
+    },
+    {
+      "date": "2026-12-11 02:58",
+      "ts": "2026-12-11T10:58:37Z",
+      "loc": "Netherlands",
+      "path": "/projects/self-rewriting",
+      "ref": "app.raindrop.io",
+      "browser": "Chrome 155",
+      "system": "Windows 10",
+      "screen": "1646px",
+      "first": false
+    },
+    {
+      "date": "2026-12-11 02:39",
+      "ts": "2026-12-11T10:39:19Z",
+      "loc": "Austria",
+      "path": "/projects/self-rewriting",
+      "ref": "huggingface.co",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "2560px",
+      "first": true
+    },
     {
       "date": "2026-12-11 02:16",
       "ts": "2026-12-11T10:16:38Z",
@@ -1899,52 +1943,8 @@
       "system": "iOS 18.7",
       "screen": "402px",
       "first": true
-    },
-    {
-      "date": "2026-12-10 19:54",
-      "ts": "2026-12-11T03:54:54Z",
-      "loc": "Illinois, US",
-      "path": "/publications",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 27.2",
-      "system": "iOS 18.7",
-      "screen": "402px",
-      "first": true
-    },
-    {
-      "date": "2026-12-10 19:39",
-      "ts": "2026-12-11T03:39:45Z",
-      "loc": "Georgia, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 27.2",
-      "system": "iOS 18.7",
-      "screen": "402px",
-      "first": true
-    },
-    {
-      "date": "2026-12-10 19:38",
-      "ts": "2026-12-11T03:38:35Z",
-      "loc": "Georgia, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Safari 27.2",
-      "system": "iOS 18.7",
-      "screen": "402px",
-      "first": true
-    },
-    {
-      "date": "2026-12-10 19:23",
-      "ts": "2026-12-11T03:23:16Z",
-      "loc": "California, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com/projects",
-      "browser": "Chrome 157",
-      "system": "macOS 10.15",
-      "screen": "1440px",
-      "first": true
     }
   ],
-  "_recent_total": 14893,
+  "_recent_total": 14897,
   "_recent_shown": 30
 }
