@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-11",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-11T15:53:23Z",
+  "_refreshed": "2026-12-11T17:18:05Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7373,
+  "_total": 7376,
   "_days": 30,
   "_range": "Nov. 12th - Dec. 11th",
   "locations": [
@@ -66,7 +66,7 @@
     {
       "code": "DE",
       "name": "Germany",
-      "count": 201,
+      "count": 202,
       "cx": 190.7,
       "cy": 33.0,
       "r": 2.89
@@ -154,10 +154,10 @@
     {
       "code": "US",
       "name": "Georgia, US",
-      "count": 123,
+      "count": 125,
       "cx": 97.0,
       "cy": 51.7,
-      "r": 2.65
+      "r": 2.66
     },
     {
       "code": "FR",
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4038
+      "count": 4040
     },
     {
       "code": "IN",
@@ -522,7 +522,7 @@
     {
       "code": "DE",
       "name": "Germany",
-      "count": 201
+      "count": 202
     },
     {
       "code": "KR",
@@ -1058,7 +1058,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Georgia",
-      "count": 123,
+      "count": 125,
       "located": true
     },
     {
@@ -1176,7 +1176,7 @@
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1393
+      "count": 1396
     },
     {
       "path": "/cv",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2291
+      "count": 2292
     },
     {
       "name": "www.linkedin.com",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 861
+      "count": 862
     },
     {
       "name": "t.co",
@@ -1396,6 +1396,11 @@
       "count": 24
     },
     {
+      "name": "www.bing.com",
+      "id": "www.bing.com",
+      "count": 20
+    },
+    {
       "name": "www.aocr.org",
       "id": "www.aocr.org",
       "count": 20
@@ -1414,23 +1419,18 @@
       "name": "3quarksdaily.com",
       "id": "3quarksdaily.com",
       "count": 19
-    },
-    {
-      "name": "www.bing.com",
-      "id": "www.bing.com",
-      "count": 19
     }
   ],
   "browsers": [
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4657
+      "count": 4658
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2330
+      "count": 2332
     },
     {
       "name": "(unknown)",
@@ -1452,17 +1452,17 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2655
+      "count": 2656
     },
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2165
+      "count": 2166
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1458
+      "count": 1459
     },
     {
       "name": "Android",
@@ -1599,21 +1599,54 @@
     },
     {
       "day": "2026-12-11",
-      "n": 21
+      "n": 24
     }
   ],
   "periods": {
-    "today": 21,
+    "today": 24,
     "yesterday": 111,
-    "d7": 789,
+    "d7": 792,
     "d7_prev": 3434,
-    "d30": 7373,
+    "d30": 7376,
     "d30_prev": 770,
-    "day_frac": 0.328,
+    "day_frac": 0.387,
     "yesterday_day": "2026-12-10"
   },
-  "_last_visit": "2026-12-11 07:35",
+  "_last_visit": "2026-12-11 08:17",
   "recent": [
+    {
+      "date": "2026-12-11 08:17",
+      "ts": "2026-12-11T16:17:12Z",
+      "loc": "Georgia, US",
+      "path": "/",
+      "ref": "www.bing.com",
+      "browser": "Safari 27.2",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
+    {
+      "date": "2026-12-11 08:04",
+      "ts": "2026-12-11T16:04:25Z",
+      "loc": "Georgia, US",
+      "path": "/",
+      "ref": "",
+      "browser": "Safari 11.0",
+      "system": "iOS 18.7",
+      "screen": "390px",
+      "first": true
+    },
+    {
+      "date": "2026-12-11 07:56",
+      "ts": "2026-12-11T15:56:51Z",
+      "loc": "Germany",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1536px",
+      "first": true
+    },
     {
       "date": "2026-12-11 07:35",
       "ts": "2026-12-11T15:35:10Z",
@@ -1910,41 +1943,8 @@
       "system": "iOS 27.2",
       "screen": "430px",
       "first": true
-    },
-    {
-      "date": "2026-12-10 23:56",
-      "ts": "2026-12-11T07:56:30Z",
-      "loc": "Florida, US",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 145",
-      "system": "Linux",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-10 23:54",
-      "ts": "2026-12-11T07:54:15Z",
-      "loc": "Taiwan",
-      "path": "/publications",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 27.2",
-      "system": "iOS 18.7",
-      "screen": "430px",
-      "first": true
-    },
-    {
-      "date": "2026-12-10 23:43",
-      "ts": "2026-12-11T07:43:13Z",
-      "loc": "Georgia, US",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1204px",
-      "first": true
     }
   ],
-  "_recent_total": 14912,
+  "_recent_total": 14915,
   "_recent_shown": 30
 }
