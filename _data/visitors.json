@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-11",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-11T09:18:08Z",
+  "_refreshed": "2026-12-11T10:18:04Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7354,
+  "_total": 7357,
   "_days": 30,
   "_range": "Nov. 12th - Dec. 11th",
   "locations": [
@@ -210,7 +210,7 @@
     {
       "code": "NL",
       "name": "Netherlands",
-      "count": 62,
+      "count": 63,
       "cx": 185.5,
       "cy": 31.9,
       "r": 2.41
@@ -552,7 +552,7 @@
     {
       "code": "NL",
       "name": "Netherlands",
-      "count": 62
+      "count": 63
     },
     {
       "code": "AU",
@@ -775,6 +775,11 @@
       "count": 5
     },
     {
+      "code": "LU",
+      "name": "Luxembourg",
+      "count": 5
+    },
+    {
       "code": "LV",
       "name": "Latvia",
       "count": 5
@@ -800,6 +805,11 @@
       "count": 4
     },
     {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "count": 4
+    },
+    {
       "code": "CO",
       "name": "Colombia",
       "count": 4
@@ -812,11 +822,6 @@
     {
       "code": "KH",
       "name": "Cambodia",
-      "count": 4
-    },
-    {
-      "code": "LU",
-      "name": "Luxembourg",
       "count": 4
     },
     {
@@ -837,11 +842,6 @@
     {
       "code": "AL",
       "name": "Albania",
-      "count": 3
-    },
-    {
-      "code": "AZ",
-      "name": "Azerbaijan",
       "count": 3
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3865
+      "count": 3868
     },
     {
       "path": "/",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 856
+      "count": 857
     },
     {
       "name": "t.co",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4642
+      "count": 4645
     },
     {
       "name": "Safari",
@@ -1452,7 +1452,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2650
+      "count": 2651
     },
     {
       "name": "iOS",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1453
+      "count": 1454
     },
     {
       "name": "Android",
@@ -1472,7 +1472,7 @@
     {
       "name": "Linux",
       "id": "Linux",
-      "count": 306
+      "count": 307
     },
     {
       "name": "Chrome OS",
@@ -1599,21 +1599,87 @@
     },
     {
       "day": "2026-12-11",
-      "n": 2
+      "n": 5
     }
   ],
   "periods": {
-    "today": 2,
+    "today": 5,
     "yesterday": 111,
-    "d7": 770,
+    "d7": 773,
     "d7_prev": 3434,
-    "d30": 7354,
+    "d30": 7357,
     "d30_prev": 770,
-    "day_frac": 0.054,
+    "day_frac": 0.095,
     "yesterday_day": "2026-12-10"
   },
-  "_last_visit": "2026-12-11 01:07",
+  "_last_visit": "2026-12-11 02:16",
   "recent": [
+    {
+      "date": "2026-12-11 02:16",
+      "ts": "2026-12-11T10:16:38Z",
+      "loc": "Netherlands",
+      "path": "/projects/self-rewriting",
+      "ref": "app.raindrop.io",
+      "browser": "Chrome 155",
+      "system": "Windows 10",
+      "screen": "1646px",
+      "first": true
+    },
+    {
+      "date": "2026-12-11 02:08",
+      "ts": "2026-12-11T10:08:43Z",
+      "loc": "Azerbaijan",
+      "path": "/projects/self-rewriting",
+      "ref": "Google",
+      "browser": "Chrome 151",
+      "system": "Linux",
+      "screen": "2880px",
+      "first": true
+    },
+    {
+      "date": "2026-12-11 02:01",
+      "ts": "2026-12-11T10:01:38Z",
+      "loc": "Luxembourg",
+      "path": "/projects/self-rewriting",
+      "ref": "explainx",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": false
+    },
+    {
+      "date": "2026-12-11 02:01",
+      "ts": "2026-12-11T10:01:46Z",
+      "loc": "Luxembourg",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": false
+    },
+    {
+      "date": "2026-12-11 01:29",
+      "ts": "2026-12-11T09:29:26Z",
+      "loc": "Luxembourg",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": false
+    },
+    {
+      "date": "2026-12-11 01:26",
+      "ts": "2026-12-11T09:26:08Z",
+      "loc": "Luxembourg",
+      "path": "/projects/self-rewriting",
+      "ref": "explainx",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
     {
       "date": "2026-12-11 01:07",
       "ts": "2026-12-11T09:07:31Z",
@@ -1877,74 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1440px",
       "first": true
-    },
-    {
-      "date": "2026-12-10 19:23",
-      "ts": "2026-12-11T03:23:45Z",
-      "loc": "California, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 157",
-      "system": "macOS 10.15",
-      "screen": "1440px",
-      "first": false
-    },
-    {
-      "date": "2026-12-10 19:22",
-      "ts": "2026-12-11T03:22:45Z",
-      "loc": "California, US",
-      "path": "/projects",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 157",
-      "system": "macOS 10.15",
-      "screen": "1440px",
-      "first": true
-    },
-    {
-      "date": "2026-12-10 19:19",
-      "ts": "2026-12-11T03:19:22Z",
-      "loc": "California, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Chrome 157",
-      "system": "macOS 10.15",
-      "screen": "1440px",
-      "first": true
-    },
-    {
-      "date": "2026-12-10 19:17",
-      "ts": "2026-12-11T03:17:24Z",
-      "loc": "Georgia, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 26.1",
-      "system": "iOS 18.7",
-      "screen": "440px",
-      "first": true
-    },
-    {
-      "date": "2026-12-10 19:16",
-      "ts": "2026-12-11T03:16:43Z",
-      "loc": "Georgia, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Safari 26.1",
-      "system": "iOS 18.7",
-      "screen": "440px",
-      "first": true
-    },
-    {
-      "date": "2026-12-10 18:55",
-      "ts": "2026-12-11T02:55:10Z",
-      "loc": "Georgia, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
     }
   ],
-  "_recent_total": 14887,
+  "_recent_total": 14893,
   "_recent_shown": 30
 }
