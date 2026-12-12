@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-11",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-12T02:18:25Z",
+  "_refreshed": "2026-12-12T03:18:09Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7409,
+  "_total": 7411,
   "_days": 30,
   "_range": "Nov. 12th - Dec. 11th",
   "locations": [
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-11",
-      "n": 57
+      "n": 59
     }
   ],
   "periods": {
-    "today": 57,
+    "today": 59,
     "yesterday": 111,
-    "d7": 825,
+    "d7": 827,
     "d7_prev": 3434,
-    "d30": 7409,
+    "d30": 7411,
     "d30_prev": 770,
-    "day_frac": 0.762,
+    "day_frac": 0.804,
     "yesterday_day": "2026-12-10"
   },
-  "_last_visit": "2026-12-11 16:45",
+  "_last_visit": "2026-12-11 19:10",
   "recent": [
+    {
+      "date": "2026-12-11 19:10",
+      "ts": "2026-12-12T03:10:40Z",
+      "loc": "Oregon, US",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 158",
+      "system": "Linux",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-11 18:59",
+      "ts": "2026-12-12T02:59:51Z",
+      "loc": "Japan",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Chrome 156",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
     {
       "date": "2026-12-11 16:45",
       "ts": "2026-12-12T00:45:44Z",
@@ -1921,30 +1943,8 @@
       "system": "iOS 27.2",
       "screen": "430px",
       "first": true
-    },
-    {
-      "date": "2026-12-11 09:54",
-      "ts": "2026-12-11T17:54:49Z",
-      "loc": "Georgia, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": false
-    },
-    {
-      "date": "2026-12-11 09:36",
-      "ts": "2026-12-11T17:36:32Z",
-      "loc": "Florida, US",
-      "path": "/projects/self-rewriting",
-      "ref": "chatgpt.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
     }
   ],
-  "_recent_total": 14950,
+  "_recent_total": 14952,
   "_recent_shown": 30
 }
