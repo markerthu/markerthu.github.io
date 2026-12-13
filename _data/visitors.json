@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-13",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-13T08:18:27Z",
+  "_refreshed": "2026-12-13T09:18:07Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7449,
+  "_total": 7451,
   "_days": 30,
   "_range": "Nov. 14th - Dec. 13th",
   "locations": [
@@ -456,19 +456,19 @@
       "r": 2.14
     },
     {
+      "code": "ZA",
+      "name": "South Africa",
+      "count": 19,
+      "cx": 204.7,
+      "cy": 112.6,
+      "r": 2.14
+    },
+    {
       "code": "CZ",
       "name": "Czechia",
       "count": 18,
       "cx": 195.8,
       "cy": 34.2,
-      "r": 2.13
-    },
-    {
-      "code": "ZA",
-      "name": "South Africa",
-      "count": 18,
-      "cx": 204.7,
-      "cy": 112.6,
       "r": 2.13
     },
     {
@@ -645,13 +645,13 @@
       "count": 20
     },
     {
-      "code": "CZ",
-      "name": "Czechia",
-      "count": 18
-    },
-    {
       "code": "ZA",
       "name": "South Africa",
+      "count": 19
+    },
+    {
+      "code": "CZ",
+      "name": "Czechia",
       "count": 18
     },
     {
@@ -760,6 +760,11 @@
       "count": 7
     },
     {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "count": 6
+    },
+    {
       "code": "BG",
       "name": "Bulgaria",
       "count": 6
@@ -768,11 +773,6 @@
       "code": "NO",
       "name": "Norway",
       "count": 6
-    },
-    {
-      "code": "AZ",
-      "name": "Azerbaijan",
-      "count": 5
     },
     {
       "code": "IR",
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3902
+      "count": 3903
     },
     {
       "path": "/",
@@ -1226,7 +1226,7 @@
     {
       "path": "/projects/adrpo",
       "title": "ADRPO — Adaptive Divergence for Generative Models | NeurIPS 2025",
-      "count": 47
+      "count": 48
     },
     {
       "path": "/projects/speechgym",
@@ -1303,7 +1303,7 @@
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 901
+      "count": 902
     },
     {
       "name": "www.linkedin.com",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 877
+      "count": 878
     },
     {
       "name": "t.co",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4707
+      "count": 4709
     },
     {
       "name": "Safari",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1477
+      "count": 1478
     },
     {
       "name": "Android",
@@ -1472,7 +1472,7 @@
     {
       "name": "Linux",
       "id": "Linux",
-      "count": 311
+      "count": 312
     },
     {
       "name": "Chrome OS",
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-13",
-      "n": 1
+      "n": 3
     }
   ],
   "periods": {
-    "today": 1,
+    "today": 3,
     "yesterday": 49,
-    "d7": 611,
+    "d7": 613,
     "d7_prev": 2729,
-    "d30": 7449,
+    "d30": 7451,
     "d30_prev": 742,
-    "day_frac": 0.013,
+    "day_frac": 0.053,
     "yesterday_day": "2026-12-12"
   },
-  "_last_visit": "2026-12-13 00:13",
+  "_last_visit": "2026-12-13 00:42",
   "recent": [
+    {
+      "date": "2026-12-13 00:42",
+      "ts": "2026-12-13T08:42:00Z",
+      "loc": "Azerbaijan",
+      "path": "/projects/self-rewriting",
+      "ref": "Google",
+      "browser": "Chrome 151",
+      "system": "Linux",
+      "screen": "2880px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 00:29",
+      "ts": "2026-12-13T08:29:06Z",
+      "loc": "South Africa",
+      "path": "/projects/adrpo",
+      "ref": "www.jiajunfan.com",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "1920px",
+      "first": true
+    },
     {
       "date": "2026-12-13 00:13",
       "ts": "2026-12-13T08:13:56Z",
@@ -1921,30 +1943,8 @@
       "system": "iOS 18.6",
       "screen": "390px",
       "first": true
-    },
-    {
-      "date": "2026-12-12 18:35",
-      "ts": "2026-12-13T02:35:17Z",
-      "loc": "California, US",
-      "path": "/publications",
-      "ref": "",
-      "browser": "Chrome 150",
-      "system": "Linux",
-      "screen": "1440px",
-      "first": true
-    },
-    {
-      "date": "2026-12-12 18:13",
-      "ts": "2026-12-13T02:13:26Z",
-      "loc": "Georgia, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "669px",
-      "first": false
     }
   ],
-  "_recent_total": 15044,
+  "_recent_total": 15046,
   "_recent_shown": 30
 }
