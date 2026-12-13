@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-13",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-13T16:18:06Z",
+  "_refreshed": "2026-12-13T17:18:11Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7488,
+  "_total": 7490,
   "_days": 30,
   "_range": "Nov. 14th - Dec. 13th",
   "locations": [
@@ -26,10 +26,10 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 435,
+      "count": 436,
       "cx": 263.6,
       "cy": 60.0,
-      "r": 3.4
+      "r": 3.41
     },
     {
       "code": "JP",
@@ -114,7 +114,7 @@
     {
       "code": "US",
       "name": "Georgia, US",
-      "count": 156,
+      "count": 157,
       "cx": 97.0,
       "cy": 51.7,
       "r": 2.76
@@ -492,12 +492,12 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4129
+      "count": 4130
     },
     {
       "code": "IN",
       "name": "India",
-      "count": 435
+      "count": 436
     },
     {
       "code": "JP",
@@ -1030,7 +1030,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Georgia",
-      "count": 156,
+      "count": 157,
       "located": true
     },
     {
@@ -1171,12 +1171,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3916
+      "count": 3917
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1424
+      "count": 1425
     },
     {
       "path": "/cv",
@@ -1308,7 +1308,7 @@
     {
       "name": "www.linkedin.com",
       "id": "www.linkedin.com",
-      "count": 897
+      "count": 898
     },
     {
       "name": "Google",
@@ -1338,7 +1338,7 @@
     {
       "name": "scholar.google.com",
       "id": "scholar.google.com",
-      "count": 129
+      "count": 130
     },
     {
       "name": "www.jiajunfan.com/publications",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4741
+      "count": 4743
     },
     {
       "name": "Safari",
@@ -1452,7 +1452,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2686
+      "count": 2687
     },
     {
       "name": "iOS",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1506
+      "count": 1507
     },
     {
       "name": "Android",
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-13",
-      "n": 40
+      "n": 42
     }
   ],
   "periods": {
-    "today": 40,
+    "today": 42,
     "yesterday": 49,
-    "d7": 650,
+    "d7": 652,
     "d7_prev": 2729,
-    "d30": 7488,
+    "d30": 7490,
     "d30_prev": 742,
-    "day_frac": 0.345,
+    "day_frac": 0.388,
     "yesterday_day": "2026-12-12"
   },
-  "_last_visit": "2026-12-13 08:10",
+  "_last_visit": "2026-12-13 08:53",
   "recent": [
+    {
+      "date": "2026-12-13 08:53",
+      "ts": "2026-12-13T16:53:36Z",
+      "loc": "India",
+      "path": "/projects/self-rewriting",
+      "ref": "www.linkedin.com",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 08:33",
+      "ts": "2026-12-13T16:33:15Z",
+      "loc": "Georgia, US",
+      "path": "/",
+      "ref": "scholar.google.com",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1800px",
+      "first": true
+    },
     {
       "date": "2026-12-13 08:10",
       "ts": "2026-12-13T16:10:55Z",
@@ -1921,30 +1943,8 @@
       "system": "Windows 10",
       "screen": "3440px",
       "first": true
-    },
-    {
-      "date": "2026-12-13 06:13",
-      "ts": "2026-12-13T14:13:15Z",
-      "loc": "Czechia",
-      "path": "/404.html",
-      "ref": "",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "3440px",
-      "first": false
-    },
-    {
-      "date": "2026-12-13 06:12",
-      "ts": "2026-12-13T14:12:59Z",
-      "loc": "Czechia",
-      "path": "/publications",
-      "ref": "www.jiajunfan.com/project%C3%BAself-rewriting",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "3440px",
-      "first": true
     }
   ],
-  "_recent_total": 15096,
+  "_recent_total": 15098,
   "_recent_shown": 30
 }
