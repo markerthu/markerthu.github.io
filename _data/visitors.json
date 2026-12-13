@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-13",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-13T19:18:14Z",
+  "_refreshed": "2026-12-13T20:18:13Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7494,
+  "_total": 7495,
   "_days": 30,
   "_range": "Nov. 14th - Dec. 13th",
   "locations": [
@@ -570,6 +570,11 @@
       "count": 49
     },
     {
+      "code": "CN",
+      "name": "China",
+      "count": 46
+    },
+    {
       "code": "VN",
       "name": "Vietnam",
       "count": 46
@@ -577,11 +582,6 @@
     {
       "code": "BR",
       "name": "Brazil",
-      "count": 45
-    },
-    {
-      "code": "CN",
-      "name": "China",
       "count": 45
     },
     {
@@ -1186,7 +1186,7 @@
     {
       "path": "/publications",
       "title": "Publications — Jiajun Fan",
-      "count": 366
+      "count": 367
     },
     {
       "path": "/projects",
@@ -1303,7 +1303,7 @@
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 904
+      "count": 905
     },
     {
       "name": "www.linkedin.com",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4747
+      "count": 4748
     },
     {
       "name": "Safari",
@@ -1467,7 +1467,7 @@
     {
       "name": "Android",
       "id": "Android",
-      "count": 809
+      "count": 810
     },
     {
       "name": "Linux",
@@ -1599,21 +1599,32 @@
     },
     {
       "day": "2026-12-13",
-      "n": 46
+      "n": 47
     }
   ],
   "periods": {
-    "today": 46,
+    "today": 47,
     "yesterday": 49,
-    "d7": 656,
+    "d7": 657,
     "d7_prev": 2729,
-    "d30": 7494,
+    "d30": 7495,
     "d30_prev": 742,
-    "day_frac": 0.471,
+    "day_frac": 0.512,
     "yesterday_day": "2026-12-12"
   },
-  "_last_visit": "2026-12-13 10:43",
+  "_last_visit": "2026-12-13 12:11",
   "recent": [
+    {
+      "date": "2026-12-13 12:11",
+      "ts": "2026-12-13T20:11:40Z",
+      "loc": "Sichuan, CN",
+      "path": "/publications",
+      "ref": "www.jiajunfan.com",
+      "browser": "Chrome 158",
+      "system": "Android 10",
+      "screen": "400px",
+      "first": true
+    },
     {
       "date": "2026-12-13 10:43",
       "ts": "2026-12-13T18:43:55Z",
@@ -1932,19 +1943,8 @@
       "system": "Windows 10",
       "screen": "2560px",
       "first": true
-    },
-    {
-      "date": "2026-12-13 07:52",
-      "ts": "2026-12-13T15:52:43Z",
-      "loc": "United States",
-      "path": "/projects/procedure-aware-rl",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": true
     }
   ],
-  "_recent_total": 15108,
+  "_recent_total": 15109,
   "_recent_shown": 30
 }
