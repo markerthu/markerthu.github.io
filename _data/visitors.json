@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-13",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-13T13:55:55Z",
+  "_refreshed": "2026-12-13T15:18:12Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7466,
+  "_total": 7470,
   "_days": 30,
   "_range": "Nov. 14th - Dec. 13th",
   "locations": [
@@ -50,10 +50,10 @@
     {
       "code": "CA",
       "name": "Canada",
-      "count": 225,
+      "count": 226,
       "cx": 88.9,
       "cy": 27.5,
-      "r": 2.95
+      "r": 2.96
     },
     {
       "code": "GB",
@@ -440,6 +440,14 @@
       "r": 2.15
     },
     {
+      "code": "CZ",
+      "name": "Czechia",
+      "count": 21,
+      "cx": 195.8,
+      "cy": 34.2,
+      "r": 2.15
+    },
+    {
       "code": "AT",
       "name": "Austria",
       "count": 20,
@@ -462,14 +470,6 @@
       "cx": 204.7,
       "cy": 112.6,
       "r": 2.14
-    },
-    {
-      "code": "CZ",
-      "name": "Czechia",
-      "count": 18,
-      "cx": 195.8,
-      "cy": 34.2,
-      "r": 2.13
     },
     {
       "code": "US",
@@ -512,7 +512,7 @@
     {
       "code": "CA",
       "name": "Canada",
-      "count": 225
+      "count": 226
     },
     {
       "code": "GB",
@@ -635,6 +635,11 @@
       "count": 22
     },
     {
+      "code": "CZ",
+      "name": "Czechia",
+      "count": 21
+    },
+    {
       "code": "AT",
       "name": "Austria",
       "count": 20
@@ -648,11 +653,6 @@
       "code": "ZA",
       "name": "South Africa",
       "count": 19
-    },
-    {
-      "code": "CZ",
-      "name": "Czechia",
-      "count": 18
     },
     {
       "code": "HU",
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3912
+      "count": 3913
     },
     {
       "path": "/",
@@ -1186,12 +1186,12 @@
     {
       "path": "/publications",
       "title": "Publications — Jiajun Fan",
-      "count": 363
+      "count": 364
     },
     {
       "path": "/projects",
       "title": "",
-      "count": 243
+      "count": 244
     },
     {
       "path": "/projects/self-upgrading",
@@ -1234,6 +1234,11 @@
       "count": 35
     },
     {
+      "path": "/404.html",
+      "title": "404 — Page Not Found - Jiajun Fan",
+      "count": 25
+    },
+    {
       "path": "/projects/cesar",
       "title": "CESAR — Audio LLM Reasoning | ICLR 2026",
       "count": 25
@@ -1241,11 +1246,6 @@
     {
       "path": "/projects/lbc",
       "title": "LBC — 24 Atari World Records | ICLR 2023 Oral",
-      "count": 24
-    },
-    {
-      "path": "/404.html",
-      "title": "404 — Page Not Found - Jiajun Fan",
       "count": 24
     },
     {
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2311
+      "count": 2312
     },
     {
       "name": "www.jiajunfan.com",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 880
+      "count": 881
     },
     {
       "name": "t.co",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4722
+      "count": 4725
     },
     {
       "name": "Safari",
@@ -1440,7 +1440,7 @@
     {
       "name": "Firefox",
       "id": "Firefox",
-      "count": 180
+      "count": 181
     },
     {
       "name": "Dalvik",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1487
+      "count": 1490
     },
     {
       "name": "Android",
@@ -1472,7 +1472,7 @@
     {
       "name": "Linux",
       "id": "Linux",
-      "count": 313
+      "count": 314
     },
     {
       "name": "Chrome OS",
@@ -1599,21 +1599,87 @@
     },
     {
       "day": "2026-12-13",
-      "n": 18
+      "n": 22
     }
   ],
   "periods": {
-    "today": 18,
+    "today": 22,
     "yesterday": 49,
-    "d7": 628,
+    "d7": 632,
     "d7_prev": 2729,
-    "d30": 7466,
+    "d30": 7470,
     "d30_prev": 742,
-    "day_frac": 0.247,
+    "day_frac": 0.304,
     "yesterday_day": "2026-12-12"
   },
-  "_last_visit": "2026-12-13 05:15",
+  "_last_visit": "2026-12-13 06:55",
   "recent": [
+    {
+      "date": "2026-12-13 06:55",
+      "ts": "2026-12-13T14:55:25Z",
+      "loc": "Canada",
+      "path": "/projects/self-rewriting",
+      "ref": "Google",
+      "browser": "Firefox 162",
+      "system": "Linux",
+      "screen": "1824px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 06:13",
+      "ts": "2026-12-13T14:13:05Z",
+      "loc": "Czechia",
+      "path": "/404.html",
+      "ref": "",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "3440px",
+      "first": false
+    },
+    {
+      "date": "2026-12-13 06:13",
+      "ts": "2026-12-13T14:13:07Z",
+      "loc": "Czechia",
+      "path": "/projects",
+      "ref": "www.jiajunfan.com/project%C3%BAself-rewriting",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "3440px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 06:13",
+      "ts": "2026-12-13T14:13:15Z",
+      "loc": "Czechia",
+      "path": "/404.html",
+      "ref": "",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "3440px",
+      "first": false
+    },
+    {
+      "date": "2026-12-13 06:12",
+      "ts": "2026-12-13T14:12:59Z",
+      "loc": "Czechia",
+      "path": "/publications",
+      "ref": "www.jiajunfan.com/project%C3%BAself-rewriting",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "3440px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 06:11",
+      "ts": "2026-12-13T14:11:52Z",
+      "loc": "Czechia",
+      "path": "/404.html",
+      "ref": "",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "3440px",
+      "first": true
+    },
     {
       "date": "2026-12-13 05:15",
       "ts": "2026-12-13T13:15:43Z",
@@ -1877,74 +1943,8 @@
       "system": "Windows 10",
       "screen": "800px",
       "first": true
-    },
-    {
-      "date": "2026-12-12 21:25",
-      "ts": "2026-12-13T05:25:52Z",
-      "loc": "Georgia, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
-    },
-    {
-      "date": "2026-12-12 21:22",
-      "ts": "2026-12-13T05:22:04Z",
-      "loc": "Canada",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
-    },
-    {
-      "date": "2026-12-12 21:21",
-      "ts": "2026-12-13T05:21:43Z",
-      "loc": "Japan",
-      "path": "/projects/tf-opd",
-      "ref": "www.jiajunfan.com/publications",
-      "browser": "Chrome 158",
-      "system": "Android 10",
-      "screen": "400px",
-      "first": true
-    },
-    {
-      "date": "2026-12-12 21:19",
-      "ts": "2026-12-13T05:19:57Z",
-      "loc": "Canada",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
-    },
-    {
-      "date": "2026-12-12 21:02",
-      "ts": "2026-12-13T05:02:13Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
-    },
-    {
-      "date": "2026-12-12 21:02",
-      "ts": "2026-12-13T05:02:17Z",
-      "loc": "Illinois, US",
-      "path": "/visitors",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
     }
   ],
-  "_recent_total": 15065,
+  "_recent_total": 15071,
   "_recent_shown": 30
 }
