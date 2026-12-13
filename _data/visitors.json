@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-13",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-13T15:18:12Z",
+  "_refreshed": "2026-12-13T16:18:06Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7470,
+  "_total": 7488,
   "_days": 30,
   "_range": "Nov. 14th - Dec. 13th",
   "locations": [
@@ -18,7 +18,7 @@
     {
       "code": "US",
       "name": "California, US",
-      "count": 941,
+      "count": 942,
       "cx": 60.0,
       "cy": 46.9,
       "r": 4.16
@@ -137,6 +137,14 @@
     },
     {
       "code": "US",
+      "name": "United States, other regions",
+      "count": 144,
+      "cx": 89.6,
+      "cy": 45.7,
+      "r": 2.72
+    },
+    {
+      "code": "US",
       "name": "Oregon, US",
       "count": 139,
       "cx": 59.2,
@@ -150,14 +158,6 @@
       "cx": 105.3,
       "cy": 43.8,
       "r": 2.68
-    },
-    {
-      "code": "US",
-      "name": "United States, other regions",
-      "count": 128,
-      "cx": 89.6,
-      "cy": 45.7,
-      "r": 2.67
     },
     {
       "code": "FR",
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4112
+      "count": 4129
     },
     {
       "code": "IN",
@@ -850,6 +850,11 @@
       "count": 3
     },
     {
+      "code": "DO",
+      "name": "Dominican Republic",
+      "count": 3
+    },
+    {
       "code": "DZ",
       "name": "Algeria",
       "count": 3
@@ -872,11 +877,6 @@
     {
       "code": "CM",
       "name": "Cameroon",
-      "count": 2
-    },
-    {
-      "code": "DO",
-      "name": "Dominican Republic",
       "count": 2
     },
     {
@@ -1002,7 +1002,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "California",
-      "count": 941,
+      "count": 942,
       "located": true
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3913
+      "count": 3916
     },
     {
       "path": "/",
@@ -1186,7 +1186,7 @@
     {
       "path": "/publications",
       "title": "Publications — Jiajun Fan",
-      "count": 364
+      "count": 365
     },
     {
       "path": "/projects",
@@ -1196,7 +1196,7 @@
     {
       "path": "/projects/self-upgrading",
       "title": "Self-Upgrading Embodied Agents | Jiajun Fan",
-      "count": 151
+      "count": 152
     },
     {
       "path": "/year-archive",
@@ -1226,12 +1226,17 @@
     {
       "path": "/projects/adrpo",
       "title": "ADRPO — Adaptive Divergence for Generative Models | NeurIPS 2025",
-      "count": 48
+      "count": 49
     },
     {
       "path": "/projects/speechgym",
       "title": "SpeechGym — Training Voice Agents with RL | Jiajun Fan",
-      "count": 35
+      "count": 36
+    },
+    {
+      "path": "/projects/lbc",
+      "title": "LBC — 24 Atari World Records | ICLR 2023 Oral",
+      "count": 25
     },
     {
       "path": "/404.html",
@@ -1244,49 +1249,44 @@
       "count": 25
     },
     {
-      "path": "/projects/lbc",
-      "title": "LBC — 24 Atari World Records | ICLR 2023 Oral",
-      "count": 24
-    },
-    {
       "path": "/projects/tf-opd",
       "title": "TF-OPD — Training-Free On-Policy Distillation | Jiajun Fan",
-      "count": 23
+      "count": 24
     },
     {
       "path": "/projects/audiorsi",
       "title": "AudioRSI — Recursively Self-Improving Audio Reasoners | Jiajun Fan",
-      "count": 21
+      "count": 22
     },
     {
       "path": "/projects/proteinzero",
       "title": "ProteinZero — Self-Improving Protein Generation | TMLR 2026",
-      "count": 21
+      "count": 22
     },
     {
       "path": "/projects/procedure-aware-rl",
       "title": "Procedure-Aware RL for Tool-Augmented LLMs | COLM 2026",
-      "count": 18
+      "count": 19
     },
     {
       "path": "/projects/keystone",
       "title": "Keystone: Judging Previews at Key Steps for Test-Time Search in Diffusion Models | Jiajun Fan",
-      "count": 14
+      "count": 15
     },
     {
       "path": "/projects/vanguard",
       "title": "Vanguard: Knowing When to Trust the Draft in Speculative Vision-Language Agents | Jiajun Fan",
-      "count": 13
+      "count": 14
     },
     {
       "path": "/projects/read-the-mind",
       "title": "Can We Read the Mind of an Audio LLM? | Jiajun Fan",
-      "count": 12
+      "count": 13
     },
     {
       "path": "/projects/orw-cfm-w2",
       "title": "ORW-CFM-W2 — Flow Matching RLHF | ICLR 2025",
-      "count": 9
+      "count": 10
     },
     {
       "path": "/blog/reading-papers",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2312
+      "count": 2330
     },
     {
       "name": "www.jiajunfan.com",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4725
+      "count": 4741
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2364
+      "count": 2366
     },
     {
       "name": "(unknown)",
@@ -1457,12 +1457,12 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2195
+      "count": 2197
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1490
+      "count": 1506
     },
     {
       "name": "Android",
@@ -1599,21 +1599,296 @@
     },
     {
       "day": "2026-12-13",
-      "n": 22
+      "n": 40
     }
   ],
   "periods": {
-    "today": 22,
+    "today": 40,
     "yesterday": 49,
-    "d7": 632,
+    "d7": 650,
     "d7_prev": 2729,
-    "d30": 7470,
+    "d30": 7488,
     "d30_prev": 742,
-    "day_frac": 0.304,
+    "day_frac": 0.345,
     "yesterday_day": "2026-12-12"
   },
-  "_last_visit": "2026-12-13 06:55",
+  "_last_visit": "2026-12-13 08:10",
   "recent": [
+    {
+      "date": "2026-12-13 08:10",
+      "ts": "2026-12-13T16:10:55Z",
+      "loc": "Dominican Republic",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Safari 27.2",
+      "system": "iOS 18.7",
+      "screen": "393px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:59",
+      "ts": "2026-12-13T15:59:35Z",
+      "loc": "California, US",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Safari 11.0",
+      "system": "iOS 26.5",
+      "screen": "393px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:54",
+      "ts": "2026-12-13T15:54:03Z",
+      "loc": "United States",
+      "path": "/projects/cesar",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": false
+    },
+    {
+      "date": "2026-12-13 07:53",
+      "ts": "2026-12-13T15:53:12Z",
+      "loc": "United States",
+      "path": "/projects/lbc",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:53",
+      "ts": "2026-12-13T15:53:12Z",
+      "loc": "United States",
+      "path": "/projects/gdi",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:53",
+      "ts": "2026-12-13T15:53:12Z",
+      "loc": "United States",
+      "path": "/projects/ac-flow",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:53",
+      "ts": "2026-12-13T15:53:12Z",
+      "loc": "United States",
+      "path": "/projects/orw-cfm-w2",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:53",
+      "ts": "2026-12-13T15:53:38Z",
+      "loc": "United States",
+      "path": "/projects/proteinzero",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": false
+    },
+    {
+      "date": "2026-12-13 07:53",
+      "ts": "2026-12-13T15:53:50Z",
+      "loc": "United States",
+      "path": "/",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": false
+    },
+    {
+      "date": "2026-12-13 07:53",
+      "ts": "2026-12-13T15:53:50Z",
+      "loc": "United States",
+      "path": "/publications",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:52",
+      "ts": "2026-12-13T15:52:23Z",
+      "loc": "United States",
+      "path": "/projects/audiorsi",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:52",
+      "ts": "2026-12-13T15:52:23Z",
+      "loc": "United States",
+      "path": "/projects/read-the-mind",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:52",
+      "ts": "2026-12-13T15:52:23Z",
+      "loc": "United States",
+      "path": "/projects/tf-opd",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:52",
+      "ts": "2026-12-13T15:52:23Z",
+      "loc": "United States",
+      "path": "/projects/speechgym",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:52",
+      "ts": "2026-12-13T15:52:43Z",
+      "loc": "United States",
+      "path": "/projects/proteinzero",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:52",
+      "ts": "2026-12-13T15:52:43Z",
+      "loc": "United States",
+      "path": "/projects/cesar",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": false
+    },
+    {
+      "date": "2026-12-13 07:52",
+      "ts": "2026-12-13T15:52:43Z",
+      "loc": "United States",
+      "path": "/projects/adrpo",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:52",
+      "ts": "2026-12-13T15:52:43Z",
+      "loc": "United States",
+      "path": "/projects/procedure-aware-rl",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:51",
+      "ts": "2026-12-13T15:51:33Z",
+      "loc": "United States",
+      "path": "/projects",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": false
+    },
+    {
+      "date": "2026-12-13 07:51",
+      "ts": "2026-12-13T15:51:44Z",
+      "loc": "United States",
+      "path": "/projects/vanguard",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:51",
+      "ts": "2026-12-13T15:51:44Z",
+      "loc": "United States",
+      "path": "/projects/keystone",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:51",
+      "ts": "2026-12-13T15:51:44Z",
+      "loc": "United States",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:51",
+      "ts": "2026-12-13T15:51:44Z",
+      "loc": "United States",
+      "path": "/projects/self-upgrading",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 07:45",
+      "ts": "2026-12-13T15:45:15Z",
+      "loc": "United States",
+      "path": "/projects/cesar",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": false
+    },
+    {
+      "date": "2026-12-13 07:45",
+      "ts": "2026-12-13T15:45:20Z",
+      "loc": "United States",
+      "path": "/",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": false
+    },
     {
       "date": "2026-12-13 06:55",
       "ts": "2026-12-13T14:55:25Z",
@@ -1668,283 +1943,8 @@
       "system": "Windows 10",
       "screen": "3440px",
       "first": true
-    },
-    {
-      "date": "2026-12-13 06:11",
-      "ts": "2026-12-13T14:11:52Z",
-      "loc": "Czechia",
-      "path": "/404.html",
-      "ref": "",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "3440px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 05:15",
-      "ts": "2026-12-13T13:15:43Z",
-      "loc": "Sweden",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1536px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 04:04",
-      "ts": "2026-12-13T12:04:15Z",
-      "loc": "United States",
-      "path": "/projects/cesar",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 04:04",
-      "ts": "2026-12-13T12:04:39Z",
-      "loc": "United States",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 04:04",
-      "ts": "2026-12-13T12:04:48Z",
-      "loc": "United States",
-      "path": "/projects",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 03:54",
-      "ts": "2026-12-13T11:54:51Z",
-      "loc": "Singapore",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "Chrome 158",
-      "system": "Linux",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 02:59",
-      "ts": "2026-12-13T10:59:59Z",
-      "loc": "Hong Kong",
-      "path": "/",
-      "ref": "www.jiajunfan.com/cv",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": false
-    },
-    {
-      "date": "2026-12-13 02:58",
-      "ts": "2026-12-13T10:58:10Z",
-      "loc": "Hong Kong",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": false
-    },
-    {
-      "date": "2026-12-13 02:58",
-      "ts": "2026-12-13T10:58:51Z",
-      "loc": "Hong Kong",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": false
-    },
-    {
-      "date": "2026-12-13 02:48",
-      "ts": "2026-12-13T10:48:17Z",
-      "loc": "Hong Kong",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": false
-    },
-    {
-      "date": "2026-12-13 02:44",
-      "ts": "2026-12-13T10:44:09Z",
-      "loc": "Hong Kong",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 02:44",
-      "ts": "2026-12-13T10:44:14Z",
-      "loc": "Hong Kong",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 02:40",
-      "ts": "2026-12-13T10:40:01Z",
-      "loc": "New Mexico, US",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "3072px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 02:28",
-      "ts": "2026-12-13T10:28:51Z",
-      "loc": "Australia",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Safari 27.2",
-      "system": "macOS 10.15",
-      "screen": "1728px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 02:21",
-      "ts": "2026-12-13T10:21:01Z",
-      "loc": "Switzerland",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "390px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 01:39",
-      "ts": "2026-12-13T09:39:29Z",
-      "loc": "Bangladesh",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1280px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 01:38",
-      "ts": "2026-12-13T09:38:00Z",
-      "loc": "China",
-      "path": "/projects/self-rewriting",
-      "ref": "Google",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 01:38",
-      "ts": "2026-12-13T09:38:15Z",
-      "loc": "Bangladesh",
-      "path": "/projects/self-rewriting",
-      "ref": "www.facebook.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1280px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 01:38",
-      "ts": "2026-12-13T09:38:59Z",
-      "loc": "Bangladesh",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 148",
-      "system": "Android 10",
-      "screen": "360px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 01:25",
-      "ts": "2026-12-13T09:25:49Z",
-      "loc": "Bangladesh",
-      "path": "/projects/self-rewriting",
-      "ref": "www.facebook.com",
-      "browser": "Chrome 158",
-      "system": "Android 16",
-      "screen": "360px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 00:42",
-      "ts": "2026-12-13T08:42:00Z",
-      "loc": "Azerbaijan",
-      "path": "/projects/self-rewriting",
-      "ref": "Google",
-      "browser": "Chrome 151",
-      "system": "Linux",
-      "screen": "2880px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 00:29",
-      "ts": "2026-12-13T08:29:06Z",
-      "loc": "South Africa",
-      "path": "/projects/adrpo",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 00:13",
-      "ts": "2026-12-13T08:13:56Z",
-      "loc": "Texas, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 118",
-      "system": "Windows 10",
-      "screen": "800px",
-      "first": true
-    },
-    {
-      "date": "2026-12-12 23:28",
-      "ts": "2026-12-13T07:28:39Z",
-      "loc": "Moskovskaya, RU",
-      "path": "/blog/reading-papers",
-      "ref": "www.aocr.org",
-      "browser": "Chrome 146",
-      "system": "Windows 10",
-      "screen": "800px",
-      "first": true
-    },
-    {
-      "date": "2026-12-12 22:47",
-      "ts": "2026-12-13T06:47:07Z",
-      "loc": "Brazil",
-      "path": "/projects/adrpo",
-      "ref": "www.aocr.org",
-      "browser": "Chrome 146",
-      "system": "Windows 10",
-      "screen": "800px",
-      "first": true
     }
   ],
-  "_recent_total": 15071,
+  "_recent_total": 15096,
   "_recent_shown": 30
 }
