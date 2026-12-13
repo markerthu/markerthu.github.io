@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-13",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-13T12:18:29Z",
+  "_refreshed": "2026-12-13T13:18:13Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7465,
+  "_total": 7466,
   "_days": 30,
   "_range": "Nov. 14th - Dec. 13th",
   "locations": [
@@ -352,19 +352,19 @@
       "r": 2.21
     },
     {
+      "code": "SE",
+      "name": "Sweden",
+      "count": 29,
+      "cx": 196.6,
+      "cy": 21.3,
+      "r": 2.21
+    },
+    {
       "code": "US",
       "name": "Connecticut, US",
       "count": 28,
       "cx": 107.3,
       "cy": 42.4,
-      "r": 2.21
-    },
-    {
-      "code": "SE",
-      "name": "Sweden",
-      "count": 28,
-      "cx": 196.6,
-      "cy": 21.3,
       "r": 2.21
     },
     {
@@ -612,7 +612,7 @@
     {
       "code": "SE",
       "name": "Sweden",
-      "count": 28
+      "count": 29
     },
     {
       "code": "BD",
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3911
+      "count": 3912
     },
     {
       "path": "/",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2310
+      "count": 2311
     },
     {
       "name": "www.jiajunfan.com",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4721
+      "count": 4722
     },
     {
       "name": "Safari",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1486
+      "count": 1487
     },
     {
       "name": "Android",
@@ -1599,21 +1599,32 @@
     },
     {
       "day": "2026-12-13",
-      "n": 17
+      "n": 18
     }
   ],
   "periods": {
-    "today": 17,
+    "today": 18,
     "yesterday": 49,
-    "d7": 627,
+    "d7": 628,
     "d7_prev": 2729,
-    "d30": 7465,
+    "d30": 7466,
     "d30_prev": 742,
-    "day_frac": 0.179,
+    "day_frac": 0.221,
     "yesterday_day": "2026-12-12"
   },
-  "_last_visit": "2026-12-13 04:04",
+  "_last_visit": "2026-12-13 05:15",
   "recent": [
+    {
+      "date": "2026-12-13 05:15",
+      "ts": "2026-12-13T13:15:43Z",
+      "loc": "Sweden",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "1536px",
+      "first": true
+    },
     {
       "date": "2026-12-13 04:04",
       "ts": "2026-12-13T12:04:15Z",
@@ -1932,19 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": true
-    },
-    {
-      "date": "2026-12-12 21:01",
-      "ts": "2026-12-13T05:01:14Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
     }
   ],
-  "_recent_total": 15064,
+  "_recent_total": 15065,
   "_recent_shown": 30
 }
