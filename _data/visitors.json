@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-13",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-13T11:18:22Z",
+  "_refreshed": "2026-12-13T12:18:29Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7461,
+  "_total": 7465,
   "_days": 30,
   "_range": "Nov. 14th - Dec. 13th",
   "locations": [
@@ -42,7 +42,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 275,
+      "count": 276,
       "cx": 283.8,
       "cy": 82.7,
       "r": 3.08
@@ -154,10 +154,10 @@
     {
       "code": "US",
       "name": "United States, other regions",
-      "count": 125,
+      "count": 128,
       "cx": 89.6,
       "cy": 45.7,
-      "r": 2.66
+      "r": 2.67
     },
     {
       "code": "FR",
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4109
+      "count": 4112
     },
     {
       "code": "IN",
@@ -507,7 +507,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 275
+      "count": 276
     },
     {
       "code": "CA",
@@ -1171,12 +1171,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3910
+      "count": 3911
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1423
+      "count": 1424
     },
     {
       "path": "/cv",
@@ -1191,7 +1191,7 @@
     {
       "path": "/projects",
       "title": "",
-      "count": 242
+      "count": 243
     },
     {
       "path": "/projects/self-upgrading",
@@ -1234,6 +1234,11 @@
       "count": 35
     },
     {
+      "path": "/projects/cesar",
+      "title": "CESAR — Audio LLM Reasoning | ICLR 2026",
+      "count": 25
+    },
+    {
       "path": "/projects/lbc",
       "title": "LBC — 24 Atari World Records | ICLR 2023 Oral",
       "count": 24
@@ -1241,11 +1246,6 @@
     {
       "path": "/404.html",
       "title": "404 — Page Not Found - Jiajun Fan",
-      "count": 24
-    },
-    {
-      "path": "/projects/cesar",
-      "title": "CESAR — Audio LLM Reasoning | ICLR 2026",
       "count": 24
     },
     {
@@ -1298,12 +1298,12 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2308
+      "count": 2310
     },
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 903
+      "count": 904
     },
     {
       "name": "www.linkedin.com",
@@ -1318,7 +1318,7 @@
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 564
+      "count": 565
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4717
+      "count": 4721
     },
     {
       "name": "Safari",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1483
+      "count": 1486
     },
     {
       "name": "Android",
@@ -1472,7 +1472,7 @@
     {
       "name": "Linux",
       "id": "Linux",
-      "count": 312
+      "count": 313
     },
     {
       "name": "Chrome OS",
@@ -1599,21 +1599,65 @@
     },
     {
       "day": "2026-12-13",
-      "n": 13
+      "n": 17
     }
   ],
   "periods": {
-    "today": 13,
+    "today": 17,
     "yesterday": 49,
-    "d7": 623,
+    "d7": 627,
     "d7_prev": 2729,
-    "d30": 7461,
+    "d30": 7465,
     "d30_prev": 742,
-    "day_frac": 0.138,
+    "day_frac": 0.179,
     "yesterday_day": "2026-12-12"
   },
-  "_last_visit": "2026-12-13 02:59",
+  "_last_visit": "2026-12-13 04:04",
   "recent": [
+    {
+      "date": "2026-12-13 04:04",
+      "ts": "2026-12-13T12:04:15Z",
+      "loc": "United States",
+      "path": "/projects/cesar",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 04:04",
+      "ts": "2026-12-13T12:04:39Z",
+      "loc": "United States",
+      "path": "/",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 04:04",
+      "ts": "2026-12-13T12:04:48Z",
+      "loc": "United States",
+      "path": "/projects",
+      "ref": "www.jiajunfan.com",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 03:54",
+      "ts": "2026-12-13T11:54:51Z",
+      "loc": "Singapore",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "Chrome 158",
+      "system": "Linux",
+      "screen": "2560px",
+      "first": true
+    },
     {
       "date": "2026-12-13 02:59",
       "ts": "2026-12-13T10:59:59Z",
@@ -1899,52 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": true
-    },
-    {
-      "date": "2026-12-12 20:31",
-      "ts": "2026-12-13T04:31:33Z",
-      "loc": "Pennsylvania, US",
-      "path": "/projects",
-      "ref": "www.jiajunfan.com/cv",
-      "browser": "Chrome 157",
-      "system": "macOS 10.15",
-      "screen": "1280px",
-      "first": false
-    },
-    {
-      "date": "2026-12-12 20:30",
-      "ts": "2026-12-13T04:30:08Z",
-      "loc": "Pennsylvania, US",
-      "path": "/",
-      "ref": "www.jiajunfan.com/publications",
-      "browser": "Chrome 157",
-      "system": "macOS 10.15",
-      "screen": "1280px",
-      "first": false
-    },
-    {
-      "date": "2026-12-12 20:30",
-      "ts": "2026-12-13T04:30:09Z",
-      "loc": "Pennsylvania, US",
-      "path": "/projects",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 157",
-      "system": "macOS 10.15",
-      "screen": "1280px",
-      "first": false
-    },
-    {
-      "date": "2026-12-12 20:30",
-      "ts": "2026-12-13T04:30:10Z",
-      "loc": "Pennsylvania, US",
-      "path": "/contact",
-      "ref": "www.jiajunfan.com/projects",
-      "browser": "Chrome 157",
-      "system": "macOS 10.15",
-      "screen": "1280px",
-      "first": true
     }
   ],
-  "_recent_total": 15060,
+  "_recent_total": 15064,
   "_recent_shown": 30
 }
