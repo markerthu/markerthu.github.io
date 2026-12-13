@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-13",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-13T09:18:07Z",
+  "_refreshed": "2026-12-13T10:18:26Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7451,
+  "_total": 7456,
   "_days": 30,
   "_range": "Nov. 14th - Dec. 13th",
   "locations": [
@@ -384,6 +384,14 @@
       "r": 2.2
     },
     {
+      "code": "BD",
+      "name": "Bangladesh",
+      "count": 26,
+      "cx": 270.6,
+      "cy": 60.6,
+      "r": 2.19
+    },
+    {
       "code": "PK",
       "name": "Pakistan",
       "count": 26,
@@ -408,14 +416,6 @@
       "r": 2.17
     },
     {
-      "code": "BD",
-      "name": "Bangladesh",
-      "count": 22,
-      "cx": 270.6,
-      "cy": 60.6,
-      "r": 2.16
-    },
-    {
       "code": "LK",
       "name": "Sri Lanka",
       "count": 22,
@@ -434,10 +434,10 @@
     {
       "code": "CN",
       "name": "China, other regions",
-      "count": 20,
+      "count": 21,
       "cx": 285.7,
       "cy": 46.7,
-      "r": 2.14
+      "r": 2.15
     },
     {
       "code": "AT",
@@ -582,7 +582,7 @@
     {
       "code": "CN",
       "name": "China",
-      "count": 44
+      "count": 45
     },
     {
       "code": "AE",
@@ -615,6 +615,11 @@
       "count": 28
     },
     {
+      "code": "BD",
+      "name": "Bangladesh",
+      "count": 26
+    },
+    {
       "code": "PK",
       "name": "Pakistan",
       "count": 26
@@ -623,11 +628,6 @@
       "code": "RO",
       "name": "Romania",
       "count": 23
-    },
-    {
-      "code": "BD",
-      "name": "Bangladesh",
-      "count": 22
     },
     {
       "code": "LK",
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3903
+      "count": 3908
     },
     {
       "path": "/",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2306
+      "count": 2308
     },
     {
       "name": "www.jiajunfan.com",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 878
+      "count": 879
     },
     {
       "name": "t.co",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4709
+      "count": 4714
     },
     {
       "name": "Safari",
@@ -1452,7 +1452,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2684
+      "count": 2685
     },
     {
       "name": "iOS",
@@ -1462,12 +1462,12 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1478
+      "count": 1480
     },
     {
       "name": "Android",
       "id": "Android",
-      "count": 805
+      "count": 807
     },
     {
       "name": "Linux",
@@ -1599,21 +1599,76 @@
     },
     {
       "day": "2026-12-13",
-      "n": 3
+      "n": 8
     }
   ],
   "periods": {
-    "today": 3,
+    "today": 8,
     "yesterday": 49,
-    "d7": 613,
+    "d7": 618,
     "d7_prev": 2729,
-    "d30": 7451,
+    "d30": 7456,
     "d30_prev": 742,
-    "day_frac": 0.053,
+    "day_frac": 0.096,
     "yesterday_day": "2026-12-12"
   },
-  "_last_visit": "2026-12-13 00:42",
+  "_last_visit": "2026-12-13 01:39",
   "recent": [
+    {
+      "date": "2026-12-13 01:39",
+      "ts": "2026-12-13T09:39:29Z",
+      "loc": "Bangladesh",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 01:38",
+      "ts": "2026-12-13T09:38:00Z",
+      "loc": "China",
+      "path": "/projects/self-rewriting",
+      "ref": "Google",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 01:38",
+      "ts": "2026-12-13T09:38:15Z",
+      "loc": "Bangladesh",
+      "path": "/projects/self-rewriting",
+      "ref": "www.facebook.com",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1280px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 01:38",
+      "ts": "2026-12-13T09:38:59Z",
+      "loc": "Bangladesh",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 148",
+      "system": "Android 10",
+      "screen": "360px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 01:25",
+      "ts": "2026-12-13T09:25:49Z",
+      "loc": "Bangladesh",
+      "path": "/projects/self-rewriting",
+      "ref": "www.facebook.com",
+      "browser": "Chrome 158",
+      "system": "Android 16",
+      "screen": "360px",
+      "first": true
+    },
     {
       "date": "2026-12-13 00:42",
       "ts": "2026-12-13T08:42:00Z",
@@ -1888,63 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1280px",
       "first": true
-    },
-    {
-      "date": "2026-12-12 20:20",
-      "ts": "2026-12-13T04:20:24Z",
-      "loc": "Pennsylvania, US",
-      "path": "/publications",
-      "ref": "www.jiajunfan.com/cv",
-      "browser": "Chrome 157",
-      "system": "macOS 10.15",
-      "screen": "1280px",
-      "first": true
-    },
-    {
-      "date": "2026-12-12 19:07",
-      "ts": "2026-12-13T03:07:57Z",
-      "loc": "California, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": false
-    },
-    {
-      "date": "2026-12-12 19:06",
-      "ts": "2026-12-13T03:06:23Z",
-      "loc": "California, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-12 19:06",
-      "ts": "2026-12-13T03:06:36Z",
-      "loc": "California, US",
-      "path": "/cv",
-      "ref": "Google",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-12 18:48",
-      "ts": "2026-12-13T02:48:24Z",
-      "loc": "Canada",
-      "path": "/projects/self-rewriting",
-      "ref": "huggingface.co",
-      "browser": "Safari 26.3",
-      "system": "iOS 18.6",
-      "screen": "390px",
-      "first": true
     }
   ],
-  "_recent_total": 15046,
+  "_recent_total": 15051,
   "_recent_shown": 30
 }
