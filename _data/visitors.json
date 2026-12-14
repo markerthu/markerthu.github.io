@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-14",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-14T15:18:08Z",
+  "_refreshed": "2026-12-14T16:18:08Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7539,
+  "_total": 7542,
   "_days": 30,
   "_range": "Nov. 15th - Dec. 14th",
   "locations": [
@@ -26,10 +26,10 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 438,
+      "count": 439,
       "cx": 263.6,
       "cy": 60.0,
-      "r": 3.41
+      "r": 3.42
     },
     {
       "code": "JP",
@@ -322,10 +322,10 @@
     {
       "code": "PL",
       "name": "Poland",
-      "count": 34,
+      "count": 35,
       "cx": 199.5,
       "cy": 32.3,
-      "r": 2.25
+      "r": 2.26
     },
     {
       "code": "FI",
@@ -400,19 +400,19 @@
       "r": 2.19
     },
     {
+      "code": "CZ",
+      "name": "Czechia",
+      "count": 25,
+      "cx": 195.8,
+      "cy": 34.2,
+      "r": 2.19
+    },
+    {
       "code": "US",
       "name": "South Carolina, US",
       "count": 24,
       "cx": 99.0,
       "cy": 50.3,
-      "r": 2.18
-    },
-    {
-      "code": "CZ",
-      "name": "Czechia",
-      "count": 24,
-      "cx": 195.8,
-      "cy": 34.2,
       "r": 2.18
     },
     {
@@ -497,7 +497,7 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 438
+      "count": 439
     },
     {
       "code": "JP",
@@ -597,7 +597,7 @@
     {
       "code": "PL",
       "name": "Poland",
-      "count": 34
+      "count": 35
     },
     {
       "code": "FI",
@@ -627,7 +627,7 @@
     {
       "code": "CZ",
       "name": "Czechia",
-      "count": 24
+      "count": 25
     },
     {
       "code": "RO",
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3945
+      "count": 3948
     },
     {
       "path": "/",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 885
+      "count": 886
     },
     {
       "name": "t.co",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4774
+      "count": 4777
     },
     {
       "name": "Safari",
@@ -1462,17 +1462,17 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1535
+      "count": 1536
     },
     {
       "name": "Android",
       "id": "Android",
-      "count": 814
+      "count": 815
     },
     {
       "name": "Linux",
       "id": "Linux",
-      "count": 317
+      "count": 318
     },
     {
       "name": "Chrome OS",
@@ -1599,21 +1599,65 @@
     },
     {
       "day": "2026-12-14",
-      "n": 23
+      "n": 26
     }
   ],
   "periods": {
-    "today": 23,
+    "today": 26,
     "yesterday": 90,
-    "d7": 608,
+    "d7": 611,
     "d7_prev": 2083,
-    "d30": 7539,
+    "d30": 7542,
     "d30_prev": 727,
-    "day_frac": 0.304,
+    "day_frac": 0.346,
     "yesterday_day": "2026-12-13"
   },
-  "_last_visit": "2026-12-14 06:50",
+  "_last_visit": "2026-12-14 07:59",
   "recent": [
+    {
+      "date": "2026-12-14 07:59",
+      "ts": "2026-12-14T15:59:27Z",
+      "loc": "India",
+      "path": "/projects/self-rewriting",
+      "ref": "Slack Chat",
+      "browser": "Chrome 159",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": true
+    },
+    {
+      "date": "2026-12-14 07:59",
+      "ts": "2026-12-14T15:59:59Z",
+      "loc": "India",
+      "path": "/projects/self-rewriting",
+      "ref": "Slack Chat",
+      "browser": "Chrome 159",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": false
+    },
+    {
+      "date": "2026-12-14 07:39",
+      "ts": "2026-12-14T15:39:36Z",
+      "loc": "Poland",
+      "path": "/projects/self-rewriting",
+      "ref": "Google",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2026-12-14 07:30",
+      "ts": "2026-12-14T15:30:34Z",
+      "loc": "Czechia",
+      "path": "/projects/self-rewriting",
+      "ref": "localhost:4302",
+      "browser": "Chrome 156",
+      "system": "Linux",
+      "screen": "1920px",
+      "first": true
+    },
     {
       "date": "2026-12-14 06:50",
       "ts": "2026-12-14T14:50:51Z",
@@ -1899,52 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1920px",
       "first": false
-    },
-    {
-      "date": "2026-12-13 23:55",
-      "ts": "2026-12-14T07:55:48Z",
-      "loc": "Singapore",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 151",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 23:55",
-      "ts": "2026-12-14T07:55:48Z",
-      "loc": "Singapore",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 151",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 23:41",
-      "ts": "2026-12-14T07:41:12Z",
-      "loc": "Azerbaijan",
-      "path": "/projects/self-rewriting",
-      "ref": "Google",
-      "browser": "Chrome 151",
-      "system": "Linux",
-      "screen": "2880px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 23:33",
-      "ts": "2026-12-14T07:33:23Z",
-      "loc": "Germany",
-      "path": "/",
-      "ref": "teams.public.onecdn.static.microsoft",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": true
     }
   ],
-  "_recent_total": 15195,
+  "_recent_total": 15199,
   "_recent_shown": 30
 }
