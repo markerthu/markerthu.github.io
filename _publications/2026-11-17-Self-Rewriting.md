@@ -7,15 +7,14 @@ venue: '<strong>arXiv</strong> preprint, 2026'
 paperurl: 'https://arxiv.org/abs/2611.21885'
 citation: 'Jiajun Fan, Neil He, Changyi Yang, Andy Mao, Xi Zhu, Chaoran Cheng, Kaiqu Liang, Shuaike Shen, Zetian Li, Ruihan Guo, Ge Liu. &quot;Language Models Can Rewrite Their Own Weights.&quot; arXiv preprint arXiv:2611.21885, 2026.'
 bibtex: |
-  @article{fan2026selfrewriting,
-    title         = {Language Models Can Rewrite Their Own Weights},
-    author        = {Jiajun Fan and Neil He and Changyi Yang and Andy Mao and
-                     Xi Zhu and Chaoran Cheng and Kaiqu Liang and Shuaike Shen and
-                     Zetian Li and Ruihan Guo and Ge Liu},
-    journal       = {arXiv preprint arXiv:2611.21885},
-    eprint        = {2611.21885},
-    archivePrefix = {arXiv},
-    year          = {2026}
+  @misc{fan2026languagemodelsrewriteweights,
+        title={Language Models Can Rewrite Their Own Weights}, 
+        author={Jiajun Fan and Neil He and Changyi Yang and Andy Mao and Xi Zhu and Chaoran Cheng and Kaiqu Liang and Shuaike Shen and Zetian Li and Ruihan Guo and Ge Liu},
+        year={2026},
+        eprint={2611.21885},
+        archivePrefix={arXiv},
+        primaryClass={cs.AI},
+        url={https://arxiv.org/abs/2611.21885}, 
   }
 film: "self-rewriting"
 projectpage: "/projects/self-rewriting/"
