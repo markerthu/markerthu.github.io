@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-13",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-13T23:18:07Z",
+  "_refreshed": "2026-12-14T00:18:07Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7503,
+  "_total": 7509,
   "_days": 30,
   "_range": "Nov. 14th - Dec. 13th",
   "locations": [
@@ -18,7 +18,7 @@
     {
       "code": "US",
       "name": "California, US",
-      "count": 945,
+      "count": 946,
       "cx": 60.0,
       "cy": 46.9,
       "r": 4.16
@@ -42,7 +42,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 277,
+      "count": 279,
       "cx": 283.8,
       "cy": 82.7,
       "r": 3.08
@@ -50,10 +50,10 @@
     {
       "code": "CA",
       "name": "Canada",
-      "count": 226,
+      "count": 227,
       "cx": 88.9,
       "cy": 27.5,
-      "r": 2.95
+      "r": 2.96
     },
     {
       "code": "GB",
@@ -121,18 +121,18 @@
     },
     {
       "code": "US",
+      "name": "Virginia, US",
+      "count": 145,
+      "cx": 101.3,
+      "cy": 46.3,
+      "r": 2.73
+    },
+    {
+      "code": "US",
       "name": "Texas, US",
       "count": 144,
       "cx": 81.4,
       "cy": 52.8,
-      "r": 2.72
-    },
-    {
-      "code": "US",
-      "name": "Virginia, US",
-      "count": 144,
-      "cx": 101.3,
-      "cy": 46.3,
       "r": 2.72
     },
     {
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4139
+      "count": 4142
     },
     {
       "code": "IN",
@@ -507,12 +507,12 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 277
+      "count": 279
     },
     {
       "code": "CA",
       "name": "Canada",
-      "count": 226
+      "count": 227
     },
     {
       "code": "GB",
@@ -1002,7 +1002,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "California",
-      "count": 945,
+      "count": 946,
       "located": true
     },
     {
@@ -1036,14 +1036,14 @@
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Texas",
-      "count": 144,
+      "name": "Virginia",
+      "count": 145,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Virginia",
+      "name": "Texas",
       "count": 144,
       "located": true
     },
@@ -1171,12 +1171,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3922
+      "count": 3925
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1429
+      "count": 1431
     },
     {
       "path": "/cv",
@@ -1216,7 +1216,7 @@
     {
       "path": "/publication/2026-11-17-Self-Rewriting",
       "title": "Language Models Can Rewrite Their Own Weights - Jiajun Fan",
-      "count": 89
+      "count": 90
     },
     {
       "path": "/contact",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2334
+      "count": 2336
     },
     {
       "name": "www.jiajunfan.com",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 882
+      "count": 884
     },
     {
       "name": "t.co",
@@ -1358,7 +1358,7 @@
     {
       "name": "chatgpt.com",
       "id": "chatgpt.com",
-      "count": 62
+      "count": 63
     },
     {
       "name": "huggingface.co",
@@ -1373,7 +1373,7 @@
     {
       "name": "sentiers.media",
       "id": "sentiers.media",
-      "count": 33
+      "count": 34
     },
     {
       "name": "teams.public.onecdn.static.microsoft",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4751
+      "count": 4755
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2371
+      "count": 2373
     },
     {
       "name": "(unknown)",
@@ -1452,17 +1452,17 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2690
+      "count": 2692
     },
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2201
+      "count": 2202
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1508
+      "count": 1510
     },
     {
       "name": "Android",
@@ -1472,7 +1472,7 @@
     {
       "name": "Linux",
       "id": "Linux",
-      "count": 316
+      "count": 317
     },
     {
       "name": "Chrome OS",
@@ -1599,21 +1599,98 @@
     },
     {
       "day": "2026-12-13",
-      "n": 55
+      "n": 61
     }
   ],
   "periods": {
-    "today": 55,
+    "today": 61,
     "yesterday": 49,
-    "d7": 665,
+    "d7": 671,
     "d7_prev": 2729,
-    "d30": 7503,
+    "d30": 7509,
     "d30_prev": 742,
-    "day_frac": 0.637,
+    "day_frac": 0.678,
     "yesterday_day": "2026-12-12"
   },
-  "_last_visit": "2026-12-13 14:17",
+  "_last_visit": "2026-12-13 16:01",
   "recent": [
+    {
+      "date": "2026-12-13 16:01",
+      "ts": "2026-12-14T00:01:15Z",
+      "loc": "Virginia, US",
+      "path": "/",
+      "ref": "chatgpt.com",
+      "browser": "Safari 27.2",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": false
+    },
+    {
+      "date": "2026-12-13 15:57",
+      "ts": "2026-12-13T23:57:32Z",
+      "loc": "Virginia, US",
+      "path": "/",
+      "ref": "chatgpt.com",
+      "browser": "Safari 27.2",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 15:45",
+      "ts": "2026-12-13T23:45:33Z",
+      "loc": "Singapore",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 151",
+      "system": "Windows 10",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 15:45",
+      "ts": "2026-12-13T23:45:33Z",
+      "loc": "Singapore",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 151",
+      "system": "Windows 10",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 15:33",
+      "ts": "2026-12-13T23:33:17Z",
+      "loc": "California, US",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1728px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 15:32",
+      "ts": "2026-12-13T23:32:03Z",
+      "loc": "Canada",
+      "path": "/projects/self-rewriting",
+      "ref": "sentiers.media",
+      "browser": "Safari 11.0",
+      "system": "iOS 18.7",
+      "screen": "820px",
+      "first": true
+    },
+    {
+      "date": "2026-12-13 15:25",
+      "ts": "2026-12-13T23:25:54Z",
+      "loc": "South Dakota, US",
+      "path": "/publication/2026-11-17-Self-Rewriting",
+      "ref": "Google",
+      "browser": "Chrome 159",
+      "system": "Linux",
+      "screen": "1920px",
+      "first": true
+    },
     {
       "date": "2026-12-13 14:17",
       "ts": "2026-12-13T22:17:10Z",
@@ -1866,85 +1943,8 @@
       "system": "Windows 10",
       "screen": "1280px",
       "first": true
-    },
-    {
-      "date": "2026-12-13 08:33",
-      "ts": "2026-12-13T16:33:15Z",
-      "loc": "Georgia, US",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1800px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 08:10",
-      "ts": "2026-12-13T16:10:55Z",
-      "loc": "Dominican Republic",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Safari 27.2",
-      "system": "iOS 18.7",
-      "screen": "393px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 07:59",
-      "ts": "2026-12-13T15:59:35Z",
-      "loc": "California, US",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Safari 11.0",
-      "system": "iOS 26.5",
-      "screen": "393px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 07:54",
-      "ts": "2026-12-13T15:54:03Z",
-      "loc": "United States",
-      "path": "/projects/cesar",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": false
-    },
-    {
-      "date": "2026-12-13 07:53",
-      "ts": "2026-12-13T15:53:12Z",
-      "loc": "United States",
-      "path": "/projects/lbc",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 07:53",
-      "ts": "2026-12-13T15:53:12Z",
-      "loc": "United States",
-      "path": "/projects/gdi",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-13 07:53",
-      "ts": "2026-12-13T15:53:12Z",
-      "loc": "United States",
-      "path": "/projects/ac-flow",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": true
     }
   ],
-  "_recent_total": 15120,
+  "_recent_total": 15127,
   "_recent_shown": 30
 }
