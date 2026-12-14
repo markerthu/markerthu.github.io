@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-14",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-14T10:18:30Z",
+  "_refreshed": "2026-12-14T11:18:35Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7527,
+  "_total": 7528,
   "_days": 30,
   "_range": "Nov. 15th - Dec. 14th",
   "locations": [
@@ -825,6 +825,11 @@
       "count": 4
     },
     {
+      "code": "MO",
+      "name": "Macao",
+      "count": 4
+    },
+    {
       "code": "MT",
       "name": "Malta",
       "count": 4
@@ -862,11 +867,6 @@
     {
       "code": "HR",
       "name": "Croatia",
-      "count": 3
-    },
-    {
-      "code": "MO",
-      "name": "Macao",
       "count": 3
     },
     {
@@ -1216,7 +1216,7 @@
     {
       "path": "/publication/2026-11-17-Self-Rewriting",
       "title": "Language Models Can Rewrite Their Own Weights - Jiajun Fan",
-      "count": 91
+      "count": 92
     },
     {
       "path": "/contact",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4763
+      "count": 4764
     },
     {
       "name": "Safari",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1525
+      "count": 1526
     },
     {
       "name": "Android",
@@ -1599,21 +1599,32 @@
     },
     {
       "day": "2026-12-14",
-      "n": 11
+      "n": 12
     }
   ],
   "periods": {
-    "today": 11,
+    "today": 12,
     "yesterday": 90,
-    "d7": 596,
+    "d7": 597,
     "d7_prev": 2083,
-    "d30": 7527,
+    "d30": 7528,
     "d30_prev": 727,
-    "day_frac": 0.096,
+    "day_frac": 0.138,
     "yesterday_day": "2026-12-13"
   },
-  "_last_visit": "2026-12-14 02:11",
+  "_last_visit": "2026-12-14 03:02",
   "recent": [
+    {
+      "date": "2026-12-14 03:02",
+      "ts": "2026-12-14T11:02:47Z",
+      "loc": "Macao",
+      "path": "/publication/2026-11-17-Self-Rewriting",
+      "ref": "gemini.google.com",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "1920px",
+      "first": true
+    },
     {
       "date": "2026-12-14 02:11",
       "ts": "2026-12-14T10:11:08Z",
@@ -1932,19 +1943,8 @@
       "system": "iOS 18.7",
       "screen": "440px",
       "first": true
-    },
-    {
-      "date": "2026-12-13 19:28",
-      "ts": "2026-12-14T03:28:48Z",
-      "loc": "California, US",
-      "path": "/contact",
-      "ref": "www.jiajunfan.com/year-archive",
-      "browser": "Safari 27.2",
-      "system": "iOS 18.7",
-      "screen": "440px",
-      "first": true
     }
   ],
-  "_recent_total": 15181,
+  "_recent_total": 15182,
   "_recent_shown": 30
 }
