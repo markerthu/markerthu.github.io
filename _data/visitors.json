@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-15",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-15T15:18:08Z",
+  "_refreshed": "2026-12-15T16:18:16Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7615,
+  "_total": 7617,
   "_days": 30,
   "_range": "Nov. 16th - Dec. 15th",
   "locations": [
@@ -26,7 +26,7 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 439,
+      "count": 440,
       "cx": 263.6,
       "cy": 60.0,
       "r": 3.41
@@ -64,20 +64,20 @@
       "r": 2.91
     },
     {
+      "code": "US",
+      "name": "New York, US",
+      "count": 204,
+      "cx": 104.5,
+      "cy": 41.4,
+      "r": 2.9
+    },
+    {
       "code": "DE",
       "name": "Germany",
       "count": 204,
       "cx": 190.7,
       "cy": 33.0,
       "r": 2.9
-    },
-    {
-      "code": "US",
-      "name": "New York, US",
-      "count": 203,
-      "cx": 104.5,
-      "cy": 41.4,
-      "r": 2.89
     },
     {
       "code": "KR",
@@ -492,12 +492,12 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4182
+      "count": 4183
     },
     {
       "code": "IN",
       "name": "India",
-      "count": 439
+      "count": 440
     },
     {
       "code": "JP",
@@ -1009,7 +1009,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "New York",
-      "count": 203,
+      "count": 204,
       "located": true
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3967
+      "count": 3969
     },
     {
       "path": "/",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2367
+      "count": 2369
     },
     {
       "name": "www.jiajunfan.com",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4827
+      "count": 4829
     },
     {
       "name": "Safari",
@@ -1452,7 +1452,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2713
+      "count": 2714
     },
     {
       "name": "iOS",
@@ -1472,7 +1472,7 @@
     {
       "name": "Linux",
       "id": "Linux",
-      "count": 323
+      "count": 324
     },
     {
       "name": "Chrome OS",
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-15",
-      "n": 23
+      "n": 25
     }
   ],
   "periods": {
-    "today": 23,
+    "today": 25,
     "yesterday": 87,
-    "d7": 546,
+    "d7": 548,
     "d7_prev": 1252,
-    "d30": 7615,
+    "d30": 7617,
     "d30_prev": 710,
-    "day_frac": 0.304,
+    "day_frac": 0.346,
     "yesterday_day": "2026-12-14"
   },
-  "_last_visit": "2026-12-15 06:48",
+  "_last_visit": "2026-12-15 08:10",
   "recent": [
+    {
+      "date": "2026-12-15 08:10",
+      "ts": "2026-12-15T16:10:00Z",
+      "loc": "New York, US",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "3840px",
+      "first": true
+    },
+    {
+      "date": "2026-12-15 07:36",
+      "ts": "2026-12-15T15:36:17Z",
+      "loc": "India",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 158",
+      "system": "Linux",
+      "screen": "1280px",
+      "first": true
+    },
     {
       "date": "2026-12-15 06:48",
       "ts": "2026-12-15T14:48:27Z",
@@ -1921,30 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1280px",
       "first": true
-    },
-    {
-      "date": "2026-12-15 00:48",
-      "ts": "2026-12-15T08:48:37Z",
-      "loc": "Japan",
-      "path": "/blog/reading-papers",
-      "ref": "www.jiajunfan.com/year-archive",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1280px",
-      "first": true
-    },
-    {
-      "date": "2026-12-15 00:48",
-      "ts": "2026-12-15T08:48:43Z",
-      "loc": "Japan",
-      "path": "/publications",
-      "ref": "www.jiajunfan.com/blog/reading-papers",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1280px",
-      "first": true
     }
   ],
-  "_recent_total": 15324,
+  "_recent_total": 15326,
   "_recent_shown": 30
 }
