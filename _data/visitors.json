@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-15",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-15T16:18:16Z",
+  "_refreshed": "2026-12-15T17:04:55Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7617,
+  "_total": 7619,
   "_days": 30,
   "_range": "Nov. 16th - Dec. 15th",
   "locations": [
@@ -18,7 +18,7 @@
     {
       "code": "US",
       "name": "California, US",
-      "count": 967,
+      "count": 968,
       "cx": 60.0,
       "cy": 46.9,
       "r": 4.19
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4183
+      "count": 4184
     },
     {
       "code": "IN",
@@ -695,14 +695,14 @@
       "count": 11
     },
     {
-      "code": "TH",
-      "name": "Thailand",
+      "code": "PH",
+      "name": "Philippines",
       "count": 11
     },
     {
-      "code": "PH",
-      "name": "Philippines",
-      "count": 10
+      "code": "TH",
+      "name": "Thailand",
+      "count": 11
     },
     {
       "code": "PT",
@@ -1002,7 +1002,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "California",
-      "count": 967,
+      "count": 968,
       "located": true
     },
     {
@@ -1171,12 +1171,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3969
+      "count": 3970
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1460
+      "count": 1461
     },
     {
       "path": "/cv",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2369
+      "count": 2370
     },
     {
       "name": "www.jiajunfan.com",
@@ -1308,7 +1308,7 @@
     {
       "name": "www.linkedin.com",
       "id": "www.linkedin.com",
-      "count": 903
+      "count": 904
     },
     {
       "name": "Google",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4829
+      "count": 4830
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2395
+      "count": 2396
     },
     {
       "name": "(unknown)",
@@ -1457,12 +1457,12 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2221
+      "count": 2222
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1558
+      "count": 1559
     },
     {
       "name": "Android",
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-15",
-      "n": 25
+      "n": 27
     }
   ],
   "periods": {
-    "today": 25,
+    "today": 27,
     "yesterday": 87,
-    "d7": 548,
+    "d7": 550,
     "d7_prev": 1252,
-    "d30": 7617,
+    "d30": 7619,
     "d30_prev": 710,
-    "day_frac": 0.346,
+    "day_frac": 0.378,
     "yesterday_day": "2026-12-14"
   },
-  "_last_visit": "2026-12-15 08:10",
+  "_last_visit": "2026-12-15 08:49",
   "recent": [
+    {
+      "date": "2026-12-15 08:49",
+      "ts": "2026-12-15T16:49:51Z",
+      "loc": "Philippines",
+      "path": "/",
+      "ref": "",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1366px",
+      "first": true
+    },
+    {
+      "date": "2026-12-15 08:32",
+      "ts": "2026-12-15T16:32:15Z",
+      "loc": "California, US",
+      "path": "/projects/self-rewriting",
+      "ref": "www.linkedin.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 18.7",
+      "screen": "375px",
+      "first": true
+    },
     {
       "date": "2026-12-15 08:10",
       "ts": "2026-12-15T16:10:00Z",
@@ -1921,30 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1280px",
       "first": false
-    },
-    {
-      "date": "2026-12-15 00:48",
-      "ts": "2026-12-15T08:48:32Z",
-      "loc": "Japan",
-      "path": "/projects",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1280px",
-      "first": true
-    },
-    {
-      "date": "2026-12-15 00:48",
-      "ts": "2026-12-15T08:48:34Z",
-      "loc": "Japan",
-      "path": "/year-archive",
-      "ref": "www.jiajunfan.com/projects",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1280px",
-      "first": true
     }
   ],
-  "_recent_total": 15326,
+  "_recent_total": 15328,
   "_recent_shown": 30
 }
