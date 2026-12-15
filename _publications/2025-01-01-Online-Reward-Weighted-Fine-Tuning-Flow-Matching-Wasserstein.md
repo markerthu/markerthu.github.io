@@ -8,15 +8,23 @@ venue: 'International Conference on Learning Representations 2025 (<strong>ICLR 
 paperurl: 'https://openreview.net/forum?id=2IoFFexvuw'
 citation: 'Jiajun Fan, Shuaike Shen, Chaoran Cheng, Yuxin Chen, Chumeng Liang, Ge Liu. &quot;Online Reward-Weighted Fine-Tuning of Flow Matching with Wasserstein Regularization.&quot; ICLR 2025.'
 bibtex: |
-  @inproceedings{fan2025online,
-    title={Online Reward-Weighted Fine-Tuning of Flow Matching
-    with Wasserstein Regularization},
-    author={Jiajun Fan and Shuaike Shen and Chaoran Cheng
-    and Yuxin Chen and Chumeng Liang and Ge Liu},
-    booktitle={The Thirteenth International Conference on
-    Learning Representations},
-    year={2025},
-    url={https://openreview.net/forum?id=2IoFFexvuw}
+  @inproceedings{DBLP:conf/iclr/FanSCCLL25,
+    author       = {Jiajun Fan and
+                    Shuaike Shen and
+                    Chaoran Cheng and
+                    Yuxin Chen and
+                    Chumeng Liang and
+                    Ge Liu},
+    title        = {Online Reward-Weighted Fine-Tuning of Flow Matching with Wasserstein
+                    Regularization},
+    booktitle    = {The Thirteenth International Conference on Learning Representations,
+                    {ICLR} 2025, Singapore, April 24-28, 2025},
+    publisher    = {OpenReview.net},
+    year         = {2025},
+    url          = {https://openreview.net/forum?id=2IoFFexvuw},
+    timestamp    = {Thu, 10 Jul 2025 17:07:22 +0200},
+    biburl       = {https://dblp.org/rec/conf/iclr/FanSCCLL25.bib},
+    bibsource    = {dblp computer science bibliography, https://dblp.org}
   }
 film: "orw-cfm-w2"
 ---

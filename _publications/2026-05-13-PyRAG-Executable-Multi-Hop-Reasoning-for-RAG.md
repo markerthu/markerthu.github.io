@@ -7,12 +7,32 @@ venue: '<strong>arXiv</strong> preprint, 2026'
 paperurl: 'https://arxiv.org/abs/2605.12975'
 citation: 'Jiashuo Sun*, Jimeng Shi*, Yixuan Xie, Saizhuo Wang, Jash Rajesh Parekh, Pengcheng Jiang, Zhiyi Shi, Jiajun Fan, Qinglong Zheng, Peiran Li, Shaowen Wang, Ge Liu, Jiawei Han. &quot;Retrieval is Cheap, Show Me the Code: Executable Multi-Hop Reasoning for Retrieval-Augmented Generation.&quot; arXiv preprint arXiv:2605.12975, 2026.'
 bibtex: |
-  @article{sun2026pyrag,
-    title={Retrieval is Cheap, Show Me the Code: Executable Multi-Hop Reasoning for Retrieval-Augmented Generation},
-    author={Sun, Jiashuo and Shi, Jimeng and Xie, Yixuan and Wang, Saizhuo and Parekh, Jash Rajesh and Jiang, Pengcheng and Shi, Zhiyi and Fan, Jiajun and Zheng, Qinglong and Li, Peiran and Wang, Shaowen and Liu, Ge and Han, Jiawei},
-    journal={arXiv preprint arXiv:2605.12975},
-    year={2026},
-    url={https://arxiv.org/abs/2605.12975}
+  @article{DBLP:journals/corr/abs-2605-12975,
+    author       = {Jiashuo Sun and
+                    Jimeng Shi and
+                    Yixuan Xie and
+                    Saizhuo Wang and
+                    Jash Rajesh Parekh and
+                    Pengcheng Jiang and
+                    Zhiyi Shi and
+                    Jiajun Fan and
+                    Qinglong Zheng and
+                    Peiran Li and
+                    Shaowen Wang and
+                    Ge Liu and
+                    Jiawei Han},
+    title        = {Retrieval is Cheap, Show Me the Code: Executable Multi-Hop Reasoning
+                    for Retrieval-Augmented Generation},
+    journal      = {CoRR},
+    volume       = {abs/2605.12975},
+    year         = {2026},
+    url          = {https://doi.org/10.48550/arXiv.2605.12975},
+    doi          = {10.48550/ARXIV.2605.12975},
+    eprinttype   = {arXiv},
+    eprint       = {2605.12975},
+    timestamp    = {Tue, 09 Jun 2026 17:30:39 +0200},
+    biburl       = {https://dblp.org/rec/journals/corr/abs-2605-12975.bib},
+    bibsource    = {dblp computer science bibliography, https://dblp.org}
   }
 ---
 

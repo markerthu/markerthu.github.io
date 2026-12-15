@@ -7,12 +7,13 @@ venue: '<strong>AI4Mat-NeurIPS-2024</strong> Workshop on AI for Accelerated Mate
 paperurl: 'https://openreview.net/forum?id=stiehhc5y6'
 citation: 'Jiajun Fan, Hongyao Tang, Michael Przystupa, Mariano Phielipp, Santiago Miret, Glen Berseth. &quot;Efficient Design-and-Control Automation with Reinforcement Learning and Adaptive Exploration.&quot; AI4Mat-NeurIPS-2024.'
 bibtex: |
-  @inproceedings{fan2024edison,
-    title={Efficient Design-and-Control Automation with Reinforcement Learning and Adaptive Exploration},
-    author={Fan, Jiajun and Tang, Hongyao and Przystupa, Michael and Phielipp, Mariano and Miret, Santiago and Berseth, Glen},
-    booktitle={AI for Accelerated Materials Design (AI4Mat), NeurIPS 2024 Workshop},
-    year={2024},
-    url={https://openreview.net/forum?id=stiehhc5y6}
+  @inproceedings{
+  fan2024efficient,
+  title={Efficient Design-and-Control Automation with Reinforcement Learning and Adaptive Exploration},
+  author={Jiajun Fan and Hongyao Tang and Michael Przystupa and Mariano Phielipp and Santiago Miret and Glen Berseth},
+  booktitle={AI for Accelerated Materials Design - NeurIPS 2024},
+  year={2024},
+  url={https://openreview.net/forum?id=stiehhc5y6}
   }
 ---
 

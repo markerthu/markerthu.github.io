@@ -7,12 +7,14 @@ venue: '<strong>arXiv</strong> preprint, 2026'
 paperurl: 'https://arxiv.org/abs/2611.26128'
 citation: 'Ziwen Wang, Jiajun Fan, Chaoran Cheng, Ruihan Guo, Yanru Qu, Juexiao Zhou, Ge Liu. &quot;CryoGaussian: Heterogeneous Cryo-EM Reconstruction Made Explicit with Gaussian Splatting.&quot; arXiv preprint arXiv:2611.26128, 2026.'
 bibtex: |
-  @article{wang2026cryogaussian,
-    title={CryoGaussian: Heterogeneous Cryo-EM Reconstruction Made Explicit with Gaussian Splatting},
-    author={Wang, Ziwen and Fan, Jiajun and Cheng, Chaoran and Guo, Ruihan and Qu, Yanru and Zhou, Juexiao and Liu, Ge},
-    journal={arXiv preprint arXiv:2611.26128},
-    year={2026},
-    url={https://arxiv.org/abs/2611.26128}
+  @misc{wang2026cryogaussianheterogeneouscryoemreconstruction,
+        title={CryoGaussian: Heterogeneous Cryo-EM Reconstruction Made Explicit with Gaussian Splatting}, 
+        author={Ziwen Wang and Jiajun Fan and Chaoran Cheng and Ruihan Guo and Yanru Qu and Juexiao Zhou and Ge Liu},
+        year={2026},
+        eprint={2611.26128},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2611.26128}, 
   }
 ---
 

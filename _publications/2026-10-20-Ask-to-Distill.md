@@ -7,12 +7,30 @@ venue: '<strong>arXiv</strong> preprint, 2026'
 paperurl: 'https://arxiv.org/abs/2610.27450'
 citation: 'Jiashuo Sun, Hao Zhang, Xueqiang Xu, Heng Wang, Yixuan Xie, Pengcheng Jiang, Zhenrui Yue, Jiajun Fan, Peiran Li, Ge Liu, Shaowen Wang, Jiawei Han. &quot;Ask to Distill: Learning to Synthesize Data for On-Policy Distillation.&quot; arXiv preprint arXiv:2610.27450, 2026.'
 bibtex: |
-  @article{sun2026asktodistill,
-    title={Ask to Distill: Learning to Synthesize Data for On-Policy Distillation},
-    author={Sun, Jiashuo and Zhang, Hao and Xu, Xueqiang and Wang, Heng and Xie, Yixuan and Jiang, Pengcheng and Yue, Zhenrui and Fan, Jiajun and Li, Peiran and Liu, Ge and Wang, Shaowen and Han, Jiawei},
-    journal={arXiv preprint arXiv:2610.27450},
-    year={2026},
-    url={https://arxiv.org/abs/2610.27450}
+  @article{DBLP:journals/corr/abs-2610-27450,
+    author       = {Jiashuo Sun and
+                    Hao Zhang and
+                    Xueqiang Xu and
+                    Heng Wang and
+                    Yixuan Xie and
+                    Pengcheng Jiang and
+                    Zhenrui Yue and
+                    Jiajun Fan and
+                    Peiran Li and
+                    Ge Liu and
+                    Shaowen Wang and
+                    Jiawei Han},
+    title        = {Ask to Distill: Learning to Synthesize Data for On-Policy Distillation},
+    journal      = {CoRR},
+    volume       = {abs/2610.27450},
+    year         = {2026},
+    url          = {https://doi.org/10.48550/arXiv.2610.27450},
+    doi          = {10.48550/ARXIV.2610.27450},
+    eprinttype   = {arXiv},
+    eprint       = {2610.27450},
+    timestamp    = {Fri, 20 Nov 2026 12:33:26 +0100},
+    biburl       = {https://dblp.org/rec/journals/corr/abs-2610-27450.bib},
+    bibsource    = {dblp computer science bibliography, https://dblp.org}
   }
 ---
 

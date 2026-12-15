@@ -7,12 +7,13 @@ venue: 'The Fortieth Annual Conference on Neural Information Processing Systems 
 paperurl: 'https://arxiv.org/abs/2605.29438'
 citation: 'Ye Li, Huanan Liu, Kangye Ji, Yuan Meng, Jiajun Fan, Yuansong Wang, Shiyu Qin, Chenglei Wu, Shu-Tao Xia, Zhi Wang. &quot;ElegantVLA: Learning When to Think for Efficient Vision-Language-Action Models.&quot; NeurIPS 2026.'
 bibtex: |
-  @inproceedings{li2026elegantvla,
-    title={ElegantVLA: Learning When to Think for Efficient Vision-Language-Action Models},
-    author={Li, Ye and Liu, Huanan and Ji, Kangye and Meng, Yuan and Fan, Jiajun and Wang, Yuansong and Qin, Shiyu and Wu, Chenglei and Xia, Shu-Tao and Wang, Zhi},
-    booktitle={Advances in Neural Information Processing Systems},
-    year={2026},
-    url={https://arxiv.org/abs/2605.29438}
+  @inproceedings{
+  li2026elegantvla,
+  title={Elegant{VLA}: Learning When to Think for Efficient Vision-Language-Action Models},
+  author={Ye Li and Huanan Liu and Kangye Ji and Yuan Meng and Jiajun Fan and Yuansong Wang and Shiyu Qin and Chenglei Wu and Shu-Tao Xia and Zhi Wang},
+  booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+  year={2026},
+  url={https://openreview.net/forum?id=i69xSliZFV}
   }
 ---
 

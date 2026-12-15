@@ -8,15 +8,32 @@ venue: 'International Conference on Learning Representations 2026 (<strong>ICLR 
 paperurl: 'https://openreview.net/forum?id=DUr48hxO2h'
 citation: 'Jiajun Fan, Roger Ren, Jingyuan Li, Rahul Pandey, Prashanth Gurunath Shivakumar, Ivan Bulyko, Ankur Gandhe, Ge Liu, Yile Gu. &quot;Incentivizing Consistent, Effective and Scalable Reasoning Capability in Audio LLMs via Reasoning Process Rewards.&quot; ICLR 2026.'
 bibtex: |
-  @inproceedings{fan2026incentivizing,
-    title     = {Incentivizing Consistent, Effective and Scalable Reasoning
-    Capability in Audio {LLM}s via Reasoning Process Rewards},
-    author    = {Jiajun Fan and Roger Ren and Jingyuan Li and Rahul Pandey and
-    Prashanth Gurunath Shivakumar and Ivan Bulyko and Ankur Gandhe
-    and Ge Liu and Yile Gu},
-    booktitle = {The Fourteenth International Conference on Learning Representations},
-    year      = {2026},
-    url       = {https://openreview.net/forum?id=DUr48hxO2h}
+  @inproceedings{DBLP:conf/iclr/FanRLPSBGLG26,
+    author       = {Jiajun Fan and
+                    Roger Ren and
+                    Jingyuan Li and
+                    Rahul Pandey and
+                    Prashanth Gurunath Shivakumar and
+                    Ivan Bulyko and
+                    Ankur Gandhe and
+                    Ge Liu and
+                    Yile Gu},
+    editor       = {Carl Vondrick and
+                    Bharath Hariharan and
+                    Colin Raffel and
+                    Lerrel Pinto and
+                    Diyi Yang and
+                    Aleksandra Faust},
+    title        = {Incentivizing Consistent, Effective and Scalable Reasoning Capability
+                    in Audio LLMs via Reasoning Process Rewards},
+    booktitle    = {The Fourteenth International Conference on Learning Representations,
+                    {ICLR} 2026, Rio de Janeiro, Brazil, April 23-27, 2026},
+    publisher    = {proceedings.iclr.cc},
+    year         = {2026},
+    url          = {https://proceedings.iclr.cc/paper\_files/paper/2026/hash/04a80267ad46fc730011f8760f265054-Abstract-Conference.html},
+    timestamp    = {Thu, 24 Sep 2026 17:01:40 +0200},
+    biburl       = {https://dblp.org/rec/conf/iclr/FanRLPSBGLG26.bib},
+    bibsource    = {dblp computer science bibliography, https://dblp.org}
   }
 film: "cesar"
 ---

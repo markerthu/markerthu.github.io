@@ -7,12 +7,13 @@ venue: 'International Conference on Machine Learning (<strong>ICML 2026</strong>
 paperurl: 'https://openreview.net/forum?id=8Oc3Mx754M'
 citation: 'Bangji Yang*, Hongbo Ma*, Jiajun Fan, Ge Liu. &quot;Batched Contextual Reinforcement.&quot; ICML 2026.'
 bibtex: |
-  @inproceedings{yang2026bcr,
-    title={Batched Contextual Reinforcement},
-    author={Yang, Bangji and Ma, Hongbo and Fan, Jiajun and Liu, Ge},
-    booktitle={Forty-third International Conference on Machine Learning},
-    year={2026},
-    url={https://openreview.net/forum?id=8Oc3Mx754M}
+  @inproceedings{
+  yang2026batched,
+  title={Batched Contextual Reinforcement},
+  author={Bangji Yang and Hongbo Ma and Jiajun Fan and Ge Liu},
+  booktitle={Forty-third International Conference on Machine Learning},
+  year={2026},
+  url={https://openreview.net/forum?id=8Oc3Mx754M}
   }
 ---
 

@@ -7,12 +7,27 @@ venue: 'IEEE Transactions on Pattern Analysis and Machine Intelligence (<strong>
 paperurl: 'https://arxiv.org/abs/2407.05010'
 citation: 'Ye Li*, Chen Tang*, Yuan Meng, Jiajun Fan, Zenghao Chai, Xinzhu Ma, Zhi Wang, Wenwu Zhu. &quot;PRANCE: Joint Token-Optimization and Structural Channel-Pruning for Adaptive ViT Inference.&quot; TPAMI 2026.'
 bibtex: |
-  @article{li2026prance,
-    title={{PRANCE}: Joint Token-Optimization and Structural Channel-Pruning for Adaptive {ViT} Inference},
-    author={Li, Ye and Tang, Chen and Meng, Yuan and Fan, Jiajun and Chai, Zenghao and Ma, Xinzhu and Wang, Zhi and Zhu, Wenwu},
-    journal={IEEE Transactions on Pattern Analysis and Machine Intelligence},
-    year={2026},
-    url={https://arxiv.org/abs/2407.05010}
+  @article{DBLP:journals/pami/LiTMFCMWZ26,
+    author       = {Ye Li and
+                    Chen Tang and
+                    Yuan Meng and
+                    Jiajun Fan and
+                    Zenghao Chai and
+                    Xinzhu Ma and
+                    Zhi Wang and
+                    Wenwu Zhu},
+    title        = {{PRANCE:} Joint Token-Optimization and Structural Channel-Pruning
+                    for Adaptive ViT Inference},
+    journal      = {{IEEE} Trans. Pattern Anal. Mach. Intell.},
+    volume       = {48},
+    number       = {1},
+    pages        = {283--298},
+    year         = {2026},
+    url          = {https://doi.org/10.1109/TPAMI.2025.3605239},
+    doi          = {10.1109/TPAMI.2025.3605239},
+    timestamp    = {Tue, 06 Jan 2026 16:42:33 +0100},
+    biburl       = {https://dblp.org/rec/journals/pami/LiTMFCMWZ26.bib},
+    bibsource    = {dblp computer science bibliography, https://dblp.org}
   }
 ---
 

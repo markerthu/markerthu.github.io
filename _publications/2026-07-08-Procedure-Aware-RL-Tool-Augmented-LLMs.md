@@ -7,13 +7,13 @@ venue: 'Conference on Language Modeling (<strong>COLM 2026</strong>)'
 paperurl: 'https://openreview.net/forum?id=d4wrBuJ4xo'
 citation: 'Qinglong Zheng*, Jiajun Fan*, Chaoran Cheng, Ge Liu. &quot;Procedure-Aware Reinforcement Learning for Tool-Augmented Large Language Models.&quot; COLM 2026.'
 bibtex: |
-  @inproceedings{zheng2026procedure,
-    title     = {Procedure-Aware Reinforcement Learning for Tool-Augmented
-    Large Language Models},
-    author    = {Qinglong Zheng and Jiajun Fan and Chaoran Cheng and Ge Liu},
-    booktitle = {Conference on Language Modeling (COLM)},
-    year      = {2026},
-    url       = {https://openreview.net/forum?id=d4wrBuJ4xo}
+  @inproceedings{
+  zheng2026procedureaware,
+  title={Procedure-Aware Reinforcement Learning for Tool-Augmented Large Language Models},
+  author={Qinglong Zheng and Jiajun Fan and Chaoran Cheng and Ge Liu},
+  booktitle={Third Conference on Language Modeling},
+  year={2026},
+  url={https://openreview.net/forum?id=d4wrBuJ4xo}
   }
 film: "procedure-aware-rl"
 projectpage: "/projects/procedure-aware-rl/"

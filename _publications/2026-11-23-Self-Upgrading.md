@@ -7,17 +7,14 @@ venue: '<strong>arXiv</strong> preprint, 2026'
 paperurl: 'https://arxiv.org/abs/2611.31117'
 citation: 'Jiajun Fan, Neil He, Qinglong Zheng, Changyi Yang, Tong Wei, Andy Mao, Zetian Li, Chaoran Cheng, Hui Ren, Ruihan Guo, Xianrui Zhong, Xizheng Yu, Jingyuan Li, Xi Zhu, Kaiqu Liang, Chang Xu, Zun Qian, Zidi Xiong, Yuezhu Zhao, Xu Huang, Ge Liu. &quot;Self-Upgrading Embodied Agents.&quot; arXiv preprint arXiv:2611.31117, 2026.'
 bibtex: |
-  @article{fan2026selfupgrading,
-    title         = {Self-Upgrading Embodied Agents},
-    author        = {Jiajun Fan and Neil He and Qinglong Zheng and Changyi Yang and
-                     Tong Wei and Andy Mao and Zetian Li and Chaoran Cheng and
-                     Hui Ren and Ruihan Guo and Xianrui Zhong and Xizheng Yu and
-                     Jingyuan Li and Xi Zhu and Kaiqu Liang and Chang Xu and
-                     Zun Qian and Zidi Xiong and Yuezhu Zhao and Xu Huang and Ge Liu},
-    journal       = {arXiv preprint arXiv:2611.31117},
-    eprint        = {2611.31117},
-    archivePrefix = {arXiv},
-    year          = {2026}
+  @misc{fan2026selfupgradingembodiedagents,
+        title={Self-Upgrading Embodied Agents}, 
+        author={Jiajun Fan and Neil He and Qinglong Zheng and Changyi Yang and Tong Wei and Andy Mao and Zetian Li and Chaoran Cheng and Hui Ren and Ruihan Guo and Xianrui Zhong and Xizheng Yu and Jingyuan Li and Xi Zhu and Kaiqu Liang and Chang Xu and Zun Qian and Zidi Xiong and Yuezhu Zhao and Xu Huang and Ge Liu},
+        year={2026},
+        eprint={2611.31117},
+        archivePrefix={arXiv},
+        primaryClass={cs.AI},
+        url={https://arxiv.org/abs/2611.31117}, 
   }
 projectpage: "/projects/self-upgrading/"
 ---
