@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-15",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-15T18:18:21Z",
+  "_refreshed": "2026-12-15T19:18:15Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7622,
+  "_total": 7624,
   "_days": 30,
   "_range": "Nov. 16th - Dec. 15th",
   "locations": [
@@ -34,10 +34,10 @@
     {
       "code": "JP",
       "name": "Japan",
-      "count": 325,
+      "count": 327,
       "cx": 316.0,
       "cy": 48.3,
-      "r": 3.18
+      "r": 3.19
     },
     {
       "code": "SG",
@@ -502,7 +502,7 @@
     {
       "code": "JP",
       "name": "Japan",
-      "count": 325
+      "count": 327
     },
     {
       "code": "SG",
@@ -1231,7 +1231,7 @@
     {
       "path": "/projects/speechgym",
       "title": "SpeechGym — Training Voice Agents with RL | Jiajun Fan",
-      "count": 36
+      "count": 38
     },
     {
       "path": "/projects/lbc",
@@ -1358,7 +1358,7 @@
     {
       "name": "chatgpt.com",
       "id": "chatgpt.com",
-      "count": 65
+      "count": 67
     },
     {
       "name": "huggingface.co",
@@ -1430,7 +1430,7 @@
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2398
+      "count": 2400
     },
     {
       "name": "(unknown)",
@@ -1457,7 +1457,7 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2222
+      "count": 2224
     },
     {
       "name": "Windows",
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-15",
-      "n": 30
+      "n": 32
     }
   ],
   "periods": {
-    "today": 30,
+    "today": 32,
     "yesterday": 87,
-    "d7": 553,
+    "d7": 555,
     "d7_prev": 1252,
-    "d30": 7622,
+    "d30": 7624,
     "d30_prev": 710,
-    "day_frac": 0.429,
+    "day_frac": 0.471,
     "yesterday_day": "2026-12-14"
   },
-  "_last_visit": "2026-12-15 09:54",
+  "_last_visit": "2026-12-15 11:11",
   "recent": [
+    {
+      "date": "2026-12-15 11:11",
+      "ts": "2026-12-15T19:11:53Z",
+      "loc": "Japan",
+      "path": "/projects/speechgym",
+      "ref": "chatgpt.com",
+      "browser": "Safari 27.2",
+      "system": "iOS 18.7",
+      "screen": "402px",
+      "first": true
+    },
+    {
+      "date": "2026-12-15 11:07",
+      "ts": "2026-12-15T19:07:28Z",
+      "loc": "Japan",
+      "path": "/projects/speechgym",
+      "ref": "chatgpt.com",
+      "browser": "Safari 27.2",
+      "system": "iOS 18.7",
+      "screen": "402px",
+      "first": true
+    },
     {
       "date": "2026-12-15 09:54",
       "ts": "2026-12-15T17:54:18Z",
@@ -1921,30 +1943,8 @@
       "system": "Windows 10",
       "screen": "1280px",
       "first": true
-    },
-    {
-      "date": "2026-12-15 02:36",
-      "ts": "2026-12-15T10:36:33Z",
-      "loc": "Sweden",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "1710px",
-      "first": true
-    },
-    {
-      "date": "2026-12-15 02:34",
-      "ts": "2026-12-15T10:34:41Z",
-      "loc": "United Arab Emirates",
-      "path": "/year-archive",
-      "ref": "www.jiajunfan.com/projects/self-rewriting",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "1280px",
-      "first": true
     }
   ],
-  "_recent_total": 15333,
+  "_recent_total": 15335,
   "_recent_shown": 30
 }
