@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-15",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-16T04:18:14Z",
+  "_refreshed": "2026-12-16T05:18:06Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7649,
+  "_total": 7651,
   "_days": 30,
   "_range": "Nov. 16th - Dec. 15th",
   "locations": [
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-15",
-      "n": 57
+      "n": 59
     }
   ],
   "periods": {
-    "today": 57,
+    "today": 59,
     "yesterday": 87,
-    "d7": 580,
+    "d7": 582,
     "d7_prev": 1252,
-    "d30": 7649,
+    "d30": 7651,
     "d30_prev": 710,
-    "day_frac": 0.846,
+    "day_frac": 0.887,
     "yesterday_day": "2026-12-14"
   },
-  "_last_visit": "2026-12-15 19:42",
+  "_last_visit": "2026-12-15 21:14",
   "recent": [
+    {
+      "date": "2026-12-15 21:14",
+      "ts": "2026-12-16T05:14:33Z",
+      "loc": "Arizona, US",
+      "path": "/projects/self-rewriting",
+      "ref": "www.linkedin.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 18.7",
+      "screen": "402px",
+      "first": true
+    },
+    {
+      "date": "2026-12-15 20:25",
+      "ts": "2026-12-16T04:25:02Z",
+      "loc": "Vietnam",
+      "path": "/projects/self-rewriting",
+      "ref": "huggingface.co",
+      "browser": "Chrome 147",
+      "system": "Linux",
+      "screen": "1536px",
+      "first": true
+    },
     {
       "date": "2026-12-15 19:42",
       "ts": "2026-12-16T03:42:49Z",
@@ -1921,30 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1920px",
       "first": true
-    },
-    {
-      "date": "2026-12-15 14:17",
-      "ts": "2026-12-15T22:17:33Z",
-      "loc": "New Mexico, US",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 157",
-      "system": "macOS 10.15",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-15 13:36",
-      "ts": "2026-12-15T21:36:40Z",
-      "loc": "Oregon, US",
-      "path": "/projects/self-rewriting",
-      "ref": "github.com",
-      "browser": "Chrome 158",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": false
     }
   ],
-  "_recent_total": 15379,
+  "_recent_total": 15381,
   "_recent_shown": 30
 }
