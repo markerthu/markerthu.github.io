@@ -257,7 +257,8 @@ body.dark-mode #lt-opens .op-bd.a{fill:var(--lt-ours-t)}
   if(reduced){if(btn)btn.style.display='none';}
   else{
     if(btn){mark();btn.addEventListener('click',function(){OP.going=!OP.going;mark();if(OP.going)kick();else stop();});}
-    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v===OP.vis)return;OP.vis=v;if(v)kick();else stop();},{threshold:0.05}).observe(box);
+    /* the strip under the sticky chapter bar does not count as seen, and the figure runs only when 15% of it shows */
+    new IntersectionObserver(function(es){var e=es[es.length-1], v=e.isIntersecting&&e.intersectionRatio>=0.149;if(v===OP.vis)return;OP.vis=v;if(v)kick();else stop();},{threshold:0.15,rootMargin:'-48px 0px 0px 0px'}).observe(box);
     document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else kick();});
   }
   var lastW=window.innerWidth, rt=0;

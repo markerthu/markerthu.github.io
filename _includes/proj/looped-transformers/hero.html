@@ -5,10 +5,10 @@
 @media(min-width:768px) and (max-height:960px){#lt-stage{height:348px}}
 @media(min-width:768px) and (max-height:860px){#lt-stage{height:326px}}
 @media(min-width:768px) and (max-height:800px){#lt-stage{height:272px}.lt-hero .lt-stage{margin-top:6px}}
-@media(max-width:767px){#lt-stage{height:430px}}
+@media(max-width:767px){#lt-stage{height:450px}}
 </style>
     <div class="stage lt-stage">
-      <canvas id="lt-stage" role="img" aria-label="A looped transformer, drawn as a ring of 24 layer plates: one stack of layers bent into a closed loop. A token runs laps around the ring, one lap per loop; a counter and a dial at the foot of the ring count the loops, and a tick on the dial marks the trained depth, four loops. Looped past it, to eight loops, its output repeats “Wait”, “Hmm” and “let me check again” after the answer it already has, until the token limit cuts it off, and the ring dims. A frontier language model, acting as an agent, then reads the ring, plate by plate, and writes the edit into the weights: the round starts from every MLP gain times 1.1, and the agent scales five rows of the readout, those of the hesitation tokens “wait” and “Wait”, each with and without a leading space, and “Hmm” with one, by 0.8. The rewritten ring loops deeper, faster, to sixteen loops, and its output now commits to the answer and stops early. A schematic: no result number is drawn."></canvas>
+      <canvas id="lt-stage" role="img" aria-label="A looped transformer, drawn as a ring of 24 layer plates: one stack of layers bent into a closed loop. A token runs laps around the ring, one lap per loop; a counter and a dial at the foot of the ring count the loops, and a tick on the dial marks the trained depth, four loops. Looped past it, to eight loops, its output, in the words of one of the paper’s examples, reaches the answer and then repeats “Wait” and “Hmm” after it, until the token limit cuts it off, and the ring dims. A frontier language model, acting as an agent, then reads the ring, plate by plate, and writes the edit into the weights: the round starts from every MLP output gain times 1.1, and the agent scales five rows of the readout, those of the hesitation tokens “wait” and “Wait”, each with and without a leading space, and “Hmm” with one, by 0.8. The rewritten ring loops deeper, to eight loops, and its output now commits to the answer and stops before the token limit. A schematic: no result number is drawn."></canvas>
       <ol class="stage-steps" aria-hidden="true">
         <li><b>It loops one stack</b>several times per token</li>
         <li><b>Past its trained depth</b>it hesitates</li>
@@ -22,8 +22,9 @@
   /* Hero: THE LOOP. The looped transformer is a ring of its layer plates, one stack bent into a closed loop, seen in
      gentle perspective. A token bead runs one lap per loop; the dial at the foot of the ring counts the loops and its
      tick marks the trained depth. Looped past it, the output piles up hesitation until the token limit, and the ring
-     dims. The agent reads the ring; the round starts from every MLP gain scaled up, and the agent writes the readout
-     edit on the five hesitation rows. The rewritten ring loops deeper, faster, and its output commits. The layer count,
+     dims. The agent reads the ring; the round starts from every MLP output gain scaled up, and the agent writes the
+     readout edit on the five hesitation rows. The rewritten ring loops to the same depth at the same pace, one lap a loop
+     (the edit adds no computation per token), and its output commits and stops. The layer count,
      the trained depth, the loop counts, both factors and the five tokens are read from the page's data block, which
      comes at the end of the page; the drawing is a schematic and draws no result number. */
   var cv=document.getElementById('lt-stage');
@@ -33,20 +34,18 @@
     if(!src) return;
     var D=JSON.parse(src.textContent), E=D.edit, NL=E.layers, TR=D.trained, TOK=E.tokens, RO=E.readout;
     var TMAX=Math.max.apply(null,D.T), TB=D.T.indexOf(2*TR)>=0?2*TR:TMAX;
-    var XG='×'+E.gain, XR='×'+E.readout, ELL='…';
+    var XG='×'+E.gain, XR='×'+E.readout, CUT='[…]';
     var ctx=cv.getContext('2d'), W=0, H=0, dpr=1, G=null, C=null, F=null, GA=1;
     var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
     var steps=[].slice.call(document.querySelectorAll('.lt-stage .stage-steps li'));
     var TAU=Math.PI*2, PI=Math.PI, PHI=0.78, cycle=0, visible=true, raf=0, t0=0, curT=0, seeking=false, lastStep=-2;
 
     /* the clock, in seconds: (a) laps to the trained depth, (b) past it, the output to the token limit,
-       (c) the agent reads and writes, (d) the rewritten ring loops deeper and commits; then it starts again */
-    var EN0=0.1, EN1=0.8, LA=0.533, LB=0.36, LTR=EN1+TR*LA, LTB=LTR+(TB-TR)*LB;
-    var S0=LTR+0.75, S1=6.62, LIM=6.68, DIM0=6.8, AG0=7.25, GN0=7.55, RD0=7.85, RD1=8.72, WR0=8.8, SH0=9.3, WR1=10.0;
-    var D0=10.3, DE0=10.6, DL0=10.9, DLN=2.1, RQ=0.9, FINAL=13.75, RS0=14.25, T=15;
-    var dA=DLN*(1-RQ)/(1-Math.pow(RQ,TMAX)), dCum=[0], k0;
-    for(k0=0;k0<TMAX;k0++)dCum.push(dCum[k0]+dA*Math.pow(RQ,k0));
-    var DLE=DL0+dCum[TMAX], DTB=DL0+dCum[TB];
+       (c) the agent reads and writes, (d) the rewritten ring loops as deep, at the same pace, and commits; then it
+       starts again. Every lap of either ring takes LP: the edit adds no computation per token. */
+    var EN0=0.1, EN1=0.75, LP=0.41, LTR=EN1+TR*LP;
+    var S1=5.75, LIM=5.81, DIM0=5.95, AG0=6.35, GN0=6.65, RD0=6.95, RD1=7.82, WR0=7.9, SH0=8.4, WR1=9.1;
+    var D0=9.4, DE0=9.7, DL0=10.0, DTB=DL0+TB*LP, FINAL=DTB+0.7, RS0=FINAL+0.45, T=RS0+0.75;
 
     function hex(s){s=s.trim().replace('#','');if(s.length===3)s=s[0]+s[0]+s[1]+s[1]+s[2]+s[2];return [parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)];}
     function mix(a,b,t){t=t<0?0:t>1?1:t;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
@@ -84,12 +83,17 @@
     function glowOn(){if(C.dark)ctx.globalCompositeOperation='lighter';}
     function glowOff(){ctx.globalCompositeOperation='source-over';}
 
-    /* what the output says: the original model has the answer, then re-checks it to the token limit; the rewritten one
-       commits. Kinds: n plain, h hesitation, a the answer, c the check. A hesitation word that is one of the five
-       tokens fires its own readout row. */
-    var PB=[[ELL,'n'],['=','n'],['8.','a'],['Wait,','h',2],['let','h'],['me','h'],['check','h'],['again.','h'],[ELL,'n'],['Hmm,','h',4],['wait,','h',0],[ELL,'n'],
-            ['Wait,','h',2],[ELL,'n'],['let','h'],['me','h'],['check','h'],['again.','h'],['Hmm,','h',4],[ELL,'n'],['Wait,','h',2],[ELL,'n'],['Hmm,','h',4],[ELL,'n']];
-    var PD=[[ELL,'n'],['=','n'],['8','a'],['✓','c']];
+    /* what the output says, word for word the paper's Fig. 1c at eight loops (MATH-500, Gold 8): the original model
+       has the answer, then hesitates to the token limit; the rewritten one commits. [...] marks omitted text, as in the
+       paper. Kinds: n plain, x omitted, h hesitation, a the answer, b the boxed answer, c the check, g a gap that keeps
+       the check beside the boxed answer; a no-break space keeps an equation on one line. A hesitation word
+       fires its own readout row (the five tokens: 2 is " Wait", 4 is " Hmm"). A run that does not start with a space
+       is glued to the word before it. */
+    var PB=[[CUT,'x'],[' which is 2^(4-1) = ','n'],['8','a'],['. ','n'],['Wait','h',2],[', but that might not be the case here. ','n'],
+            ['Wait','h',2],[', let’s think again. ','n'],[CUT,'x'],[' must be square-free? ','n'],['Hmm','h',4],[', no. ','n'],[CUT,'x'],[' ','n'],
+            ['Wait','h',2],[', but since the exponents are 2 for each prime, ','n'],[CUT,'x']];
+    var PD=[[CUT,'x'],[' Each prime factor (2, 3, 5, 7) can be assigned to either m or n but not both. ','n'],[CUT,'x'],[' 2⁴ = 16 ','n'],
+            [CUT,'x'],[' 16/2 = ','n'],['8','a'],[' ','n'],[CUT,'x'],[' ','n'],['8','b'],[' ','g'],['✓','c']];
     var WB=[], WD=[];
 
     function layout(){
@@ -97,7 +101,6 @@
       dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
       var wide=W>=660, g={wide:wide}, labW=0, s;
       for(s=0;s<TOK.length;s++)labW=Math.max(labW,measure(TOK[s],F.fine,500,1));
-      g.lh=Math.round(F.fine*1.62);
       if(wide){
         g.pad=14;g.topY=H<300?22:28;
         g.cx=W*0.335;g.R=W*0.215;g.w=W*0.02;g.k=H<300?0.31:0.36;g.Rd=g.R+g.w+13;
@@ -120,7 +123,7 @@
         g.inX=0;
         var tdY=g.fy+g.k*g.Rd+8+F.fine+2;
         g.tY=tdY+24;g.by=g.tY+8;g.bh=H-12-g.by;
-        g.sw=30;g.sx=W-g.pad-g.sw;g.lx=g.sx-8;g.bx=g.pad;g.bw=g.lx-labW-12-g.bx;
+        g.sw=30;g.sx=W-g.pad-g.sw-8;g.lx=g.sx-8;g.bx=g.pad;g.bw=g.lx-labW-12-g.bx;
         g.sTop=g.by+10;g.sBot=g.by+g.bh-10;g.pitch=3.4;
         g.gx=W-g.pad-10;g.gy=g.topY+4;g.gainX=g.pad;g.gainY=g.topY+4+F.fine*0.36;
         g.ex=[g.cx+g.R,g.cy];g.name=2*(g.k*g.R-g.h/2)>F.card+F.fine*2.6;
@@ -136,48 +139,76 @@
       for(s=0;s<TOK.length;s++){var j=Math.round((0.1+0.8*s/(TOK.length-1))*(g.nr-1));g.rows[j].sp=s;g.rows[j].len=0.9;g.spec.push(j);}
       g.plain=[];for(s=0;s<g.nr;s++)if(g.rows[s].sp<0)g.plain.push(s);
       G=g;
-      /* the output, flowed into the box */
-      var tagH=F.fine+9;G.tagH=tagH;G.tagW=measure('token limit',F.fine,600)+16;
-      var y0=G.by+10+F.fine, yMax=G.by+G.bh-tagH/2-6, maxL=Math.max(2,Math.floor((yMax-y0)/G.lh)+1), list=[], q;
-      list=PB.slice(0,3);for(q=0;q<12;q++)list=list.concat(PB.slice(3));
-      WB=flow(list,maxL);
-      for(q=0;q<WB.length;q++)WB[q].t=S0+(S1-S0)*Math.pow(q/(WB.length-1),0.92);
-      WD=flow(PD,maxL);
-      var dt=[DTB,DTB+0.13,DTB+0.27,DTB+0.5];
-      for(q=0;q<WD.length;q++)WD[q].t=dt[q];
+      /* the output, flowed into the box. The original's words start during the laps to the trained depth and its
+         hesitation runs from there to the token limit; the rewritten model's words run with its laps, and the boxed
+         answer and the check come as the eighth lap ends. */
+      var tagH=F.fine+9, q;G.tagH=tagH;G.tagW=measure('token limit',F.fine,600)+16;
+      /* in the wide layout the box may grow down the canvas if the original's excerpt needs the room; past that, the
+         box scrolls, as a long output does */
+      if(G.wide){var bMax=H-tagH/2-6-G.by;while(G.bh<bMax&&flow(PB,G.by+G.bh-tagH/2-6,1.46).short)G.bh=Math.min(bMax,G.bh+4);}
+      var yB=G.by+G.bh-tagH/2-6, yD=G.by+G.bh-10;
+      WB=flow(PB,yB,fit(PB,yB));WD=flow(PD,yD,fit(PD,yD));
+      var nA=0;while(nA<WB.length&&WB[nA].k!=='h')nA++;
+      for(q=0;q<WB.length;q++)WB[q].t=q<nA?EN1+0.1+(LTR-0.15-EN1-0.1)*q/Math.max(1,nA-1):LTR+0.08+(S1-LTR-0.08)*Math.pow((q-nA)/Math.max(1,WB.length-1-nA),0.92);
+      var nD=0;while(nD<WD.length&&WD[nD].k!=='b')nD++;
+      for(q=0;q<WD.length;q++)WD[q].t=q<nD?DL0+0.15+(DTB-0.45-DL0-0.15)*q/Math.max(1,nD-1):q===nD?DTB-0.2:DTB;
     }
-    function flow(list,maxL){
-      font(400,F.fine,1);
-      var sp=ctx.measureText(' ').width, x0=G.bx+11, x1=G.bx+G.bw-10, x=x0, line=0, out=[], h=0, i;
+    function pieces(list){
+      var out=[], sp=true, i, j, parts;
       for(i=0;i<list.length;i++){
-        var s=list[i][0], wd=ctx.measureText(s).width;
-        if(x>x0&&x+wd>x1){line++;x=x0;}
-        if(line>=maxL) break;
-        var row=list[i][2]!=null?G.spec[list[i][2]]:G.plain[(i*37+line*11)%G.plain.length];
-        out.push({s:s,k:list[i][1],row:row,x:x,y:G.by+10+F.fine+line*G.lh,w:wd,line:line});
-        x+=wd+sp;h=line;
+        parts=list[i][0].split(' ');
+        for(j=0;j<parts.length;j++){
+          if(j>0)sp=true;
+          if(!parts[j])continue;
+          out.push({s:parts[j],k:list[i][1],r:list[i][2],glue:!sp});sp=false;
+        }
       }
       return out;
     }
+    function flow(list,yMax,f){
+      /* words are runs of glued pieces and never break; f is the line spacing, in units of the type size. The result
+         is marked short if the excerpt runs past the box at that spacing; it keeps every word, and the box scrolls. */
+      var P=pieces(list), sp=measure(' ',F.fine,400,1), x0=G.bx+11, x1=G.bx+G.bw-10, y0=G.by+10+F.fine, i, j, q;
+      var lh=Math.round(F.fine*f), maxL=Math.max(2,Math.floor((yMax-y0)/lh)+1), x=x0, line=0, out=[];
+      for(i=0;i<P.length;i++)P[i].w=measure(P[i].s,F.fine,P[i].k==='n'||P[i].k==='x'?400:500,1)+(P[i].k==='b'?10:0);
+      for(i=0;i<P.length;i=j){
+        var wd=0;for(j=i;j<P.length&&(j===i||P[j].glue);j++)wd+=P[j].w;
+        if(x>x0&&x+wd>x1){line++;x=x0;}
+        if(line>=maxL)out.short=true;
+        for(q=i;q<j;q++){
+          out.push({s:P[q].s,k:P[q].k,row:P[q].r!=null?G.spec[P[q].r]:G.plain[(q*37+line*11)%G.plain.length],x:x,y:y0+line*lh,w:P[q].w,line:line});
+          x+=P[q].w;
+        }
+        x+=sp;
+      }
+      out.lh=lh;out.maxL=maxL;
+      return out;
+    }
+    function fit(list,yMax){
+      /* the widest line spacing, from 1.62 down to 1.42, at which the whole excerpt fits */
+      for(var f=1.62;f>1.41;f-=0.04)if(!flow(list,yMax,f).short)return f;
+      return 1.42;
+    }
 
-    /* where the token is: entering, on the ring (laps done, the time a lap takes now), or gone */
+    /* where the token is: entering, on the ring (laps done; every lap takes LP), or gone. The original's token keeps
+       circling at eight loops until the token limit; the rewritten one comes to rest as its eighth lap ends. */
     function bead(t){
-      var b={on:false,ring:false,laps:0,lap:LA,x:0,y:0,th:PI,a:1,col:C.origE,fc:C.orig,d:false};
+      var b={on:false,ring:false,laps:0,lap:LP,x:0,y:0,th:PI,a:1,col:C.origE,fc:C.orig,d:false};
       if(t<D0-0.4){
         if(t<EN0) return b;
         b.on=true;
         if(t<EN1){var u=ease(seg(t,EN0,EN1));b.x=G.inX+(G.cx-G.R-G.inX)*u;b.y=G.cy;b.a=seg(t,EN0,EN0+0.15);return b;}
-        b.ring=true;b.laps=t<LTR?(t-EN1)/LA:TR+(t-LTR)/LB;b.lap=t<LTR?LA:LB;
+        b.ring=true;b.laps=(t-EN1)/LP;
         b.col=mix(C.origE,C.hesE,seg(b.laps,TR,TR+0.6));b.fc=mix(C.orig,C.hes,seg(b.laps,TR,TR+0.6));
         b.a=1-seg(t,DIM0,DIM0+0.3);if(b.a<=0)b.on=false;
       }else{
         b.d=true;b.col=C.oursE;b.fc=C.ours;
         if(t<DE0) return b;
         b.on=true;
-        if(t<DL0){var u2=ease(seg(t,DE0,DL0));b.x=G.inX+(G.cx-G.R-G.inX)*u2;b.y=G.cy;b.lap=dA;b.a=seg(t,DE0,DE0+0.12);return b;}
+        if(t<DL0){var u2=ease(seg(t,DE0,DL0));b.x=G.inX+(G.cx-G.R-G.inX)*u2;b.y=G.cy;b.a=seg(t,DE0,DE0+0.12);return b;}
         b.ring=true;
-        if(t<DLE){var u3=t-DL0,kk=0;while(kk<TMAX-1&&dCum[kk+1]<=u3)kk++;b.laps=kk+(u3-dCum[kk])/(dCum[kk+1]-dCum[kk]);b.lap=dCum[kk+1]-dCum[kk];}
-        else{b.lap=dCum[TMAX]-dCum[TMAX-1];b.laps=TMAX+(t-DLE)/b.lap;b.a=1-ease(seg(t,DLE,DLE+0.4));if(b.a<=0)b.on=false;}
+        if(t<DTB)b.laps=(t-DL0)/LP;
+        else{var u3=Math.min(t-DTB,0.5);b.laps=TB+(u3-u3*u3)/LP;b.a=1-ease(seg(t,DTB+0.1,DTB+0.6));if(b.a<=0)b.on=false;}
       }
       if(b.ring){b.th=PI-TAU*b.laps;var p=rp(b.th,G.R);b.x=p[0];b.y=p[1];}
       b.trail=b.ring?Math.max(0.5,Math.min(5.6,TAU/b.lap*0.09)):0;
@@ -186,14 +217,15 @@
     function pathTo(row){
       var y=G.rows[row].y, e=G.ex;
       if(G.wide)return [e,[e[0]+46,e[1]],[G.sx-46,y],[G.sx-1,y]];
-      var mx=G.sx+G.sw*0.5;return [e,[e[0]+16,e[1]+40],[mx,G.sTop-40],[mx,y]];
+      /* on phones the strip sits under the ring: the line runs down the corridor right of the strip, past its rows */
+      var rx=G.sx+G.sw+6;return [e,[rx,e[1]+30],[rx,y],[G.sx+G.sw+1,y]];
     }
 
     function scene(t){
       var wide=G.wide, i, q, s, motion=moving()?1:0;
       var b=bead(t);
       var oursM=ease(seg(t,D0,D0+0.6)), dim=ease(seg(t,DIM0,DIM0+0.5))*(1-oursM), old=1-ease(seg(t,D0,D0+0.35));
-      var settle=ease(seg(t,DLE-0.2,DLE+0.5));
+      var settle=ease(seg(t,DTB-0.2,DTB+0.5));
       var agA=ease(seg(t,AG0,AG0+0.35))*(1-0.3*seg(t,WR1,WR1+0.3));
       var scanOn=seg(t,RD0-0.12,RD0+0.04)*(1-seg(t,RD1-0.06,RD1+0.04)), thS=PI-TAU*seg(t,RD0,RD1);
       var writeOn=seg(t,WR0-0.05,WR0+0.1)*(1-seg(t,WR1-0.12,WR1+0.08));
@@ -217,9 +249,9 @@
       ctx.beginPath();ctx.ellipse(G.cx,G.fy,fR,G.k*fR,0,0,TAU);
       ctx.fillStyle=rgba(mix(C.origL,C.oursL,oursM),(C.dark?0.85:0.9)*(1-0.4*dim));ctx.fill();
       ctx.lineWidth=1;ctx.strokeStyle=rgba(mix(C.origE,C.oursE,oursM),(C.dark?0.28:0.22)*(1-0.5*dim));ctx.stroke();
-      /* the path of the token: in from the left, round the ring, out to the readout; it glows as the laps come faster */
-      var en=b.on&&b.ring?b.a*Math.min(1,0.12+0.9*Math.pow(LA/b.lap,0.9)*0.25):0;
-      if(b.d&&b.ring)en=b.a*Math.min(1,0.25+0.75*seg(LA/b.lap,1,6));
+      /* the path of the token: in from the left, round the ring, out to the readout; it glows as the laps go deeper */
+      var en=b.on&&b.ring?b.a*(0.32+0.12*seg(b.laps,TR,TB)):0;
+      if(b.d&&b.ring)en=b.a*(0.3+0.6*seg(b.laps,0,TB));
       en=Math.max(en,0.55*settle);
       var enC=b.on?b.col:C.oursE;
       if(en>0.01){
@@ -235,10 +267,11 @@
       var mid=pathTo(G.spec[2]);
       ctx.beginPath();ctx.moveTo(mid[0][0],mid[0][1]);ctx.bezierCurveTo(mid[1][0],mid[1][1],mid[2][0],mid[2][1],mid[3][0],mid[3][1]);ctx.strokeStyle=rgba(C.hair,0.9);ctx.stroke();
 
-      /* the dial: one segment a loop, the original's loops (to the trained depth, then past it), then the rewritten ring's */
-      var nS=TMAX, dth=TAU/nS, gap=0.055, dw=wide?3:2.6;
-      var fillA=!b.d?(b.ring?Math.min(TB,b.laps):0):TB, fillD=b.d&&b.ring?Math.min(TMAX,b.laps):(t>=DLE?TMAX:0);
-      if(t>=DLE)fillD=TMAX;
+      /* the dial, along the front of the floor: one segment a loop, to eight; the original's loops (to the trained depth,
+         then past it), then the rewritten ring's, which stops at the same eight */
+      var nS=TB, dth=PI/nS, gap=0.055, dw=wide?3:2.6;
+      var fillA=!b.d?(b.ring?Math.min(TB,b.laps):0):TB, fillD=b.d&&b.ring?Math.min(TB,b.laps):(t>=DTB?TB:0);
+      if(t>=DTB)fillD=TB;
       function arcSeg(j,f,col,a,wd){
         var a0=PI-j*dth-gap, a1=PI-(j+1)*dth+gap, a2=a0+(a1-a0)*f, n=10, p;
         ctx.beginPath();for(q=0;q<=n;q++){p=fp(a0+(a2-a0)*q/n,G.Rd);if(q)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);}
@@ -290,7 +323,7 @@
         if(t>=EN1-0.1)n=(!b.d&&b.on&&b.ring)?Math.min(TB,Math.floor(b.laps)+1):(t<EN1?1:TB);
         ncol=n>TR?C.hesT:C.origT;cA=(1-0.45*dim)*old;
       }else{
-        if(t>=DE0+0.1){n=b.ring?Math.min(TMAX,Math.floor(b.laps)+1):1;if(t>=DLE)n=TMAX;}
+        if(t>=DE0+0.1){n=b.ring?Math.min(TB,Math.floor(b.laps)+1):1;if(t>=DTB)n=TB;}
         ncol=C.oursT;cA=ease(seg(t,DE0,DE0+0.25));
       }
       if(n>0&&cA>0.01){
@@ -305,7 +338,7 @@
       for(s=0;s<G.nr;s++){fl.push(0);fc.push(C.origE);}
       function fire(list,al,col0){
         for(var k=0;k<list.length;k++){
-          var w=list[k];if(t<w.t-0.32||t>w.t+0.3)continue;
+          var w=list[k];if(w.k==='g'||t<w.t-0.32||t>w.t+0.3)continue;
           var col=w.k==='h'?C.hesE:col0, p=seg(t,w.t-0.3,w.t-0.04);
           if(p>0&&p<1){
             var pth=pathTo(w.row), pp=bz(pth,ease(p)), hg=ctx.createRadialGradient(pp[0],pp[1],0,pp[0],pp[1],7);
@@ -349,8 +382,16 @@
         font(600,F.fine);txt('token limit',tx+G.tagW/2,ty+G.tagH/2+F.fine*0.35,C.hesT,limA,'center');
         ctx.restore();
       }
+      /* for the rewritten model the limit stays where it was, unreached: an open tag the output stops short of */
+      var glA=ease(seg(t,DL0,DL0+0.4));
+      if(glA>0.01){
+        var gtx=G.bx+G.bw-G.tagW-10, gty=G.by+G.bh-G.tagH/2;
+        rr(gtx,gty,G.tagW,G.tagH,G.tagH/2);ctx.fillStyle=rgba(C.card,glA);ctx.fill();
+        ctx.setLineDash([3,3]);ctx.lineWidth=1.1;ctx.strokeStyle=rgba(mix(C.faint,C.oursE,0.35),glA);ctx.stroke();ctx.setLineDash([]);
+        font(600,F.fine);txt('token limit',gtx+G.tagW/2,gty+G.tagH/2+F.fine*0.35,C.muted,glA,'center');
+      }
 
-      /* the agent: it reads the ring, then writes the readout edit; the round starts from every MLP gain scaled up */
+      /* the agent: it reads the ring, then writes the readout edit; the round starts from every MLP output gain scaled up */
       if(agA>0.01){
         var gx=G.gx, gy=G.gy, act=Math.max(scanOn,writeOn);
         if(scanOn>0.01){
@@ -392,9 +433,15 @@
       }
       var gnA=ease(seg(t,GN0+0.05,GN0+0.45));
       if(gnA>0.01){
-        var w0=measure('start:',F.fine,700);
-        font(700,F.fine);txt('start:',G.gainX,G.gainY,C.gainT,gnA);
-        font(500,F.fine);txt(' every MLP gain '+XG,G.gainX+w0,G.gainY,C.gainT,gnA);
+        var w0=measure('start:',F.fine,700), gt=' every MLP output gain '+XG, two=false, gy1=G.gainY;
+        if(!wide){
+          var aw=Math.max(measure('a frontier',F.fine,600),measure('language model',F.fine,600));
+          two=G.gainX+w0+measure(gt,F.fine,500)+14>G.gx-17-aw;if(two)gy1=G.gy-2;
+        }
+        font(700,F.fine);txt('start:',G.gainX,gy1,C.gainT,gnA);
+        font(500,F.fine);
+        if(two){txt(' every MLP',G.gainX+w0,gy1,C.gainT,gnA);txt('output gain '+XG,G.gainX,gy1+F.fine*1.25,C.gainT,gnA);}
+        else txt(gt,G.gainX+w0,gy1,C.gainT,gnA);
       }
 
       var step=t<LTR?0:t<AG0?1:t<D0?2:3;
@@ -432,7 +479,7 @@
         for(q=0;q<3;q++){var v=((t*2.4+q/3)%1), oy=-hh+2*hh*v;ctx.moveTo(c[0]-dx,c[1]-dy+oy);ctx.lineTo(c[0]+dx,c[1]+dy+oy);}
         ctx.stroke();
       }
-      /* the MLP gain of this layer: a small tick on its top edge */
+      /* the MLP output gain of this layer: a small tick on its top edge */
       var gb=ease(seg(t,GN0+i*0.022,GN0+i*0.022+0.16)), L=(G.wide?6:5)*(1+(E.gain-1)*gb), y0=c[1]-hh-3;
       if(gb>0.01&&gb<0.99){var hg=ctx.createRadialGradient(c[0],y0-L,0,c[0],y0-L,9);hg.addColorStop(0,rgba(C.gainE,0.6*Math.sin(PI*gb)));hg.addColorStop(1,rgba(C.gainE,0));glowOn();ctx.fillStyle=hg;ctx.beginPath();ctx.arc(c[0],y0-L,9,0,TAU);ctx.fill();glowOff();}
       ctx.lineWidth=1.6;ctx.lineCap='round';ctx.strokeStyle=rgba(mix(C.hair,C.gainE,gb),(0.7+0.3*depth)*(1-0.3*dim*(1-gb)));
@@ -464,24 +511,41 @@
       ctx.restore();
     }
 
-    function words(list,t,al){
-      if(al<=0.01)return;
-      var asc=F.fine*0.8, dsc=F.fine*0.3, i;
+    function scrollOf(list,t){
+      /* lines past the box push the text up, one line each, as the first word of a new line arrives */
+      var s=0, last=-1, i, w, tg;
       for(i=0;i<list.length;i++){
-        var w=list[i];if(t<w.t)break;
-        var a=seg(t,w.t,w.t+0.12)*al, nx=list[i+1], join=nx&&nx.k===w.k&&nx.line===w.line&&t>=nx.t;
+        w=list[i];if(t<w.t)break;
+        if(w.line!==last){last=w.line;tg=w.line-list.maxL+1;if(tg>0)s=tg-1+ease(seg(t,w.t,w.t+0.2));}
+      }
+      return s*list.lh;
+    }
+    function words(list,t,al){
+      if(al<=0.01||!list.length)return;
+      var asc=F.fine*0.8, dsc=F.fine*0.3, off=scrollOf(list,t), yTop=G.by+asc+2, yFull=G.by+10+F.fine, i;
+      ctx.save();rr(G.bx,G.by,G.bw,G.bh,10);ctx.clip();
+      for(i=0;i<list.length;i++){
+        var w0=list[i];if(t<w0.t)break;
+        if(w0.k==='g'||w0.y-off<yTop)continue;
+        var w={s:w0.s,k:w0.k,t:w0.t,x:w0.x,y:w0.y-off,w:w0.w,line:w0.line}, nx=list[i+1];
+        var a=seg(t,w.t,w.t+0.12)*al*clamp((w.y-yTop)/(yFull-yTop)), join=nx&&nx.k===w.k&&nx.line===w.line&&t>=nx.t;
         if(w.k==='h'||w.k==='a'){
           var x1=join?nx.x-2:w.x+w.w+2;
           ctx.fillStyle=rgba(w.k==='h'?C.hesL:C.oursL,a);ctx.fillRect(w.x-2,w.y-asc,x1-w.x+2,asc+dsc+1);
         }
-        if(w.k==='c'){
-          var sc=spring(seg(t,w.t,w.t+0.35));
-          ctx.save();ctx.translate(w.x+w.w/2,w.y-F.fine*0.3);ctx.scale(sc*1.4,sc*1.4);
-          font(700,F.fine,1);txt(w.s,0,F.fine*0.3,C.oursE,a,'center');ctx.restore();continue;
+        if(w.k==='c'||w.k==='b'){
+          var sc=spring(seg(t,w.t,w.t+0.35)), cx0=w.x+w.w/2, cy0=w.y-F.fine*0.3;
+          ctx.save();ctx.translate(cx0,cy0);ctx.scale(sc,sc);ctx.translate(-cx0,-cy0);
+          if(w.k==='b'){
+            rr(w.x,w.y-asc-2,w.w,asc+dsc+4,4);ctx.fillStyle=rgba(C.oursL,a);ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle=rgba(C.oursE,a);ctx.stroke();
+            font(500,F.fine,1);txt(w.s,cx0,w.y,C.oursT,a,'center');
+          }else{ctx.translate(cx0,cy0);ctx.scale(1.4,1.4);font(700,F.fine,1);txt(w.s,0,F.fine*0.3,C.oursE,a,'center');}
+          ctx.restore();continue;
         }
-        font(w.k==='n'?400:500,F.fine,1);
-        txt(w.s,w.x,w.y,w.k==='h'?C.hesT:w.k==='a'?C.oursT:C.body,a*(w.k==='n'?0.85:1));
+        font(w.k==='n'||w.k==='x'?400:500,F.fine,1);
+        txt(w.s,w.x,w.y,w.k==='h'?C.hesT:w.k==='a'?C.oursT:w.k==='x'?C.muted:C.body,a*(w.k==='n'?0.85:1));
       }
+      ctx.restore();
     }
 
     function draw(t){

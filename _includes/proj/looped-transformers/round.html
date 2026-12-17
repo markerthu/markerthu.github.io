@@ -7,7 +7,7 @@
 #lt-round .lr-c2,#lt-round .lr-c3{--sc:var(--lt-agent-e);--sc-l:var(--lt-agent-l);--sc-t:var(--lt-agent-t)}
 #lt-round .lr-c4{--sc:var(--lt-ours-e);--sc-l:var(--lt-ours-l);--sc-t:var(--lt-ours-t)}
 
-/* the rail: five numbered steps and one pause or resume button; shown only while the round plays */
+/* the rail: five numbered steps and, with motion, one pause or resume button; built by the script, so hidden without it */
 #lt-round .lr-rail{display:none}
 #lt-round.lr-live .lr-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;align-items:stretch;border-bottom:1px solid var(--rule);background:var(--band)}
 #lt-round .lr-step{position:relative;display:flex;align-items:center;gap:11px;min-width:0;padding:14px 10px 14px 18px;border:0;background:none;text-align:left;font:inherit;color:var(--muted);cursor:pointer;transition:background .3s,color .3s}
@@ -27,7 +27,7 @@
 #lt-round .lr-pause:hover{border-color:var(--lt-ours-e)}
 #lt-round .lr-pause svg{width:11px;height:11px;fill:var(--ink)}
 
-/* a station: the art on the left, the agent's words on the right; without motion all five are shown, one under another */
+/* a station: the art on the left, the agent's words on the right; without script all five are shown, one under another */
 #lt-round .lr-st{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);column-gap:44px;align-items:center;padding:30px 34px}
 #lt-round .lr-st + .lr-st{border-top:1px solid var(--rule)}
 #lt-round .lr-art{min-width:0;container-type:inline-size}
@@ -137,7 +137,7 @@
 #lt-round .lr-keep{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:var(--t-label);font-weight:600;color:var(--lt-ours-t);background:var(--lt-ours-l);border:1.5px solid var(--lt-ours-e);border-radius:999px;padding:5px 14px 5px 11px}
 #lt-round .lr-keep svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* while it plays: the five stations share one cell, so the box keeps the height of the tallest */
+/* with script, moving or still: the five stations share one cell, so the box keeps the height of the tallest */
 #lt-round.lr-live .lr-stages{display:grid;grid-template-columns:minmax(0,1fr)}
 #lt-round.lr-live .lr-st{grid-area:1/1;border-top:0;visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s linear .45s;background:linear-gradient(180deg,var(--sc-l),var(--card) 62%)}
 #lt-round.lr-live .lr-st.cur{visibility:visible;opacity:1;transition:opacity .45s ease}
@@ -145,6 +145,8 @@
 #lt-round.lr-live svg [data-at]{transform:none}
 #lt-round.lr-live [data-at].on{opacity:1;transform:none}
 #lt-round.lr-live .lr-reset *{transition:none!important}
+/* reduced motion: one station at a time, finished; the rail switches stations at once, nothing fades or plays */
+#lt-round.lr-still,#lt-round.lr-still *{transition:none!important}
 
 @media(max-width:940px){
   #lt-round .lr-step{flex-direction:column;align-items:center;gap:6px;padding:12px 4px 11px;text-align:center}
@@ -177,8 +179,8 @@
     <div class="lr-st lr-c0" data-name="Diagnose" data-turns="turn 4" data-dur="8600">
       <div class="lr-art">
         <p class="lr-at" data-at="0.1">Solutions degrade past the trained depth; answers hold</p>
-        <div class="ch lr-fig lt-js" id="lr-diag" role="img" aria-label="A schematic, not measured values: as the loops run, out to sixteen loops, the likelihood of the reference solutions and of their final answers. The solution is most likely at about four loops, the trained depth, and less likely after, especially past eight; the answer stays near its best through eight loops."></div>
-        <p class="lr-meas" data-at="6.2">Reads of 32 practice solutions: solution NLL lowest at <span class="nw">T = 4</span>, 1.05 at <span class="nw">T = 16</span>; answer NLL near its best through <span class="nw">T = 8</span>.</p>
+        <div class="ch lr-fig lt-js" id="lr-diag" role="img" aria-label="A schematic, not measured values: from three loops out to sixteen, the likelihood of the reference solutions and of their final answers. The solution is most likely at about four loops, the trained depth, and less likely after, especially past eight; the answer stays near its best through eight loops."></div>
+        <p class="lr-meas" data-at="6.2">Its reads of practice solutions: they get worse past the trained depth, while the answers hold through eight loops.</p>
       </div>
       <div class="lr-say">
         <p class="lr-k" data-at="0">Diagnose<span>turn 4</span></p>
@@ -190,9 +192,9 @@
     <div class="lr-st lr-c1" data-name="Set aside" data-turns="turns 10, 43, 53" data-dur="9800">
       <div class="lr-art">
         <ol class="lr-chips">
-          <li class="lr-chip" data-at="0.15"><span class="lr-turn">turn 10</span><b><span>A residual channel with outsized gains</span></b><span class="lr-verdict">set aside</span><p class="lr-meas" data-at="1.6">Halving its layer-0 input: no better at <span class="nw">T = 12</span> or 16; removing it: worse at <span class="nw">T = 4</span>, 12 and 16.</p><i class="lr-tbar"></i></li>
-          <li class="lr-chip" data-at="0.3"><span class="lr-turn">turn 43</span><b><span>Halving the mean MLP direction</span></b><span class="lr-verdict">set aside</span><p class="lr-meas" data-at="4.4">Halving it in every layer: solution NLL 1.20 to 13.16 already at <span class="nw">T = 1</span>.</p><i class="lr-tbar"></i></li>
-          <li class="lr-chip" data-at="0.45"><span class="lr-turn">turn 53</span><b><span>Stop-token rows &times;0.8</span></b><span class="lr-verdict">set aside</span><p class="lr-meas" data-at="7.2">Helped a 48-item panel; on the full tune half &minus;1.2 points at <span class="nw">T = 4</span>, +0.2 at <span class="nw">T = 8</span>, and more generations cut.</p><i class="lr-tbar"></i></li>
+          <li class="lr-chip" data-at="0.15"><span class="lr-turn">turn 10</span><b><span>A residual channel with outsized gains</span></b><span class="lr-verdict">set aside</span><p class="lr-meas" data-at="1.6">No better far out, worse at four loops.</p><i class="lr-tbar"></i></li>
+          <li class="lr-chip" data-at="0.3"><span class="lr-turn">turn 43</span><b><span>Halving the mean MLP direction</span></b><span class="lr-verdict">set aside</span><p class="lr-meas" data-at="4.4">Breaks the model at once.</p><i class="lr-tbar"></i></li>
+          <li class="lr-chip" data-at="0.45"><span class="lr-turn">turn 53</span><b><span>Stop-token rows &times;0.8</span></b><span class="lr-verdict">set aside</span><p class="lr-meas" data-at="7.2">Trades early endings for overlong ones.</p><i class="lr-tbar"></i></li>
         </ol>
       </div>
       <div class="lr-say">
@@ -208,7 +210,7 @@
       <div class="lr-art">
         <p class="lr-at" data-at="0.1">By twelve loops: &ldquo;wait&rdquo; and repeats multiply</p>
         <div class="ch lr-fig lt-js" id="lr-count" role="img" aria-label="The agent’s own count on the 150 MATH practice problems, at four and at twelve loops: “wait” is more than four times as frequent at twelve loops, and repeated 6-word spans rise from 8% at four loops to 39% at twelve."></div>
-        <p class="lr-meas" data-at="3.4">Its own count on the 150 MATH practice problems, <span class="nw">T = 4</span> vs 12: &ldquo;wait&rdquo; more than four times as frequent; repeated 6-word spans 8% to 39%.</p>
+        <p class="lr-meas" data-at="3.4">Its own count on the 150 MATH practice problems, at four loops and at twelve: &ldquo;wait&rdquo; more than four times as frequent, and repeated 6-word spans up from 8% to 39%.</p>
       </div>
       <div class="lr-say">
         <p class="lr-k" data-at="0">Discover<span>turn 67</span></p>
@@ -230,7 +232,7 @@
             <p class="lr-at" data-at="3.8">Five hesitation-token rows &times;0.8<span>turn 68</span></p>
             <p class="lr-meas" data-at="3.9">Keeps the five of eight spellings that are single tokens; changes 10,240 weights; leaves the loop computation unchanged.</p>
             <p class="lr-at" data-at="5.7">The milder strength is kept<span>turn 72</span></p>
-            <p class="lr-meas" data-at="5.8">&times;0.6 lowers MATH accuracy at <span class="nw">T = 4</span> (31.3% to 28.1%); &times;0.8 keeps it.</p>
+            <p class="lr-meas" data-at="5.8">&times;0.6 lowers MATH accuracy at four loops, from 31.3% to 28.1%; &times;0.8 keeps it.</p>
           </div>
         </div>
       </div>
@@ -252,7 +254,7 @@
         <p class="lr-at" data-at="0.1">Confirmed on both halves</p>
         <div class="ch lr-fig lt-js" id="lr-check" role="img" aria-label="Accuracy on the held-back check half, at the round’s start and after the edit: 65.2 to 69.2 at four loops, 47.7 to 54.7 at eight and 18.7 to 26.3 at twelve. Up at every loop count scored, the edit is kept."></div>
         <div class="lr-legend" data-at="0.3"><span><i class="lr-sw lr-sw-g"></i>start, gain &times;1.1</span><span><i class="lr-sw lr-sw-o"></i>edited</span><span class="lr-keep" data-at="3.6"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.4 5.6 10.4 11.5 3.8"/></svg>keep</span></div>
-        <p class="lr-meas" data-at="3.9">Tune half: +2.3, +4.2 and +10.0 points at <span class="nw">T = 4</span>, 8 and 12; check half: word and competition problems up at every loop count scored.</p>
+        <p class="lr-meas" data-at="3.9">On the half it worked on, +2.3, +4.2 and +10.0 points at four, eight and twelve loops; on the held-back half, word and competition problems both up at every loop count scored.</p>
       </div>
       <div class="lr-say">
         <p class="lr-k" data-at="0">Confirm<span>turn 74</span></p>
@@ -266,7 +268,8 @@
 <script>
 (function(){
   /* One round of the agent in five stations, played one at a time from the rail; numbers are read from the data block
-     (check half, the edit, the agent's measured lines). Under reduced motion all five stations are shown, finished. */
+     (check half, the edit, the agent's measured lines). Under reduced motion one station is shown at a time, finished:
+     the rail switches stations, nothing plays, and the box has the same height as with motion. */
   function boot(){
     var box=document.getElementById('lt-round'), src=document.getElementById('lt-data');
     if(!box||!src||box.getAttribute('data-ready'))return;
@@ -294,17 +297,17 @@
     function reveal(s,t){(s._at||[]).forEach(function(p){p[0].classList.toggle('on',t>=p[1]);});}
     function collect(s){s._at=$$('[data-at]',s).map(function(e){return [e,parseFloat(e.getAttribute('data-at'))];});}
 
-    /* ---- 1 Diagnose: a schematic of the per-loop likelihoods (the paper draws them as a schematic too), driven by a
-       bead that runs one lap a loop round a ring of the 24 layers ---- */
-    var SOL=[.10,.50,.71,.76,.745,.73,.715,.69,.65,.60,.545,.49,.43,.37,.31,.25];
-    var ANS=[.22,.66,.83,.86,.865,.865,.865,.86,.845,.82,.79,.755,.715,.67,.625,.58];
-    var NL=SOL.length, A1=null;
+    /* ---- 1 Diagnose: a schematic of the per-loop likelihoods (the paper draws them as a schematic too), from loop 3
+       to loop 16, driven by a bead that runs one lap a loop round a ring of the 24 layers ---- */
+    var L0=3, SOL=[.71,.76,.745,.73,.715,.69,.65,.60,.545,.49,.43,.37,.31,.25];
+    var ANS=[.83,.86,.865,.865,.865,.86,.845,.82,.79,.755,.715,.67,.625,.58];
+    var NL=SOL.length, LN=L0+NL-1, A1=null;
     function drawDiag(){
       var el=$('#lr-diag');A1=null;if(!el)return;var W=Math.round(el.clientWidth);if(W<60)return;
       var side=W>=440, Rr=side?64:50, k=0.5, h=side?18:15, n=E.layers, rin=Rr*0.7, rm=(rin+Rr)/2, o='', cx, cy, H, px0, px1, py0, py1, lap;
       if(side){H=248;cx=Rr+6;cy=66+h+Rr*k;px0=2*Rr+52;px1=W-4;py0=52;py1=H-46;lap=[cx,cy+Rr*k+32,'middle'];}
       else{cx=Rr+4;cy=8+h+Rr*k;var top=cy+Rr*k+24;py0=top+44;py1=py0+128;H=py1+46;px0=4;px1=W-4;lap=[2*Rr+28,cy-h/2+6,'start'];}
-      var X=function(l){return px0+(l-1)/(NL-1)*(px1-px0);}, Y=function(v){return py1-v*(py1-py0);};
+      var X=function(l){return px0+(l-L0)/(LN-L0)*(px1-px0);}, Y=function(v){return py1-v*(py1-py0);};
       o+='<defs><clipPath id="lr-clip-d"><rect x="'+R(px0-4)+'" y="0" width="0" height="'+H+'"/></clipPath></defs>';
       o+=rc(X(TR),py0,px1-X(TR),py1-py0,0,'lr-band',AT(0.2));
       o+=ln(px0,py1,px1,py1,'ax',AT(0.2))+ln(px0,py0-4,px0,py1,'ax',AT(0.2));
@@ -312,13 +315,13 @@
       o+=tx(px0,py0-30,'likelihood','sm',null,AT(0.2));
       o+=tx(X(TR)+6,py0-10,'trained depth','sm',null,AT(0.2));
       o+='<g'+AT(0.2)+'><rect class="lr-tag" x="0" y="'+R(py0-46)+'" width="10" height="20" rx="10"/>'+tx(0,py0-31.5,'schematic','sm lr-tagt','middle')+'</g>';
-      for(var i=1;i<=NL;i++)o+=ln(X(i),py1,X(i),py1+5,'lr-tk',AT(0.2)+' data-n="'+i+'"');
-      [4,8,12,16].forEach(function(v){o+=tx(X(v),py1+19,v,'sm','middle',AT(0.2));});
+      for(var i=L0;i<=LN;i++)o+=ln(X(i),py1,X(i),py1+5,'lr-tk',AT(0.2)+' data-n="'+i+'"');
+      [L0,4,8,12,16].forEach(function(v){o+=tx(X(v),py1+19,v,'sm','middle',AT(0.2));});
       o+=tx((px0+px1)/2,py1+37,'loop','sm','middle',AT(0.2));
-      var PA=ANS.map(function(v,i){return [X(i+1),Y(v)];}), PS=SOL.map(function(v,i){return [X(i+1),Y(v)];});
+      var PA=ANS.map(function(v,i){return [X(i+L0),Y(v)];}), PS=SOL.map(function(v,i){return [X(i+L0),Y(v)];});
       o+='<g clip-path="url(#lr-clip-d)"><path class="lr-ans" d="'+smooth(PA)+'"/><path class="lr-sol" d="'+smooth(PS)+'"/></g>';
       o+='<circle class="lr-dot-a" r="4.5" cx="'+R(PA[0][0])+'" cy="'+R(PA[0][1])+'"/><circle class="lr-dot-s" r="4.5" cx="'+R(PS[0][0])+'" cy="'+R(PS[0][1])+'"/>';
-      var la=1+(px1-58-px0)/(px1-px0)*(NL-1), li=Math.floor(la)-1, lv=ANS[li]+(ANS[li+1]-ANS[li])*(la-1-li);
+      var la=(px1-58-px0)/(px1-px0)*(NL-1), li=Math.floor(la), lv=ANS[li]+(ANS[li+1]-ANS[li])*(la-li);
       o+=tx(px1,Y(lv)-8,'answer','sm lr-t-a','end',AT(6.1));
       o+=tx(px1,Y(SOL[NL-1])+20,'solution','sm lr-t-s','end',AT(6.1));
       var pl=[];for(var j=0;j<n;j++){var th=PI/2+j*2*PI/n,c=Math.cos(th),s=Math.sin(th);pl.push({j:j,th:th,s:s,
@@ -328,24 +331,25 @@
       o+='<ellipse class="lr-path" cx="'+R(cx)+'" cy="'+R(cy-h/2)+'" rx="'+R(rm)+'" ry="'+R(rm*k)+'"/>';
       o+='<g>'+pl.filter(function(p){return p.s<0;}).map(poly).join('')+'</g>';
       o+='<g>'+pl.filter(function(p){return p.s>=0;}).map(poly).join('')+'</g><g class="lr-bd">'+bead+'</g>';
-      o+=tx(lap[0],lap[1],'<tspan class="lr-lapw">loop</tspan> <tspan class="lr-lapn">1</tspan>','lr-lap',lap[2]);
+      o+=tx(lap[0],lap[1],'<tspan class="lr-lapw">loop</tspan> <tspan class="lr-lapn">'+L0+'</tspan>','lr-lap',lap[2]);
       el.innerHTML=svg(W,H,o);
       var tag=$('.lr-tagt',el), tw=tag.getComputedTextLength()+20, tr=$('.lr-tag',el);tr.setAttribute('x',R(px1-tw));tr.setAttribute('width',R(tw));tag.setAttribute('x',R(px1-tw/2));
       var plates=[];$$('.lr-pl',el).forEach(function(p){var q=pl.filter(function(z){return z.j===+p.getAttribute('data-p');})[0];plates.push({el:p,th:q.th,base:q.s<0?0.32:0.7});});
       A1={el:el,X:X,PA:PA,PS:PS,cx:cx,cy:cy,rm:rm,k:k,h:h,plates:plates,clip:$('#lr-clip-d rect',el),ticks:$$('.lr-tk',el),beads:$$('.lr-bd',el),
         dots:[$('.lr-dot-a',el),$('.lr-dot-s',el)],lap:$('.lr-lap',el),lapn:$('.lr-lapn',el)};
     }
-    function at1(P,L){var x=cl(L,1,NL)-1, i=Math.min(NL-2,Math.floor(x)), f=x-i;return [P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f];}
+    function at1(P,L){var x=cl(L,L0,LN)-L0, i=Math.min(NL-2,Math.floor(x)), f=x-i;return [P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f];}
     function setDiag(t){
-      var a=A1;if(!a)return;var L=NL*seg(t,0.6,6.0), ph=PI/2+2*PI*L, run=L>0&&L<NL;
-      a.clip.setAttribute('width',R(Math.max(0,a.X(cl(L,1,NL))-a.X(1)+4)));
+      /* L runs from L0-1 to LN: the first lap is loop L0, then each lap is one more loop */
+      var a=A1;if(!a)return;var L=L0-1+(LN-L0+1)*seg(t,0.6,6.0), ph=PI/2+2*PI*L, run=L>L0-1&&L<LN;
+      a.clip.setAttribute('width',R(Math.max(0,a.X(cl(L,L0,LN))-a.X(L0)+4)));
       var pa=at1(a.PA,L), ps=at1(a.PS,L);a.dots[0].setAttribute('cx',R(pa[0]));a.dots[0].setAttribute('cy',R(pa[1]));a.dots[1].setAttribute('cx',R(ps[0]));a.dots[1].setAttribute('cy',R(ps[1]));
-      a.dots.forEach(function(d){d.style.opacity=L>=1?1:0;});
-      a.ticks.forEach(function(tk,i){tk.classList.toggle('lit',i+1<=L+0.001);});
+      a.dots.forEach(function(d){d.style.opacity=L>=L0?1:0;});
+      a.ticks.forEach(function(tk,i){tk.classList.toggle('lit',i+L0<=L+0.001);});
       var bx=a.cx+a.rm*Math.cos(ph), by=a.cy+a.rm*Math.sin(ph)*a.k-a.h/2, past=L>TR;
       a.beads.forEach(function(b){b.setAttribute('transform','translate('+R(bx)+' '+R(by)+')');b.style.opacity=R((0.55+0.45*(Math.sin(ph)+1)/2)*100)/100;b.classList.toggle('lr-past',past);});
       a.plates.forEach(function(p){var d=((ph-p.th)%(2*PI)+2*PI)%(2*PI), g=run?Math.max(0,1-d/1.9):0;p.el.style.fillOpacity=R(Math.min(1,p.base+0.6*g)*100)/100;});
-      put(a.lapn,String(Math.max(1,Math.min(NL,Math.ceil(L-0.0001)))));a.lap.classList.toggle('lr-past',past);
+      put(a.lapn,String(Math.max(L0,Math.min(LN,Math.ceil(L-0.0001)))));a.lap.classList.toggle('lr-past',past);
     }
 
     /* ---- 3 Discover: the agent's own count, four loops against twelve ---- */
@@ -460,18 +464,28 @@
     function drawAll(){S.forEach(function(x){x.draw();collect(x.el);});}
     function apply(i,t){reveal(S[i].el,t);S[i].set(t);}
 
-    if(still){box.classList.add('lr-still');
-      var done=function(){drawAll();S.forEach(function(x,i){apply(i,1e6);});};done();
+    /* the rail: every step names itself in full (number, name, turns), as its text is cut short on narrow screens */
+    var rail=$('.lr-rail');
+    rail.innerHTML=st.map(function(s,i){var nm=s.getAttribute('data-name'), tu=s.getAttribute('data-turns');
+      return '<button type="button" class="lr-step lr-c'+i+'" data-i="'+i+'" aria-label="'+esc('Step '+(i+1)+': '+nm+', '+tu).replace(/"/g,'&quot;')+'"><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(nm)+'</b><small>'+esc(tu)+'</small></span><i></i></button>';}).join('')+(still?'':'<button type="button" class="lr-pause"></button>');
+    box.classList.add('lr-live');
+    if(still)box.classList.add('lr-still');
+    var steps=$$('.lr-step',rail);
+
+    /* reduced motion: every station drawn finished, one shown at a time, the rail switches stations; no autoplay */
+    if(still){
+      var shown=0;
+      var show=function(i){shown=i;st.forEach(function(s,k){s.classList.toggle('cur',k===i);});
+        steps.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false');b.classList.toggle('done',k<i);});};
+      var done=function(){drawAll();S.forEach(function(x,i){apply(i,1e6);});show(shown);};done();
+      rail.addEventListener('click',function(e){var b=e.target.closest('.lr-step');if(b)show(+b.getAttribute('data-i'));});
       var rw0=window.innerWidth;window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-rw0)<24)return;rw0=window.innerWidth;done();});
       if(document.fonts&&document.fonts.ready)document.fonts.ready.then(done);
       return;}
 
     /* the player: one station at a time, a running line on its step, a pause and resume button; stops off screen */
-    var rail=$('.lr-rail');
-    rail.innerHTML=st.map(function(s,i){return '<button type="button" class="lr-step lr-c'+i+'" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(s.getAttribute('data-name'))+'</b><small>'+esc(s.getAttribute('data-turns'))+'</small></span><i></i></button>';}).join('')+'<button type="button" class="lr-pause"></button>';
-    box.classList.add('lr-live');
     drawAll();
-    var steps=$$('.lr-step',rail), btn=$('.lr-pause',rail), cur=0, el=0, playing=true, vis=false, raf=0, last=0, manual=false, hold=false;
+    var btn=$('.lr-pause',rail), cur=0, el=0, playing=true, vis=false, raf=0, last=0, manual=false, hold=false;
     var ICON={pause:'<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg>',
       resume:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>'};
     function mark(){btn.innerHTML=playing?ICON.pause:ICON.resume;btn.setAttribute('aria-label',playing?'Pause the round':'Resume the round');}

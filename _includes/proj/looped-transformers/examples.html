@@ -45,8 +45,9 @@
 #lt-ex .ex-u{position:relative;transition:opacity .22s ease}
 #lt-ex.ex-live .ex-u.ex-off{opacity:0}
 #lt-ex.ex-live .ex-box:not(.ex-done) .ex-vd{opacity:0}
-#lt-ex.ex-live .ex-at::after{content:'';position:absolute;right:-.62em;top:.14em;width:.5em;height:1.15em;border-radius:1px;background:var(--ke);opacity:.8}
-#lt-ex.ex-live .ex-done .ex-at::after{display:none}
+#lt-ex .ex-cur{position:absolute;left:0;top:0;width:.5em;height:1.15em;border-radius:1px;background:var(--ke);opacity:0;pointer-events:none;will-change:transform}
+#lt-ex.ex-live .ex-cur.ex-on{opacity:.8}
+#lt-ex.ex-live .ex-done .ex-cur.ex-on{opacity:0}
 #lt-ex.ex-live .ex-done .ex-lim,#lt-ex.ex-live .ex-done .ex-bx{animation:exPop .5s cubic-bezier(.2,1.4,.4,1)}
 #lt-ex.ex-out .ex-win,#lt-ex.ex-out .ex-bar i,#lt-ex.ex-out .ex-vd{opacity:0;transition:opacity .4s ease}
 @keyframes exPop{0%{transform:scale(.55)}100%{transform:none}}
@@ -58,7 +59,7 @@
 }
 </style>
 <h3 class="eyebrow sub">The same problems, before and after</h3>
-<div class="fig panel pausable" id="lt-ex" role="group" aria-label="Four held-out problems, the original model and Altum side by side on each: the original model runs into the token limit on all four; Altum answers each correctly, in 1,561, 589, 691 and 213 tokens.">
+<div class="fig panel pausable" id="lt-ex" role="group" aria-label="Four held-out problems, the original model and Altum side by side on each: the original model runs into the token limit on all four; Altum answers each correctly, in 1,561, 589, 691 and 117 tokens.">
   <div class="ex-head">
     <p class="ex-key" aria-hidden="true"><span><mark class="ex-a">&#8199;&#8199;</mark>correct answer</span><span><mark class="ex-h">Wait</mark>hesitation or re-check</span><span><span class="ex-cut">[&hellip;]</span>text omitted</span><span><span class="ex-lim">token limit</span>generation cut at the token limit</span><span><i class="ex-kbar"></i>tokens generated, of at most 2,048</span></p>
     <button type="button" class="ex-pp" aria-label="Pause the examples"></button>
@@ -116,7 +117,7 @@
       </div>
     </article>
 </div>
-<p class="cap">Held-out problems. The first three were chosen by hand after the evaluations, among problems on which the original model runs into the token limit and Altum answers correctly; the fourth by the paper&rsquo;s fixed rule, the shortest correct Altum answer among problems the original model gets wrong at the token limit after at least three hesitation markers. Excerpts verbatim; [&hellip;] marks omitted text.</p>
+<p class="cap">Rows two and three are the paper&rsquo;s Fig.&nbsp;7, chosen by hand, after the evaluations, among problems on which the original model runs into the token limit and Altum answers correctly; row one is its Fig.&nbsp;1(c); row four was picked by the paper&rsquo;s fixed rule (App.&nbsp;E): on GSM8K at twelve loops, the shortest Altum answer, after the paper&rsquo;s stated exclusions, among problems the original model gets wrong after running to the token limit with &ldquo;wait&rdquo; or &ldquo;hmm&rdquo; at least three times and Altum gets right. Excerpts verbatim; [&hellip;] marks omitted text.</p>
 <script>
 (function(){
   /* one clock of generated tokens for all eight boxes: each excerpt appears in proportion to the tokens counted, so a
@@ -141,16 +142,29 @@
       }else if(nd.nodeType===1&&nd.tagName!=='BR'){nd.classList.add('ex-u');u.push(nd);}
     });
     u.forEach(function(s){tot+=s.textContent.length+1;ends.push(tot);});
-    return {el:el,u:u,ends:ends,tot:tot,n:+el.getAttribute('data-n'),win:el.querySelector('.ex-win'),cnt:el.querySelector('.ex-cnt'),bar:el.querySelector('.ex-bar i'),k:-1,c:-1,f:-1,done:null,at:null};
+    var win=el.querySelector('.ex-win'), cur=document.createElement('i');
+    cur.className='ex-cur'; cur.setAttribute('aria-hidden','true'); win.appendChild(cur);
+    return {el:el,u:u,ends:ends,tot:tot,n:+el.getAttribute('data-n'),win:win,cur:cur,cnt:el.querySelector('.ex-cnt'),bar:el.querySelector('.ex-bar i'),k:-1,c:-1,f:-1,done:null,at:null};
   });
   /* each counter keeps the width of its final number, so nothing in a box moves while it counts */
-  function reserve(){B.forEach(function(b){var s=b.cnt.textContent;b.cnt.style.minWidth='';b.cnt.textContent=fmt(b.n);b.cnt.style.minWidth=Math.ceil(b.cnt.getBoundingClientRect().width)+'px';b.cnt.textContent=s;follow(b);});}
+  function reserve(){B.forEach(function(b){var s=b.cnt.textContent;b.cnt.style.minWidth='';b.cnt.textContent=fmt(b.n);b.cnt.style.minWidth=Math.ceil(b.cnt.getBoundingClientRect().width)+'px';b.cnt.textContent=s;follow(b);place(b);});}
   /* a long excerpt runs in a window of twelve lines that follows the text as it appears */
   function follow(b){
     var w=b.win, top=0;
     if(b.at&&w.scrollHeight>w.clientHeight+2) top=Math.max(0,Math.min(w.scrollHeight-w.clientHeight,b.at.offsetTop+b.at.offsetHeight-w.clientHeight+4));
     if(Math.abs(w.scrollTop-top)>1) w.scrollTop=top;
     w.classList.toggle('ex-sc',top>1);
+  }
+  /* the typing cursor stays out of the text flow, so no line ever rewraps while a box plays: one per window, set just
+     after the end of the last line box of the word typed last, kept inside the window */
+  function place(b){
+    var c=b.cur, rs=b.at?b.at.getClientRects():[];
+    if(!rs.length){c.classList.remove('ex-on');return;}
+    var r=rs[rs.length-1], w=b.win, wr=w.getBoundingClientRect(), em=parseFloat(getComputedStyle(c).fontSize)||12;
+    var cw=c.offsetWidth, ch=c.offsetHeight;
+    var x=Math.min(r.right-wr.left+w.scrollLeft+0.12*em, w.clientWidth-cw), y=r.top-wr.top+w.scrollTop+(r.height-ch)/2;
+    c.style.transform='translate('+Math.round(Math.max(0,x)*10)/10+'px,'+Math.round(y*10)/10+'px)';
+    c.classList.add('ex-on');
   }
   function at(t){
     var tok=Math.max(0,(t-LEAD)*RATE);
@@ -161,9 +175,8 @@
       if(k!==b.k){
         var lo=b.k<0?0:Math.min(k,b.k), hi=b.k<0?b.u.length:Math.max(k,b.k);
         for(i=lo;i<hi;i++) b.u[i].classList.toggle('ex-off',i>=k);
-        if(b.at) b.at.classList.remove('ex-at');
-        b.at=k>0?b.u[k-1]:null; if(b.at) b.at.classList.add('ex-at');
-        b.k=k; follow(b);
+        b.at=k>0?b.u[k-1]:null;
+        b.k=k; follow(b); place(b);
       }
       var ci=Math.floor(c); if(ci!==b.c){b.c=ci;b.cnt.textContent=fmt(ci);}
       var f=Math.round(c/LIMIT*1000)/1000; if(f!==b.f){b.f=f;b.bar.style.transform='scaleX('+f+')';}

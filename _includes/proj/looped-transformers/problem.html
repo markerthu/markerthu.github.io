@@ -6,25 +6,25 @@
       <p class="lt3-say">It hesitates until it runs out of tokens.</p>
       <ul class="lt3-yn">
         <li class="n"><i role="img" aria-label="Does not hold:"></i>Finished answers more accurate</li>
-        <li class="n"><i role="img" aria-label="Does not hold:"></i>Free of hesitation</li>
+        <li class="n"><i role="img" aria-label="Does not hold:"></i>Hesitation all but gone</li>
       </ul>
     </article>
     <article class="lt3-act">
-      <header><h3>Scale every gain</h3><p>the&nbsp;obvious <span class="nw">training-free</span>&nbsp;knob</p></header>
-      <canvas role="img" aria-label="Animation, second act. Uniform gain scaling: all 24 MLP gains of the ring are turned up together, times 1.1, and it is looped eight times per token. On one problem it hesitates even more and is cut at the token limit; on another it finishes, with the correct answer."></canvas>
+      <header><h3>Scale every MLP output gain</h3><p>the&nbsp;obvious <span class="nw">training-free</span>&nbsp;knob</p></header>
+      <canvas role="img" aria-label="Animation, second act. Uniform gain scaling: all 24 MLP output gains of the ring are turned up together, times 1.1, and it is looped eight times per token. On one problem it hesitates even more and is cut at the token limit; on another it finishes, with the correct answer."></canvas>
       <p class="lt3-say">Finished answers more accurate, more hesitation.</p>
       <ul class="lt3-yn">
         <li class="y"><i role="img" aria-label="Holds:"></i>Finished answers more accurate</li>
-        <li class="n"><i role="img" aria-label="Does not hold:"></i>Free of hesitation</li>
+        <li class="n"><i role="img" aria-label="Does not hold:"></i>Hesitation all but gone</li>
       </ul>
     </article>
     <article class="lt3-act ours">
       <header><h3>Let a language model rewrite it</h3><p>manufacture&nbsp;a&nbsp;better&nbsp;model</p></header>
-      <canvas role="img" aria-label="Animation, third act. A frontier language model, acting as an agent, reads the ring loop by loop and adds to the gain scaling a readout edit: five rows of the readout, the hesitation tokens, times 0.8. The rewritten model, looped eight times per token, commits to the correct answer on both problems and stops well before the token limit."></canvas>
-      <p class="lt3-say">It keeps the accurate answers and sheds the hesitation.</p>
+      <canvas role="img" aria-label="Animation, third act. A frontier language model, acting as an agent, reads the ring loop by loop and, starting from every MLP output gain times 1.1, adds a readout edit: five rows of the readout, the hesitation tokens, times 0.8. The rewritten model, looped eight times per token, commits to the correct answer on both problems and stops well before the token limit."></canvas>
+      <p class="lt3-say">It keeps the accurate answers and sheds most of the hesitation.</p>
       <ul class="lt3-yn">
         <li class="y"><i role="img" aria-label="Holds:"></i>Finished answers more accurate</li>
-        <li class="y"><i role="img" aria-label="Holds:"></i>Free of hesitation</li>
+        <li class="y"><i role="img" aria-label="Holds:"></i>Hesitation all but gone</li>
       </ul>
     </article>
     <p class="lt3-no"><b>So far, every remedy that changes a looped model changes its training.</b> <span class="lt3-need">Rewriting the weights needs <span>no pre-training,</span> <span>no post-training,</span> <span>no prompt tuning,</span> and computes <span>no gradient.</span></span></p>
@@ -120,6 +120,8 @@
   if(acts.length!==3||!cvs[0].getContext) return;
   var cx=cvs.map(function(v){return v.getContext('2d');}), needs=[].slice.call(fig.querySelectorAll('.lt3-need span'));
   var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  /* still: reduced motion, or the page's no-animation mode (body.no-anim, set where there is no IntersectionObserver) */
+  function calm(){return mq.matches||document.body.classList.contains('no-anim');}
   var LW=320, LH=344, D=[6.6,6.6,9.4], A=[0,6.6,13.2], END=A[2]+D[2], HOLD=6.4, OUT=0.8, T=END+HOLD, FINAL=END+1.4;
   var NT=[8.3,8.6,8.9,9.2], LIT=9.0;
   var c=null, C=null, sc=1, dpr=1, fixed=null, held=false, visible=!('IntersectionObserver' in window), raf=0, last=0, tc=0;
@@ -227,7 +229,7 @@
       if(f>.05&&flash&&flash[j]>.05)glow(SX0+w,y,7,C.hesE,.5*flash[j]*a);}
     txt(lab||'readout',(SX0+SX1)/2,PY+fs*.36,a,C.muted,'center');
   }
-  function label(s,a,col){txt(s,CX,22,a,col||C.muted,'center');}
+  function label(s,a,col){txt(s,CX,14,a,col||C.muted,'center');}
 
   /* a generation, written against its budget of tokens: grey bars for its words, its own words in mono where they
      matter (Wait, Hmm), and its end: a correct or wrong answer, or the token limit */
@@ -336,10 +338,10 @@
     stream(0,'hes1',on?3.3:99,on?u:-1,1);
     stream(1,'19:n:3',on?3.45:99,on?u:-1,1);
   }
-  /* act 2: scale every gain */
+  /* act 2: scale every MLP output gain */
   function s2(u,out){
     var on=u>=0,ap=on?ease(seg(u,0,.6))*(1-out):0,live=on?1-out:0,g=on?ease(seg(u,.5,1.5))*live:0,n=on?Math.min(8,laps(u,1.5,L2,0)):0,L=on?laps(u,1.5,L2,3.2):0;
-    label('every MLP gain ×1.1',ap*ease(seg(u,.6,1.2)),C.gainT);
+    label('every MLP output gain ×1.1',ap*ease(seg(u,.6,1.2)),C.gainT);
     var past=on?ease(seg(L,4,4.4)):0,pulse=on?gauss(u-1.25,.28):0;
     ring({a:1,st:function(){return on?{fill:C.orig,edge:mix(C.origE,C.gainE,.12*g),tk:{a:.25+.75*g,h:2+4.5*g+2*pulse}}:rest(1);},
       bead:on&&u>1.4?{th:-TAU*L,col:mix(C.origE,C.hesE,past),a:ap*seg(u,1.4,1.6),n:L>8?8:5,trail:L>8?.13:.09}:null});
@@ -360,7 +362,7 @@
     var ed=HR.map(function(_,j){return on?ease(seg(pv,j/5,j/5+.12))*live:0;});
     var wave=function(k){return on?ease(seg(u,4.6+k*.028,5.0+k*.028))*live:0;};
     var n=on?Math.min(8,laps(u,5.4,L3,0)):0,L=on?laps(u,5.4,L3,3.2):0,done=on?ease(seg(u,8.2,9))*live:0;
-    label('start: every MLP gain ×1.1',ap,C.muted);
+    label('start: every MLP output gain ×1.1',ap,C.muted);
     ring({a:1,glow:on?ease(seg(u,5,6))*live:0,gcol:C.ours,
       st:function(k,t){if(!on)return rest(1);var m=wave(k),lv=scanOn*gauss(adiff(t,psi),.32);
         var f=mix(mix(C.orig,C.ours,m),C.agent,lv*.9),e=mix(mix(mix(C.origE,C.gainE,.12),C.oursE,m),C.agentE,lv);
@@ -395,7 +397,7 @@
     fig.classList.toggle('lit',!!lit);
   }
   /* one row of acts: all three in turn. Stacked into rows: the act most in view */
-  function whole(){return rows.length===1||fixed!=null||mq.matches;}
+  function whole(){return rows.length===1||fixed!=null||calm();}
   function g0(){return rows[frow][0];}
   function g1(){var r=rows[frow];return r[r.length-1];}
   function start(){return whole()?0:A[g0()];}
@@ -407,14 +409,14 @@
     draw(u,outs);
   }
   function frame(now){
-    raf=0;if(fixed!=null||mq.matches||held||!visible||document.hidden)return;
+    raf=0;if(fixed!=null||calm()||held||!visible||document.hidden)return;
     if(last)tc+=Math.min(.1,(now-last)/1000);last=now;
     if(tc>=end()||tc<start())tc=start();
     at(tc);raf=requestAnimationFrame(frame);
   }
-  function still(){at(fixed!=null?fixed:mq.matches?FINAL:tc);}
+  function still(){at(fixed!=null?fixed:calm()?FINAL:tc);}
   function kick(){
-    if(fixed!=null||mq.matches||held){still();return;}
+    if(fixed!=null||calm()||held){still();return;}
     if(!raf&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(frame);}
   }
   function refresh(){colors();layout();if(!raf)still();}
@@ -423,7 +425,7 @@
   function mark(){if(!pp)return;pp.innerHTML=held?ICON.go:ICON.pause;pp.setAttribute('aria-label',held?'Resume the three acts':'Pause the three acts');}
   /* the controls exist only where the acts move: a pause and resume button, and each heading jumps to its act */
   function controls(){
-    if(pp||mq.matches)return;
+    if(pp||calm())return;
     pp=document.createElement('button');pp.type='button';pp.className='lt3-pp';stage.appendChild(pp);mark();fig.classList.add('lt3-ctl');
     pp.addEventListener('click',function(){held=!held;mark();if(held){if(raf){cancelAnimationFrame(raf);raf=0;}still();}else kick();});
     acts.forEach(function(a,k){var h=a.querySelector('h3'),b=document.createElement('button');b.type='button';b.className='lt3-go';
@@ -445,7 +447,7 @@
   }
   document.addEventListener('visibilitychange',kick);
   window.addEventListener('resize',function(){layout();if(!raf)still();});
-  if(mq.addEventListener)mq.addEventListener('change',function(){if(mq.matches){if(pp)pp.hidden=true;still();}else{if(pp)pp.hidden=false;else controls();kick();}});
+  if(mq.addEventListener)mq.addEventListener('change',function(){if(calm()){if(pp)pp.hidden=true;still();}else{if(pp)pp.hidden=false;else controls();kick();}});
   new MutationObserver(function(){colors();if(!raf)still();}).observe(document.body,{attributes:true,attributeFilter:['class']});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refresh);
   /* for a still at a chosen time: window.__lt3(t), and window.__lt3(null) to let it move again */

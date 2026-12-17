@@ -1,10 +1,10 @@
 <style>
-/* Finding 03: hesitation markers against the loop count, one small chart a benchmark; then where the edit is placed,
-   five versions of the model on one accuracy axis at six, eight and twelve loops */
-#hesitation .hz-lo{fill:none;stroke:var(--lt-orig-e);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* Finding 03: hesitation markers against the loop count, one small chart a benchmark, each line named at its end; then
+   where the edit is placed, five versions of the model in three small panels, one a loop count, each on its own axis */
+#hesitation .hz-lo{fill:none;stroke:var(--lt-orig-e);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 #hesitation .hz-lg{fill:none;stroke:var(--lt-gain-e);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round}
 #hesitation .hz-la{fill:none;stroke:var(--lt-ours-e);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-#hesitation .hz-po{fill:var(--lt-orig-e);stroke:var(--card);stroke-width:1.5}
+#hesitation .hz-po{fill:var(--card);stroke:var(--lt-orig-e);stroke-width:1.5}
 #hesitation .hz-pg{fill:var(--card);stroke:var(--lt-gain-e);stroke-width:1.7}
 #hesitation .hz-pa{fill:var(--lt-ours-e);stroke:var(--card);stroke-width:1.5}
 #hesitation .hz-gd{stroke:var(--lt-ours-e);stroke-width:1.4;stroke-dasharray:1.4 4;stroke-linecap:round}
@@ -23,9 +23,6 @@
 #hesitation .hz-k2{fill:var(--card);stroke:var(--lt-ours-e);stroke-width:1.8}
 #hesitation .hz-k3{fill:var(--card);stroke:var(--lt-gain-e);stroke-width:1.8;stroke-dasharray:2.2 2}
 #hesitation .hz-k4{fill:var(--lt-ours-e);stroke:var(--card);stroke-width:1.4}
-#hesitation .hz-quote{margin-top:26px;max-width:34em;font-size:var(--t-card);line-height:1.45;font-weight:500;color:var(--ink);text-wrap:pretty}
-#hesitation .hz-quote::before{content:'\201C';color:var(--lt-ours-e);margin-right:.08em}
-#hesitation .hz-quote::after{content:'\201D';color:var(--lt-ours-e);margin-left:.04em}
 #hesitation .hz-parts-cap{margin-top:14px}
 </style>
 <div class="fig panel">
@@ -37,7 +34,6 @@
   <div class="ch anim" id="ch-parts" role="img" aria-label="Accuracy, mean of GSM8K and MATH-500, at 6, 8 and 12 loops, for five versions of the model. The original model: 60.7, 48.5 and 19.2. Gain scaling times 1.1: 63.3, 53.4 and 20.9. The readout edit alone: 62.8, 50.4 and 23.1. Gain times 1.1 with five random tokens: 63.1, 51.6 and 21.0. Altum, gain scaling times 1.1 with the readout edit on five hesitation tokens: 68.4, 57.5 and 28.3, the highest at each loop count."></div>
 </div>
 <p class="cap hz-parts-cap">Altum is significantly above every other row at each loop count shown (p&nbsp;&lt;&nbsp;0.001).</p>
-<p class="hz-quote">The gain comes from where the agent placed the edit, not from scaling down any five output rows.</p>
 <script>
 (function(){
   /* both charts are drawn from #lt-data at the width of their box and redrawn when it changes; their parts carry the
@@ -71,8 +67,15 @@
      runs a little past 20 so the two depth labels sit above every line */
   function hes(){
     var el=document.getElementById('ch-hes'); if(!el||!D) return; var W=Math.round(el.clientWidth); if(!W) return; el._w=W;
-    var Ts=[3,4,5,6,8,12], small=W<620, gap=48, pw=small?W:Math.floor((W-gap)/2), ML=32, MR=small?40:46, ph=small?172:200, hdr=34, foot=50, VMAX=23.5;
+    var Ts=[3,4,5,6,8,12], small=W<620, gap=48, pw=small?W:Math.floor((W-gap)/2), ML=32, ph=small?172:200, hdr=34, foot=50, VMAX=23.5;
     var L0=Math.log2(3)-0.17, L1=Math.log2(12)+0.17, SER=[['orig','o','original model'],['g11','g','gain scaling &times;1.1'],['altum','a','Altum']];
+    /* each line is named at its end, beside its value at twelve loops: on one line where the chart keeps most of its
+       width, else the name under the value */
+    var NM={o:'original model',g:'gain &times;1.1',a:'Altum'}, vw=0, nw=0;
+    ['gsm8k','math500'].forEach(function(bk){SER.forEach(function(s){var v=D.hes[bk][s[0]]['12'];if(v!=null)vw=Math.max(vw,tw(el,v.toFixed(1),'mid'));});});
+    SER.forEach(function(s){nw=Math.max(nw,tw(el,NM[s[1]],'sm'+(s[1]==='a'?' hz-ta':'')));});
+    var one=true, MR=Math.ceil(12+vw+6+nw+4);
+    if(pw-ML-MR<0.62*(pw-ML)){one=false;MR=Math.ceil(12+Math.max(vw,nw)+4);}
     var o='', lx=0, ly=14, row=0, items=SER.map(function(s){return [s[1],s[2]];}).concat([['u','one per 1,000 tokens']]);
     /* key */
     items.forEach(function(it){
@@ -94,13 +97,12 @@
       var segs=[], pts=[], p='', unit='hesitation markers per 1,000 generated tokens', tw0=tw(el,bk[1],'mid');
       if(ox+tw0+12+tw(el,unit,'sm')>ox+pw) unit='markers per 1,000 tokens';
       p+=tx(ox,oy+14,bk[1],'t-ink mid')+tx(ox+tw0+10,oy+14,unit,'sm');
-      /* beyond the trained depth, shaded; the trained depth itself, dashed */
-      var xb=X(Math.sqrt(20));
+      /* beyond the trained depth, shaded from the trained depth itself, dashed */
+      var xb=X(4);
       p+=rc(xb,y0,x1-xb+6,ph,0,'hz-bey fade',0.05)+ln(X(4),y0,X(4),y1,'hz-td fade',0.05);
       [5,10,15,20].forEach(function(v){p+=ln(x0-4,Y(v),x1+6,Y(v),'grid')+tx(x0-9,Y(v)+4.5,v,'sm','end');});
       p+=ln(x0-4,Y(0),x1+6,Y(0),'ax')+tx(x0-9,Y(0)+4.5,'0','sm','end');
       Ts.forEach(function(T){p+=ln(X(T),y1,X(T),y1+5,'hz-tick')+tx(X(T),y1+20,T,'sm'+(T===4?' t-ink mid':''),'middle');});
-      p+=tx((x0+x1)/2,y1+41,'loop count','sm','middle');
       /* the three series: original, gain x1.1 (dashed, drawn through a mask so the dashes stay), Altum */
       var ser={}, ends=[], lines='', dots='';
       SER.forEach(function(s,si){
@@ -116,52 +118,70 @@
       });
       /* one per 1,000 tokens: the dotted guide, named in the key (the original model runs close to it on GSM8K) */
       p+=ln(x0,Y(1),x1+6,Y(1),'hz-gd fade',1.8);
-      /* the two depth labels, only where they fit clear of the lines */
-      var bl='beyond the trained depth', bw=tw(el,bl,'sm'), tl='trained depth', tlw=tw(el,tl,'sm');
-      if(xb+8+bw<=x1+4&&!hit([xb+8,y0+3,xb+8+bw,y0+17],segs,pts)) p+=tx(xb+8,y0+14,bl,'sm fade',null,0.05);
-      if(X(4)-7-tlw>=ox&&!hit([X(4)-7-tlw,y0+3,X(4)-7,y0+17],segs,pts)) p+=tx(X(4)-7,y0+14,tl,'sm fade','end',0.05);
-      p+=lines+dots;
-      /* end values at twelve loops, kept apart */
+      /* the names and end values at twelve loops, kept apart */
+      var sp=one?15:31, boxes=[];
       ends.sort(function(a,b){return a.y-b.y;});
-      for(var e=1;e<ends.length;e++) if(ends[e].y-ends[e-1].y<15) ends[e].y=ends[e-1].y+15;
+      for(var e=1;e<ends.length;e++) if(ends[e].y-ends[e-1].y<sp) ends[e].y=ends[e-1].y+sp;
       if(ends[ends.length-1].y>y1+4){var sh=ends[ends.length-1].y-(y1+4);ends.forEach(function(q){q.y-=sh;});}
-      ends.forEach(function(q){p+=tx(x1+12,q.y+4.5,q.v.toFixed(1),'mid hz-t'+q.k+(q.k==='a'?' pop':' fade'),null,q.d);});
+      ends.forEach(function(q){boxes.push([x1+10,q.y-7,ox+pw,q.y+(one?8:22)]);});
+      function clear(b){if(hit(b,segs,pts))return false;for(var i=0;i<boxes.length;i++){var c=boxes[i];if(b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1])return false;}return true;}
+      /* the two depth labels, only where they fit clear of the lines and the names; where the trained depth has no room
+         above, it goes under its tick and the axis name moves to the right end */
+      var bl='beyond the trained depth', bw=tw(el,bl,'sm'), tl='trained depth', tlw=tw(el,tl,'sm'), lc='loop count', lcw=tw(el,lc,'sm');
+      if(xb+8+bw<=ox+pw-2&&clear([xb+8,y0+3,xb+8+bw,y0+17])) p+=tx(xb+8,y0+14,bl,'sm fade',null,0.05);
+      if(X(4)-7-tlw>=ox&&clear([X(4)-7-tlw,y0+3,X(4)-7,y0+17])){p+=tx(X(4)-7,y0+14,tl,'sm fade','end',0.05);p+=tx((x0+x1)/2,y1+41,lc,'sm','middle');}
+      else if(X(4)-tlw/2>=ox&&X(4)+tlw/2+14<=x1+6-lcw){p+=tx(X(4),y1+41,tl,'sm fade','middle',0.05);p+=tx(x1+6,y1+41,lc,'sm','end');}
+      else p+=tx((x0+x1)/2,y1+41,lc,'sm','middle');
+      p+=lines+dots;
+      ends.forEach(function(q){
+        var c=' hz-t'+q.k+(q.k==='a'?' pop':' fade');
+        p+=tx(x1+12,q.y+4.5,q.v.toFixed(1),'mid'+c,null,q.d);
+        p+=one?tx(x1+12+vw+6,q.y+4.5,NM[q.k],'sm'+c,null,q.d):tx(x1+12,q.y+18.5,NM[q.k],'sm'+c,null,q.d);
+      });
       o+=p;
     });
     el.innerHTML=svg(W,H,o); setLens(el);
   }
 
-  /* where the edit is placed: five versions on one accuracy axis, a track a row, a dot a loop count (Tab. 2) */
+  /* where the edit is placed (Tab. 2): three small panels, six, eight and twelve loops, each on its own accuracy axis of
+     the same span, so a point is as wide in every panel; a track a row, a dot a version; only Altum and the best other row
+     carry their values. Row names sit in a column at the left, or above the tracks where that column would crowd them */
   function parts(){
     var el=document.getElementById('ch-parts'); if(!el||!D) return; var W=Math.round(el.clientWidth); if(!W) return; el._w=W;
-    var P=D.parts, Ts=['12','8','6'], small=W<600, lo=14, hi=small?76:72, o='';
-    var lw=0; P.forEach(function(r){lw=Math.max(lw,tw(el,r.row,r.readout==='five hesitation tokens'&&r.gain?'mid':''));});
-    var x0=small?6:Math.ceil(lw)+30, x1=W-10, top=small?28:34, rh=small?54:40, n=P.length, yb=top+n*rh;
-    function X(v){return x0+(v-lo)/(hi-lo)*(x1-x0);}
+    var P=D.parts, Ts=['6','8','12'], SPAN=14, o='';
     function kind(r){return !r.gain&&r.readout==='none'?0:r.gain&&r.readout==='none'?1:!r.gain?2:r.readout==='five random tokens'?3:4;}
-    function yc(i){return top+i*rh+(small?34:rh/2);}
-    /* a faint column a loop count, from its lowest to its highest row, with room for the value beside the dot */
-    var bands=Ts.map(function(T){var vs=P.map(function(r){return r.v[T];});return [X(Math.min.apply(null,vs))-(small?9:13),X(Math.max.apply(null,vs))+(small?9:13)];});
-    bands.forEach(function(b,j){
-      if(j<bands.length-1&&b[1]>bands[j+1][0]-4){var m=(b[1]+bands[j+1][0])/2;b[1]=m-2;bands[j+1][0]=m+2;}
+    var lw=0; P.forEach(function(r){lw=Math.max(lw,tw(el,r.row,kind(r)===4?'mid hz-ta':''));});
+    var gx=28, x0=Math.ceil(lw)+24, wide=(W-x0-2*gx)/3>=150;
+    if(!wide){gx=W<600?14:24;x0=0;}
+    var pw=(W-x0-2*gx)/3, top=34, rh=wide?40:50, n=P.length, yb=top+n*rh, rr=wide?6:5;
+    function yc(i){return top+i*rh+(wide?rh/2:33);}
+    /* the best row other than Altum at each loop count */
+    var best={};
+    Ts.forEach(function(T){var bi=-1;P.forEach(function(r,i){if(kind(r)!==4&&(bi<0||r.v[T]>P[bi].v[T]))bi=i;});best[T]=bi;});
+    var pan=Ts.map(function(T,j){
+      var vs=P.map(function(r){return r.v[T];}), mid=(Math.min.apply(null,vs)+Math.max.apply(null,vs))/2, a=x0+j*(pw+gx);
+      return {T:T,lo:mid-SPAN/2,hi:mid+SPAN/2,a:a,b:a+pw};
     });
-    bands.forEach(function(b,j){
-      o+=rc(b[0],top-2,b[1]-b[0],yb-top+4,10,'hz-band fade',0)+tx((b[0]+b[1])/2,top-12,Ts[j]+' loops','sm mid t-ink fade','middle',0);
+    function X(q,v){return q.a+(v-q.lo)/(q.hi-q.lo)*(q.b-q.a);}
+    /* the Altum row, tinted across the chart */
+    P.forEach(function(r,i){if(kind(r)===4) o+=rc(wide?-8:-4,top+i*rh+(wide?3:2),W+(wide?16:8),rh-(wide?6:4),10,'hz-hl fade',1.4);});
+    pan.forEach(function(q){
+      o+=rc(q.a,top-2,q.b-q.a,yb-top+4,10,'hz-band fade',0)+tx((q.a+q.b)/2,top-12,q.T+' loops','sm mid t-ink fade','middle',0);
+      o+=ln(q.a,yb+2,q.b,yb+2,'ax');
+      for(var v=Math.ceil(q.lo/5)*5;v<=q.hi;v+=5){if(v<q.lo+1||v>q.hi-1)continue;o+=ln(X(q,v),yb+2,X(q,v),yb+7,'hz-tick')+tx(X(q,v),yb+22,v,'sm','middle');}
     });
-    [20,30,40,50,60,70].forEach(function(v){o+=ln(X(v),yb+2,X(v),yb+7,'hz-tick')+tx(X(v),yb+22,v,'sm','middle');});
-    o+=ln(x0,yb+2,x1,yb+2,'ax')+tx((x0+x1)/2,yb+42,'accuracy (%), mean of GSM8K and MATH-500','sm','middle');
+    o+=tx((x0+W)/2,yb+42,'accuracy (%), mean of GSM8K and MATH-500','sm','middle');
     P.forEach(function(r,i){
-      var k=kind(r), ours=k===4, y=yc(i), d0=ours?1.5:0.15+i*0.28, rr=(ours?7:6)-(small?1:0);
-      if(ours) o+=rc(small?-4:-8,top+i*rh+(small?2:3),W+(small?8:16),rh-(small?4:6),10,'hz-hl fade',d0-0.1);
-      o+=ln(x0,y,x1,y,'hz-tr fade',d0);
-      if(small) o+=tx(x0,y-15,r.row,'sm '+(ours?'hz-ta':'hz-tn')+' fade',null,d0);
-      else o+=tx(0,y+5,r.row,(ours?'mid hz-ta':'hz-tn')+' fade',null,d0);
-      var xs=Ts.map(function(T){return X(r.v[T]);});
-      Ts.forEach(function(T,j){
-        var v=r.v[T], x=xs[j], s=v.toFixed(1), w=tw(el,s,'sm'+(ours?' mid':'')), right=j<2?xs[j+1]:W+rr+4;
-        o+=dot(x,y,rr,'hz-k'+k+' pop',d0+0.12+j*0.08);
-        if(x+rr+5+w<=right-rr-5) o+=tx(x+rr+5,y+4.5,s,'sm'+(ours?' mid hz-ta pop':' fade'),null,d0+0.3+j*0.08);
-        else o+=tx(x,y-rr-6,s,'sm'+(ours?' mid hz-ta pop':' fade'),'middle',d0+0.3+j*0.08);
+      var k=kind(r), ours=k===4, y=yc(i), d0=ours?1.5:0.15+i*0.28;
+      if(wide) o+=tx(0,y+5,r.row,(ours?'mid hz-ta':'hz-tn')+' fade',null,d0);
+      else o+=tx(0,y-15,r.row,'sm '+(ours?'mid hz-ta':'hz-tn')+' fade',null,d0);
+      pan.forEach(function(q,j){
+        var v=r.v[q.T], x=X(q,v), d=d0+0.12+j*0.08;
+        o+=ln(q.a+6,y,q.b-6,y,'hz-tr fade',d0)+dot(x,y,rr,'hz-k'+k+' pop',d);
+        if(!ours&&best[q.T]!==i) return;
+        var s=v.toFixed(1), cls='sm'+(ours?' mid hz-ta pop':' hz-tn fade'), w=tw(el,s,ours?'sm mid hz-ta':'sm');
+        if(x+rr+5+w<=q.b-3) o+=tx(x+rr+5,y+4.5,s,cls,null,d+0.18);
+        else o+=tx(x-rr-5,y+4.5,s,cls,'end',d+0.18);
       });
     });
     el.innerHTML=svg(W,yb+50,o); setLens(el);
