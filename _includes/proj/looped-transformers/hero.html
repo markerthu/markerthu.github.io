@@ -382,15 +382,6 @@
         font(600,F.fine);txt('token limit',tx+G.tagW/2,ty+G.tagH/2+F.fine*0.35,C.hesT,limA,'center');
         ctx.restore();
       }
-      /* for the rewritten model the limit stays where it was, unreached: an open tag the output stops short of */
-      var glA=ease(seg(t,DL0,DL0+0.4));
-      if(glA>0.01){
-        var gtx=G.bx+G.bw-G.tagW-10, gty=G.by+G.bh-G.tagH/2;
-        rr(gtx,gty,G.tagW,G.tagH,G.tagH/2);ctx.fillStyle=rgba(C.card,glA);ctx.fill();
-        ctx.setLineDash([3,3]);ctx.lineWidth=1.1;ctx.strokeStyle=rgba(mix(C.faint,C.oursE,0.35),glA);ctx.stroke();ctx.setLineDash([]);
-        font(600,F.fine);txt('token limit',gtx+G.tagW/2,gty+G.tagH/2+F.fine*0.35,C.muted,glA,'center');
-      }
-
       /* the agent: it reads the ring, then writes the readout edit; the round starts from every MLP output gain scaled up */
       if(agA>0.01){
         var gx=G.gx, gy=G.gy, act=Math.max(scanOn,writeOn);
