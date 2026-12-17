@@ -1,0 +1,339 @@
+---
+layout: null
+permalink: /projects/looped-transformers/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting">
+  <meta property="og:description" content="A frontier language model rewrites a trained looped transformer’s weights, and the looped transformer scales better with depth: loop deeper, gain more, no training.">
+  <meta property="og:image" content="https://www.jiajunfan.com/images/og/looped-transformers.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://www.jiajunfan.com/projects/looped-transformers/">
+  <link rel="canonical" href="https://www.jiajunfan.com/projects/looped-transformers/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting">
+  <meta name="twitter:description" content="A frontier language model rewrites a trained looped transformer’s weights, and the looped transformer scales better with depth: loop deeper, gain more, no training.">
+  <meta name="twitter:image" content="https://www.jiajunfan.com/images/og/looped-transformers.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting | Jiajun Fan</title>
+<meta name="description" content="A frontier language model rewrites a trained looped transformer’s weights, and the looped transformer scales better with depth: loop deeper, gain more, no training.">
+<meta name="theme-color" content="#fdfcfa">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="icon" href="/images/favicon.ico">
+<script>try{if(localStorage.getItem('darkMode')==='true'){document.documentElement.style.background='#0f1216';}}catch(e){}</script>
+{% include selfrw/style.html %}
+{% include proj/looped-transformers/style.html %}
+<noscript><style>.hl{background-size:100% 36%}.chapters{position:static}.lt-js{display:none}</style></noscript>
+<script type="application/ld+json">{
+  "@context":"https://schema.org","@type":"ScholarlyArticle",
+  "name":"Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting",
+  "description":"A frontier language model rewrites a trained looped transformer’s weights, and the looped transformer scales better with depth: loop deeper, gain more, no training.",
+  "author":[{"@type":"Person","name":"Jiajun Fan"},{"@type":"Person","name":"Ziwen Wang"},{"@type":"Person","name":"Neil He"},{"@type":"Person","name":"Changyi Yang"},{"@type":"Person","name":"Qinglong Zheng"},{"@type":"Person","name":"Andy Mao"},{"@type":"Person","name":"Xi Zhu"},{"@type":"Person","name":"Zetian Li"},{"@type":"Person","name":"Tong Wei"},{"@type":"Person","name":"Xianrui Zhong"},{"@type":"Person","name":"Xizheng Yu"},{"@type":"Person","name":"Kaiqu Liang"},{"@type":"Person","name":"Ruihan Guo"},{"@type":"Person","name":"Chaoran Cheng"},{"@type":"Person","name":"Yanchuan Tang"},{"@type":"Person","name":"Zhenyu Zhang"},{"@type":"Person","name":"Xu Huang"},{"@type":"Person","name":"Ge Liu"}],
+  "datePublished":"2026-11",
+  "url":"https://www.jiajunfan.com/projects/looped-transformers/","sameAs":"https://arxiv.org/abs/2611.38273",
+  "keywords":"looped transformers, weight rewriting, test-time scaling, depth scaling, language model agents"
+}</script>
+  <script data-goatcounter="https://jiajunfan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{% include site-chrome.html %}
+</head>
+<body id="top">
+<script>try{if(localStorage.getItem('darkMode')==='true')document.body.classList.add('dark-mode');}catch(e){}try{if((window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window))document.body.classList.add('no-anim');}catch(e){}</script>
+
+<header class="site-masthead">
+  <div class="masthead-inner">
+    <a class="masthead-title" href="/">Jiajun Fan</a>
+    <nav class="masthead-nav" aria-label="Site navigation">
+      <a href="/publications/">Publications</a>
+      <a href="/projects/" class="nav-active">Projects</a>
+      <a href="/year-archive/">Blog</a>
+      <a href="/cv/">CV</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero lt-hero" aria-label="Summary">
+  <div class="wrap">
+    <h1>Language Models Can Manufacture and Scale <span class="l2">Looped Transformers via Weight Rewriting</span></h1>
+    <p class="lt-claim">A frontier language model rewrites a looped transformer&rsquo;s weights, and the looped transformer scales better with depth: <b><span class="nw">loop deeper,</span> <span class="nw">gain more,</span> <span class="nw">no training.</span></b></p>
+    <p class="byline"><a href="/" class="me">Jiajun&nbsp;Fan</a><sup>1</sup>, Ziwen&nbsp;Wang<sup>1,11</sup>, Neil&nbsp;He<sup>1,12</sup>, Changyi&nbsp;Yang<sup>2</sup>, Qinglong&nbsp;Zheng<sup>1</sup>, Andy&nbsp;Mao<sup>1</sup>, Xi&nbsp;Zhu<sup>3</sup>, Zetian&nbsp;Li<sup>4</sup>, Tong&nbsp;Wei<sup>5</sup>, Xianrui&nbsp;Zhong<sup>6</sup>, Xizheng&nbsp;Yu<sup>7</sup>, Kaiqu&nbsp;Liang<sup>8</sup>, Ruihan&nbsp;Guo<sup>1</sup>, Chaoran&nbsp;Cheng<sup>1</sup>, Yanchuan&nbsp;Tang<sup>9</sup>, Zhenyu&nbsp;Zhang<sup>4</sup>, Xu&nbsp;Huang<sup>10</sup>, Ge&nbsp;Liu<sup>1</sup></p>
+    <ul class="logos lt-logos" aria-label="Affiliations">
+      <li><sup>1</sup><span>UIUC</span></li>
+      <li><sup>2</sup><span>CMU</span></li>
+      <li><sup>3</sup><span>Rutgers</span></li>
+      <li><sup>4</sup><span>Stanford</span></li>
+      <li><sup>5</sup><span>Brown</span></li>
+      <li><sup>6</sup><span>Northeastern</span></li>
+      <li class="lt-br" aria-hidden="true"></li>
+      <li><sup>7</sup><span>Harvard</span></li>
+      <li><sup>8</sup><span>Princeton</span></li>
+      <li><sup>9</sup><span>MIT</span></li>
+      <li><sup>10</sup><span>UC Berkeley</span></li>
+      <li><sup>11</sup><span>NYU</span></li>
+      <li><sup>12</sup><span>Yale</span></li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="#film"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.300v9.400L12.500 8z"/></svg>Film</a>
+      <a class="btn btn-primary" href="https://arxiv.org/abs/2611.38273"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5z"/><path d="M9.5 1.5v3h3M6 8h4.5M6 10.5h4.5"/></svg>Paper</a>
+      <a class="btn" href="#cite"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5c2 0 3-1.5 3-4.5V4.5H3V8h3M9.5 11.5c2 0 3-1.5 3-4.5V4.5h-3V8h3"/></svg>BibTeX</a>
+    </div>
+{% include proj/looped-transformers/hero.html %}
+  </div>
+</section>
+
+<nav class="chapters" aria-label="Parts of this page">
+  <div class="wrap">
+    <a href="#glance">At a glance</a>
+    <a href="#era">1982 to 2026</a>
+    <a href="#problem">The problem</a>
+    <a href="#round">How it works</a>
+    <a href="#evidence">The evidence</a>
+    <span class="ch-sub"><a href="#limit" aria-label="Finding 01">01</a><a href="#law" aria-label="Finding 02">02</a><a href="#hesitation" aria-label="Finding 03">03</a><a href="#frontier" aria-label="Finding 04">04</a></span>
+    <a href="#opens">What it opens</a>
+    <a href="#film">Film</a>
+    <a href="#cite">Cite</a>
+    <a class="ch-paper" href="https://arxiv.org/abs/2611.38273">arXiv 2611.38273</a>
+  </div>
+</nav>
+
+<section class="scene" id="glance">
+  <div class="wrap">
+    <header class="say">
+      <div class="say-main wide">
+        <p class="eyebrow">At a glance</p>
+        <h2>The paper in four results.</h2>
+        <p class="lead">We let a frontier language model manufacture a better looped transformer from the trained one: acting as an agent, it rewrites the weights, and the manufactured model scales better with depth.</p>
+      </div>
+      <ul class="nots" aria-label="What it needs">
+        <li>no pre-training</li><li>no post-training</li><li>no prompt tuning</li><li>no gradient</li><li>no decoding rule</li><li class="lt-one">one local GPU</li>
+      </ul>
+    </header>
+    <div class="cards lt-glance" id="glance-cards">
+{% include proj/looped-transformers/glance.html %}
+    </div>
+    <ul class="creed lt-creed">
+      <li><b>Loop deeper.</b><span>one loop past the trained depth, it beats the original at its best</span></li>
+      <li><b>Gain more.</b><span>the gain grows as a power of the loop count</span></li>
+      <li><b>No training.</b><span>no gradient is computed at any point</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="scene" id="era">
+  <div class="wrap">
+{% include proj/looped-transformers/era.html %}
+  </div>
+</section>
+
+<section class="scene band" id="problem">
+  <div class="wrap">
+    <header class="say">
+      <div class="say-main wide">
+        <p class="eyebrow">The problem <span>Past the trained depth</span></p>
+        <h2 class="reveal">In practice the scaling stops around the trained depth, <span class="hl">and every remedy that changes the model so far retrains it.</span></h2>
+        <p class="lead">Past the trained depth the model hesitates, restarting with &ldquo;Wait&rdquo; and &ldquo;Hmm&rdquo; until it runs out of tokens, and further out the answers it finishes are more often wrong. Uniform gain scaling, the obvious training-free knob, makes the finished answers more accurate but worsens the hesitation.</p>
+      </div>
+    </header>
+{% include proj/looped-transformers/problem.html %}
+    <p class="takeaway">Instead of retraining, we let a frontier language model manufacture a better model from the trained one.</p>
+  </div>
+</section>
+
+<section class="scene" id="round">
+  <div class="wrap">
+    <header class="say">
+      <div class="say-main wide">
+        <p class="eyebrow">How it works <span>One round</span></p>
+        <h2 class="reveal">A frontier language model, acting as an agent, <span class="hl">diagnoses the failure loop by loop and writes the fix into the weights.</span></h2>
+        <p class="lead">We call the method Altum, Latin for &ldquo;the deep&rdquo;. In it, the language model receives the looped transformer&rsquo;s weights in a sandbox and a fixed budget of forward requests on practice problems. It never sees the benchmarks it is judged on, and its instructions never mention hesitation.</p>
+      </div>
+    </header>
+{% include proj/looped-transformers/round.html %}
+    <p class="cap">The round that produced Altum, in the agent&rsquo;s own words. It was the only edit the check half confirmed in four rounds; every number here is on practice problems.</p>
+    <p class="takeaway">Eq. (5) is the whole edit: it touches fewer than sixty thousand of the model&rsquo;s 1.4 billion weights, and the result is an ordinary checkpoint.</p>
+  </div>
+</section>
+
+<div id="evidence">
+
+<section class="scene" id="limit">
+  <div class="wrap">
+    <header class="say">
+      <div class="say-main wide">
+        <p class="eyebrow">The evidence <span>Finding 01</span></p>
+        <h2 class="reveal">One loop past the trained depth, <span class="hl">it is more accurate than the original model at its best loop count.</span></h2>
+        <p class="lead">The original model is most accurate at three loops, below the depth it was trained at, and falls away beyond it. Altum holds its accuracy through five loops.</p>
+      </div>
+    </header>
+    <div class="fig panel">
+      <div class="ch anim" id="ch-limit" role="img" aria-label="Accuracy against the loop count, mean of GSM8K and MATH-500, at 3, 4, 5, 6, 8, 12 and 16 loops; the model was trained at four. The original model: 68.1, 64.7, 65.1, 60.7, 48.5, 19.2 and 4.4, most accurate at three loops. Gain scaling, every gain times 1.05: 69.3, 68.4, 68.4, 64.7, 52.6 and 20.9, not run at sixteen. Altum: 72.0, 71.8, 73.4, 68.4, 57.5, 28.3 and 7.6. One loop past the trained depth, Altum at five loops reaches 73.4, against 68.1 for the original model at its best loop count: +5.3 points, 95% interval +3.0 to +7.7, p below 10 to the minus 4."></div>
+    </div>
+    <p class="cap">Mean accuracy on GSM8K and MATH-500, never visible to the agent; shaded bands are 95% bootstrap intervals. Altum at five loops against the original model at three: +5.3 points [+3.0, +7.7], paired sign-flip test.</p>
+{% include proj/looped-transformers/examples.html %}
+    <p class="takeaway">Where this looped transformer stops scaling is not fixed by its training.</p>
+  </div>
+</section>
+
+<section class="scene" id="law">
+  <div class="wrap">
+    <header class="say">
+      <div class="say-main wide">
+        <p class="eyebrow">The evidence <span>Finding 02</span></p>
+        <h2 class="reveal">Its relative gain grows as a power of the loop count, <span class="hl">from 6% at three loops to 72% at sixteen.</span></h2>
+        <p class="lead">On the mean of held-out grade-school and competition mathematics, Altum is significantly more accurate than the original model at every loop count we report, and, up to twelve loops, than gain scaling tuned on practice problems.</p>
+      </div>
+    </header>
+    <div class="fig panel">
+      <div class="ch anim" id="ch-law" role="img" aria-label="Relative gain of Altum over the original model against the loop count, on log–log axes, with 95% paired-bootstrap intervals: +6% at three loops, +11% at four, +13% at five, +13% at six, +19% at eight, +47% at twelve and +72% at sixteen. A dashed power-law fit grows as the loop count to the power 1.45, with an interval of 1.01 to 1.91."></div>
+      <div class="ch anim lt-sig" id="ch-sig" role="img" aria-label="Significance at each loop count, two-sided paired sign-flip test, p below 0.05. Above the original model: at all seven loop counts, 3, 4, 5, 6, 8, 12 and 16. Above gain scaling tuned on practice problems: at 3, 4, 5, 6, 8 and 12 loops, by +2.7, +3.4, +5.1, +3.7, +4.9 and +7.4 points; not run at sixteen."></div>
+    </div>
+    <p class="cap">Relative gain of Altum over the original model with 95% paired-bootstrap intervals; dashed line: power-law fit, exponent 1.45 (interval 1.01 to 1.91). Significance: two-sided paired sign-flip test, p&nbsp;&lt;&nbsp;0.05. At sixteen loops both models are low (4.4 and 7.6).</p>
+    <p class="takeaway">The edit changes the shape of the scaling curve, not only its level.</p>
+  </div>
+</section>
+
+<section class="scene" id="hesitation">
+  <div class="wrap">
+    <header class="say">
+      <div class="say-main wide">
+        <p class="eyebrow">The evidence <span>Finding 03</span></p>
+        <h2 class="reveal">Never told about hesitation, it finds the markers itself, <span class="hl">and all but removes them through the weights.</span></h2>
+        <p class="lead">Past the trained depth the original model hesitates more, and gain scaling &times;1.1 more still. Altum stays under one hesitation marker per 1,000 tokens up to twelve loops, with no decoding rule.</p>
+      </div>
+    </header>
+{% include proj/looped-transformers/hesitation.html %}
+    <p class="takeaway">It commits to the answer it already has, instead of re-checking it until the token limit.</p>
+  </div>
+</section>
+
+<section class="scene" id="frontier">
+  <div class="wrap">
+    <header class="say">
+      <div class="say-main wide">
+        <p class="eyebrow">The evidence <span>Finding 04</span></p>
+        <h2 class="reveal">As the edit adds no computation per token, <span class="hl">it reaches a better frontier of accuracy against computation per token from three loops on.</span></h2>
+        <p class="lead">Computation per token grows with the loop count and is the same for both models at every loop count. From three loops on, Altum is more accurate for the same computation.</p>
+      </div>
+    </header>
+    <div class="fig panel">
+      <div class="ch anim" id="ch-frontier" role="img" aria-label="Accuracy, mean of GSM8K and MATH-500, against computation per token, in loops, from 3 to 16. At each loop count the original model scores 68.1, 64.7, 65.1, 60.7, 48.5, 19.2 and 4.4, and Altum 72.0, 71.8, 73.4, 68.4, 57.5, 28.3 and 7.6, at the same computation per token. The best accuracy reachable with at most that computation: for the original model 68.1 from three loops on; for Altum 72.0 at three and four loops and 73.4 from five loops on."></div>
+    </div>
+    <p class="cap">Accuracy (mean of GSM8K and MATH-500) at each loop count, and the best accuracy reachable with at most that much computation per token. The edit changes no computation inside the loops.</p>
+    <p class="takeaway">A better scaling law in depth, at the same cost per token.</p>
+  </div>
+</section>
+
+</div>
+
+<section class="scene" id="opens">
+  <div class="wrap">
+    <header class="say">
+      <div class="say-main wide">
+        <p class="eyebrow">What it opens</p>
+        <h2 class="reveal"><span class="nw">No pre-training,</span> <span class="nw">no post-training,</span> no prompt tuning, one local GPU: <span class="hl">this opens the door to manufacturing and scaling looped transformers without training.</span></h2>
+        <p class="lead">Nothing in the method is specific to Ouro: it can be applied as it stands to other looped transformers and recurrent-depth language models.</p>
+      </div>
+    </header>
+{% include proj/looped-transformers/opens.html %}
+    <p class="cap">An illustration of what we believe this opens, not an experiment.</p>
+    <p class="belief">We believe frontier language models can manufacture looped transformers that <b>loop deeper and gain more, <span class="nw">without training.</span></b></p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://arxiv.org/abs/2611.38273">Read the paper</a>
+    </div>
+  </div>
+</section>
+
+<section class="scene band" id="film" hidden>
+  <div class="wrap">
+    <header class="say">
+      <div class="say-main">
+        <p class="eyebrow">The film</p>
+        <h2>The story, as a short film.</h2>
+      </div>
+    </header>
+    <div class="film">
+      <video controls playsinline preload="none" width="1280" height="720" aria-label="Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting: a short film with narration">
+        <source src="/film/video/looped-transformers.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="cap">N min NN s, with narration. The voice is synthesized.</p>
+  </div>
+</section>
+
+<section class="cite" id="cite">
+  <div class="wrap duo">
+    <header class="say">
+      <p class="eyebrow">Cite</p>
+      <h2>Cite the paper.</h2>
+      <button class="bib-copy-btn" aria-label="Copy BibTeX citation"><i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/h-list.png);mask-image:url(/images/icons/h-list.png)"></i>Copy BibTeX</button>
+    </header>
+    <pre class="show bibtex-block" tabindex="0"><code>{% raw %}@misc{fan2026languagemodelsmanufacturescale,
+      title={Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting}, 
+      author={Jiajun Fan and Ziwen Wang and Neil He and Changyi Yang and Qinglong Zheng and Andy Mao and Xi Zhu and Zetian Li and Tong Wei and Xianrui Zhong and Xizheng Yu and Kaiqu Liang and Ruihan Guo and Chaoran Cheng and Yanchuan Tang and Zhenyu Zhang and Xu Huang and Ge Liu},
+      year={2026},
+      eprint={2611.38273},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2611.38273}, 
+}{% endraw %}</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting <span class="lt-sep">|</span> <a href="/">Jiajun&nbsp;Fan</a> · UIUC <span class="lt-sep">|</span> <a href="https://arxiv.org/abs/2611.38273">Paper</a> <span class="lt-sep">|</span> <a href="/projects/">All Projects</a></p>
+</footer>
+
+<div id="read-progress" aria-hidden="true"></div>
+<script>
+(function(){
+  var bar=document.getElementById('read-progress'), nav=document.querySelector('.chapters'), strip=nav?nav.querySelector('.wrap'):null;
+  function pairs(sel){return [].slice.call(document.querySelectorAll(sel)).map(function(a){return [a,document.getElementById(a.getAttribute('href').slice(1))];}).filter(function(p){return p[1]&&!p[1].hidden;});}
+  var parts=pairs('.chapters .wrap > a[href^="#"]'), subs=pairs('.chapters .ch-sub a'), shown=null;
+  function mark(list,cur){list.forEach(function(p){if(p[0]===cur)p[0].setAttribute('aria-current','true');else p[0].removeAttribute('aria-current');});}
+  function onScroll(){
+    var st=window.scrollY||document.documentElement.scrollTop,h=document.documentElement.scrollHeight-window.innerHeight,line=Math.min(window.innerHeight*0.38,340),cur=null,sub=null;
+    if(bar)bar.style.width=(h>0?(st/h*100):0)+'%';
+    parts.forEach(function(p){if(p[1].getBoundingClientRect().top<=line)cur=p[0];});
+    if(h>0&&st>=h-2&&parts.length)cur=parts[parts.length-1][0];
+    if(cur&&cur.getAttribute('href')==='#evidence')subs.forEach(function(p){if(p[1].getBoundingClientRect().top<=line)sub=p[0];});
+    mark(parts,cur);mark(subs,sub);
+    if(cur!==shown&&strip&&strip.scrollWidth>strip.clientWidth){strip.scrollLeft=cur?Math.max(0,cur.offsetLeft-16):0;}
+    shown=cur;
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
+  document.querySelectorAll('.bib-copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pre=document.querySelector('.bibtex-block'),text=pre?pre.innerText||pre.textContent:'';
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){
+        btn.innerHTML='<i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/h-check.png);mask-image:url(/images/icons/h-check.png)"></i> Copied!';btn.classList.add('copied');
+        setTimeout(function(){btn.innerHTML='<i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/h-list.png);mask-image:url(/images/icons/h-list.png)"></i> Copy BibTeX';btn.classList.remove('copied');},2000);});}
+    });
+  });
+  /* headings sweep in their highlight and charts start when they come into view; a block that leaves the view is paused */
+  function arm(){
+    var anims=[].slice.call(document.querySelectorAll('.reveal,.anim'));
+    if(document.body.classList.contains('no-anim')){anims.forEach(function(e){e.classList.add('in');e.dataset.seen=1;});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&e.intersectionRatio>=0.15){e.target.classList.add('in');e.target.dataset.seen=1;io.unobserve(e.target);}
+    });},{threshold:[0,0.15],rootMargin:'0px 0px -4% 0px'});
+    anims.forEach(function(e){if(!e.classList.contains('in'))io.observe(e);});
+    var pio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting);});},{threshold:0.02});
+    [].slice.call(document.querySelectorAll('.pausable,#glance-cards')).forEach(function(e){pio.observe(e);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm);else arm();
+})();
+</script>
+{% include proj/looped-transformers/data.html %}
+{% include proj/looped-transformers/figs.html %}
+</body>
+</html>

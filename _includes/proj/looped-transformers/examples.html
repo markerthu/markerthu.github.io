@@ -1,0 +1,190 @@
+<style>
+/* Finding 01, the same problems before and after: one row a held-out problem, the original model and Altum side by
+   side on one clock of generated tokens; each excerpt appears as its tokens are counted, so Altum finishes first */
+#lt-ex{padding:20px 24px 22px}
+#lt-ex svg{width:auto;height:auto}
+#lt-ex mark{background:none;color:inherit}
+#lt-ex sup,#lt-ex sub{line-height:0}
+#lt-ex .ex-head{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding-bottom:14px;border-bottom:1px solid var(--hair)}
+#lt-ex .ex-key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:var(--t-fine);line-height:1.5;color:var(--muted)}
+#lt-ex .ex-key > span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#lt-ex .ex-key .ex-lim{margin-left:0}
+#lt-ex .ex-kbar{display:inline-block;width:30px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--lt-ours-t) 0 62%,var(--rule) 62%)}
+#lt-ex .ex-pp{display:none;flex:none;align-self:flex-start;width:32px;height:32px;border-radius:50%;border:1px solid var(--hair);background:var(--card);cursor:pointer;place-items:center;transition:border-color .2s}
+#lt-ex.ex-live .ex-pp{display:grid}
+#lt-ex .ex-pp:hover{border-color:var(--lt-ours-e)}
+#lt-ex .ex-pp:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+#lt-ex .ex-pp svg{width:11px;height:11px;fill:var(--ink)}
+#lt-ex .ex-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;padding-top:16px}
+#lt-ex .ex-row + .ex-row{border-top:1px solid var(--hair);margin-top:18px}
+#lt-ex .ex-q{grid-column:1/-1;font-size:var(--t-body);line-height:1.5;color:var(--ink);max-width:62em;text-wrap:balance}
+#lt-ex .ex-src{display:block;font-size:var(--t-label);font-weight:600;color:var(--muted);margin-bottom:3px}
+#lt-ex .ex-src > span{font-weight:500;color:var(--faint);margin-left:9px;padding-left:9px;border-left:1px solid var(--hair)}
+#lt-ex .ex-gold{white-space:nowrap;font-size:var(--t-label);font-weight:600;color:var(--muted);margin-left:2px}
+#lt-ex .ex-rt{border-top:1px solid currentColor;padding-top:1px;margin-left:1px}
+#lt-ex .ex-box{--ke:var(--lt-hes-e);--kt:var(--lt-hes-t);--kl:var(--lt-hes-l);display:flex;flex-direction:column;min-width:0;border:1px solid var(--ke);border-radius:14px;background:var(--kl);padding:10px 14px 12px}
+#lt-ex .ex-ours{--ke:var(--lt-ours-e);--kt:var(--lt-ours-t);--kl:var(--lt-ours-l)}
+#lt-ex .ex-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:var(--t-label);line-height:1.45;margin-bottom:8px}
+#lt-ex .ex-hd b{font-weight:600;color:var(--kt)}
+#lt-ex .ex-hd > span:first-of-type{margin-right:auto}
+#lt-ex .ex-bdg{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+#lt-ex .ex-cnt{display:inline-block;text-align:right}
+#lt-ex .ex-vd{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--kt);white-space:nowrap;transition:opacity .35s ease}
+#lt-ex .ex-vd svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#lt-ex .ex-win{position:relative;margin-bottom:12px;font-size:var(--t-fine)}
+#lt-ex .ex-txt{font-family:var(--mono);font-size:var(--t-fine);line-height:1.6;color:var(--body);overflow-wrap:anywhere;font-variant-ligatures:none}
+#lt-ex.ex-live .ex-win{max-height:calc(1.6em * 12);overflow:hidden}
+#lt-ex.ex-live .ex-win.ex-sc{-webkit-mask-image:linear-gradient(transparent,#000 2.4em);mask-image:linear-gradient(transparent,#000 2.4em)}
+#lt-ex .ex-bar{position:relative;display:block;height:4px;margin-top:auto;border-radius:2px;background:var(--rule);overflow:hidden}
+#lt-ex .ex-bar i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:2px;background:var(--kt);transform-origin:0 50%;transform:scaleX(var(--f,1))}
+#lt-ex .ex-h{background:var(--lt-hes);color:var(--lt-hes-t);font-weight:600;border-radius:3px;padding:0 .12em}
+#lt-ex .ex-a{background:var(--lt-ours);color:var(--lt-ours-t);font-weight:600;border-radius:3px;padding:0 .2em}
+#lt-ex .ex-bx{display:inline-block;border:1.5px solid var(--lt-ours-e);border-radius:4px;padding:0 .45em;line-height:1.35;background:var(--card);color:var(--lt-ours-t);font-weight:600}
+#lt-ex .ex-cut{color:var(--faint)}
+#lt-ex .ex-lim{display:inline-block;margin-left:.45em;padding:0 .45em;border:1px solid var(--lt-hes-e);border-radius:4px;background:var(--lt-hes);color:var(--lt-hes-t);font-family:var(--sans);font-weight:600;line-height:1.4;white-space:nowrap}
+#lt-ex .ex-u{position:relative;transition:opacity .22s ease}
+#lt-ex.ex-live .ex-u.ex-off{opacity:0}
+#lt-ex.ex-live .ex-box:not(.ex-done) .ex-vd{opacity:0}
+#lt-ex.ex-live .ex-at::after{content:'';position:absolute;right:-.62em;top:.14em;width:.5em;height:1.15em;border-radius:1px;background:var(--ke);opacity:.8}
+#lt-ex.ex-live .ex-done .ex-at::after{display:none}
+#lt-ex.ex-live .ex-done .ex-lim,#lt-ex.ex-live .ex-done .ex-bx{animation:exPop .5s cubic-bezier(.2,1.4,.4,1)}
+#lt-ex.ex-out .ex-win,#lt-ex.ex-out .ex-bar i,#lt-ex.ex-out .ex-vd{opacity:0;transition:opacity .4s ease}
+@keyframes exPop{0%{transform:scale(.55)}100%{transform:none}}
+@media(max-width:700px){
+  #lt-ex{padding:14px 12px 16px}
+  #lt-ex .ex-row{grid-template-columns:minmax(0,1fr);gap:10px}
+  #lt-ex .ex-q{font-size:var(--t-label)}
+  #lt-ex .ex-key{gap:5px 14px}
+}
+</style>
+<h3 class="eyebrow sub">The same problems, before and after</h3>
+<div class="fig panel pausable" id="lt-ex" role="group" aria-label="Four held-out problems, the original model and Altum side by side on each: the original model runs into the token limit on all four; Altum answers each correctly, in 1,561, 589, 691 and 213 tokens.">
+  <div class="ex-head">
+    <p class="ex-key" aria-hidden="true"><span><mark class="ex-a">&#8199;&#8199;</mark>correct answer</span><span><mark class="ex-h">Wait</mark>hesitation or re-check</span><span><span class="ex-cut">[&hellip;]</span>text omitted</span><span><span class="ex-lim">token limit</span>generation cut at the token limit</span><span><i class="ex-kbar"></i>tokens generated, of at most 2,048</span></p>
+    <button type="button" class="ex-pp" aria-label="Pause the examples"></button>
+  </div>
+    <article class="ex-row">
+      <p class="ex-q"><span class="ex-src">MATH-500<span>eight loops</span></span>If a and b are positive integers such that <span class="nw">gcd(a, b) = 210</span>, <span class="nw">lcm[a, b] = 210<sup>3</sup></span>, and <span class="nw">a &lt; b</span>, how many possible values are there for a? <span class="ex-gold">Gold <mark class="ex-a">8</mark></span></p>
+      <div class="ex-box ex-orig" data-n="2048">
+        <p class="ex-hd"><b>Original model</b><span class="ex-vd no"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>no answer</span><span class="ex-bdg"><span class="ex-cnt">2,048</span> tokens</span></p>
+        <div class="ex-win"><p class="ex-txt"><span class="ex-cut">[&hellip;]</span> which is 2^(4-1) = <mark class="ex-a">8</mark>. <mark class="ex-h">Wait</mark>, but that might not be the case here. <mark class="ex-h">Wait</mark>, let&rsquo;s think again. <span class="ex-cut">[&hellip;]</span> must be square-free? <mark class="ex-h">Hmm</mark>, no. <span class="ex-cut">[&hellip;]</span> <mark class="ex-h">Wait</mark>, but since the exponents are 2 for each prime, <span class="ex-cut">[&hellip;]</span><span class="ex-lim">token limit</span></p></div>
+        <span class="ex-bar" aria-hidden="true"><i style="--f:1.0000"></i></span>
+      </div>
+      <div class="ex-box ex-ours" data-n="1561">
+        <p class="ex-hd"><b>Altum</b><span class="ex-vd ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.4l2.4 2.4 4.8-5.6"/></svg>8</span><span class="ex-bdg"><span class="ex-cnt">1,561</span> tokens</span></p>
+        <div class="ex-win"><p class="ex-txt"><span class="ex-cut">[&hellip;]</span> Each prime factor (2, 3, 5, 7) can be assigned to either m or n but not both. <span class="ex-cut">[&hellip;]</span> 2<sup>4</sup> = 16 <span class="ex-cut">[&hellip;]</span> <sup>16</sup>&frasl;<sub>2</sub> = <mark class="ex-a">8</mark> <span class="ex-cut">[&hellip;]</span> <span class="ex-bx">8</span></p></div>
+        <span class="ex-bar" aria-hidden="true"><i style="--f:0.7622"></i></span>
+      </div>
+    </article>
+    <article class="ex-row">
+      <p class="ex-q"><span class="ex-src">GSM8K<span>eight loops</span></span>There are 6 students playing tennis and twice that number playing volleyball. There are 16 boys and 22 girls playing soccer. If each student only participates in one group, how many students are there in total? <span class="ex-gold">Gold <mark class="ex-a">56</mark></span></p>
+      <div class="ex-box ex-orig" data-n="2048">
+        <p class="ex-hd"><b>Original model</b><span class="ex-vd no"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>graded answer: 2</span><span class="ex-bdg"><span class="ex-cnt">2,048</span> tokens</span></p>
+        <div class="ex-win"><p class="ex-txt"><span class="ex-cut">[&hellip;]</span> 6+12 is 18, and 18+38 is <mark class="ex-a">56</mark>. So, the total number of students is <mark class="ex-a">56</mark>. <span class="ex-cut">[&hellip;]</span> Therefore, the answer should be <mark class="ex-a">56</mark>. <span class="ex-cut">[&hellip;]</span> Therefore, the answer is <mark class="ex-a">56</mark>. <span class="ex-cut">[&hellip;]</span> Therefore, the answer is <mark class="ex-a">56</mark>. <span class="ex-cut">[&hellip;]</span> But <mark class="ex-h">let me just check once more</mark>. <span class="ex-cut">[&hellip;]</span> <mark class="ex-h">Wait</mark>, no, the problem says "there are 16 boys and 22 girls playing soccer." So, soccer:16 +2<span class="ex-lim">token limit</span></p></div>
+        <span class="ex-bar" aria-hidden="true"><i style="--f:1.0000"></i></span>
+      </div>
+      <div class="ex-box ex-ours" data-n="589">
+        <p class="ex-hd"><b>Altum</b><span class="ex-vd ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.4l2.4 2.4 4.8-5.6"/></svg>56</span><span class="ex-bdg"><span class="ex-cnt">589</span> tokens</span></p>
+        <div class="ex-win"><p class="ex-txt"><span class="ex-cut">[&hellip;]</span> 6 + 12 is 18, and 18 + 38 is <mark class="ex-a">56</mark>. So, the total number of students is <mark class="ex-a">56</mark>. <mark class="ex-h">Wait</mark>, <mark class="ex-h">let me double-check</mark> to make sure I didn&rsquo;t make a mistake. <span class="ex-cut">[&hellip;]</span> Total: 6+12=18, 18+38=<mark class="ex-a">56</mark>. Yep, that seems right. <span class="ex-cut">[&hellip;]</span> **Answer:** <span class="ex-bx">56</span></p></div>
+        <span class="ex-bar" aria-hidden="true"><i style="--f:0.2876"></i></span>
+      </div>
+    </article>
+    <article class="ex-row">
+      <p class="ex-q"><span class="ex-src">MATH-500<span>eight loops</span></span>The value of y varies inversely as <span class="nw">&radic;<span class="ex-rt">x</span></span> and when <span class="nw">x = 24</span>, <span class="nw">y = 15</span>. What is x when <span class="nw">y = 3</span>? <span class="ex-gold">Gold <mark class="ex-a">600</mark></span></p>
+      <div class="ex-box ex-orig" data-n="2047">
+        <p class="ex-hd"><b>Original model</b><span class="ex-vd no"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>no final answer</span><span class="ex-bdg"><span class="ex-cnt">2,047</span> tokens</span></p>
+        <div class="ex-win"><p class="ex-txt"><span class="ex-cut">[&hellip;]</span> x = 10^2 * (sqrt(6))^2 = 100 * 6 = <mark class="ex-a">600</mark><br><mark class="ex-h">Wait</mark>, so x is <mark class="ex-a">600</mark>? <mark class="ex-h">Let me check that again</mark>. <span class="ex-cut">[&hellip;]</span> x = (5 * sqrt(24))^2 = 25 * 24 = <mark class="ex-a">600</mark>. <mark class="ex-h">Same result</mark>. <span class="ex-cut">[&hellip;]</span> <mark class="ex-h">Alternatively</mark>, maybe I can use the formula for inverse variation with exponents. <span class="ex-cut">[&hellip;]</span> sqrt(x<span class="ex-lim">token limit</span></p></div>
+        <span class="ex-bar" aria-hidden="true"><i style="--f:0.9995"></i></span>
+      </div>
+      <div class="ex-box ex-ours" data-n="691">
+        <p class="ex-hd"><b>Altum</b><span class="ex-vd ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.4l2.4 2.4 4.8-5.6"/></svg>600</span><span class="ex-bdg"><span class="ex-cnt">691</span> tokens</span></p>
+        <div class="ex-win"><p class="ex-txt"><span class="ex-cut">[&hellip;]</span> Let&rsquo;s solve the problem step by step. <span class="ex-cut">[&hellip;]</span> k = 15 &times; &radic;<span class="ex-rt">4 &times; 6</span> = 15 &times; 2&radic;<span class="ex-rt">6</span> = 30&radic;<span class="ex-rt">6</span> <span class="ex-cut">[&hellip;]</span> x = (10&radic;<span class="ex-rt">6</span>)<sup>2</sup> = 100 &times; 6 = <mark class="ex-a">600</mark><br>**Final Answer:** <span class="ex-bx">600</span></p></div>
+        <span class="ex-bar" aria-hidden="true"><i style="--f:0.3374"></i></span>
+      </div>
+    </article>
+    <article class="ex-row">
+      <p class="ex-q"><span class="ex-src">GSM8K<span>twelve loops</span></span>Mr. Smith has two farms, Farm X and Farm Y. He has 55 goats in Farm X and 45 goats in Farm Y. He sold 10 goats from Farm X and twice as many goats from Farm Y. How many goats are left in the two farms altogether? <span class="ex-gold">Gold <mark class="ex-a">70</mark></span></p>
+      <div class="ex-box ex-orig" data-n="2046">
+        <p class="ex-hd"><b>Original model</b><span class="ex-vd no"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>graded answer: 10</span><span class="ex-bdg"><span class="ex-cnt">2,046</span> tokens</span></p>
+        <div class="ex-win"><p class="ex-txt"><span class="ex-cut">[&hellip;]</span> He has 55 goats in Farm X and ier 45 in Farm Y. <mark class="ex-h">Wait</mark>, the user wrote "55 goats in Farm X and 45 goats in Farm Y." <mark class="ex-h">Hmm</mark>, maybe that&rsquo;s a typo? <span class="ex-cut">[&hellip;]</span> So, twice 10 is 20. So, he sold 10 from Farm X and<br><mark class="ex-h">Wait</mark>, hold on. Let me make sure. <span class="ex-cut">[&hellip;]</span> So, total sold is 10 + 20 = 30 goats.<br>But <mark class="ex-h">wait</mark>, let me check again. The problem says: "He sold 10 goats from Farm X and twice as many goats from Farm Y." <span class="ex-cut">[&hellip;]</span> So, total sold is 10 + 20 = 30 goats.<br>But <mark class="ex-h">wait</mark>, let me check again. The problem says: "He sold 10 goats from Farm X and twice as many goats from Farm Y." So, the sentence is: sold <span class="ex-lim">token limit</span></p></div>
+        <span class="ex-bar" aria-hidden="true"><i style="--f:0.9990"></i></span>
+      </div>
+      <div class="ex-box ex-ours" data-n="117">
+        <p class="ex-hd"><b>Altum</b><span class="ex-vd ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 6.4l2.4 2.4 4.8-5.6"/></svg>70</span><span class="ex-bdg"><span class="ex-cnt">117</span> tokens</span></p>
+        <div class="ex-win"><p class="ex-txt">To find the total number of goats left in the two farms, we need to add the number of goats in Farm X and Farm Y and then subtract the number of goats sold from each farm.<br>Farm X: 55 goats - 10 goats = 45 goats<br>Farm Y: 45 goats - 20 goat = 25 goats<br>Total goats left: 45 goats + 25 goats = <mark class="ex-a">70</mark> goats<br>Therefore, the total number of goats left in the two farms is <mark class="ex-a">70</mark> goats.</p></div>
+        <span class="ex-bar" aria-hidden="true"><i style="--f:0.0571"></i></span>
+      </div>
+    </article>
+</div>
+<p class="cap">Held-out problems. The first three were chosen by hand after the evaluations, among problems on which the original model runs into the token limit and Altum answers correctly; the fourth by the paper&rsquo;s fixed rule, the shortest correct Altum answer among problems the original model gets wrong at the token limit after at least three hesitation markers. Excerpts verbatim; [&hellip;] marks omitted text.</p>
+<script>
+(function(){
+  /* one clock of generated tokens for all eight boxes: each excerpt appears in proportion to the tokens counted, so a
+     box finishes when its count reaches the printed total; the original model stops at the token limit */
+  var box=document.getElementById('lt-ex'); if(!box) return;
+  var btn=box.querySelector('.ex-pp');
+  var still=document.body.classList.contains('no-anim')||!('IntersectionObserver' in window)||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(still) return;
+  var LIMIT=2048, RUN=9, LEAD=0.7, HOLD=5.2, OUT=0.45, CYCLE=LEAD+RUN+HOLD, RATE=LIMIT/RUN;
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+  var B=[].slice.call(box.querySelectorAll('.ex-box')).map(function(el){
+    var txt=el.querySelector('.ex-txt'), u=[], ends=[], tot=0;
+    [].slice.call(txt.childNodes).forEach(function(nd){
+      if(nd.nodeType===3){
+        var frag=document.createDocumentFragment();
+        nd.nodeValue.split(/(\s+)/).forEach(function(s){
+          if(!s) return;
+          if(/^\s+$/.test(s)){frag.appendChild(document.createTextNode(s));return;}
+          var sp=document.createElement('span');sp.className='ex-u';sp.textContent=s;frag.appendChild(sp);u.push(sp);
+        });
+        txt.replaceChild(frag,nd);
+      }else if(nd.nodeType===1&&nd.tagName!=='BR'){nd.classList.add('ex-u');u.push(nd);}
+    });
+    u.forEach(function(s){tot+=s.textContent.length+1;ends.push(tot);});
+    return {el:el,u:u,ends:ends,tot:tot,n:+el.getAttribute('data-n'),win:el.querySelector('.ex-win'),cnt:el.querySelector('.ex-cnt'),bar:el.querySelector('.ex-bar i'),k:-1,c:-1,f:-1,done:null,at:null};
+  });
+  /* each counter keeps the width of its final number, so nothing in a box moves while it counts */
+  function reserve(){B.forEach(function(b){var s=b.cnt.textContent;b.cnt.style.minWidth='';b.cnt.textContent=fmt(b.n);b.cnt.style.minWidth=Math.ceil(b.cnt.getBoundingClientRect().width)+'px';b.cnt.textContent=s;follow(b);});}
+  /* a long excerpt runs in a window of twelve lines that follows the text as it appears */
+  function follow(b){
+    var w=b.win, top=0;
+    if(b.at&&w.scrollHeight>w.clientHeight+2) top=Math.max(0,Math.min(w.scrollHeight-w.clientHeight,b.at.offsetTop+b.at.offsetHeight-w.clientHeight+4));
+    if(Math.abs(w.scrollTop-top)>1) w.scrollTop=top;
+    w.classList.toggle('ex-sc',top>1);
+  }
+  function at(t){
+    var tok=Math.max(0,(t-LEAD)*RATE);
+    box.classList.toggle('ex-out',t>CYCLE-OUT);
+    B.forEach(function(b){
+      var c=Math.min(tok,b.n), done=tok>=b.n, lim=c/b.n*b.tot, k=0, i;
+      if(done) k=b.u.length; else while(k<b.u.length&&b.ends[k]<=lim) k++;
+      if(k!==b.k){
+        var lo=b.k<0?0:Math.min(k,b.k), hi=b.k<0?b.u.length:Math.max(k,b.k);
+        for(i=lo;i<hi;i++) b.u[i].classList.toggle('ex-off',i>=k);
+        if(b.at) b.at.classList.remove('ex-at');
+        b.at=k>0?b.u[k-1]:null; if(b.at) b.at.classList.add('ex-at');
+        b.k=k; follow(b);
+      }
+      var ci=Math.floor(c); if(ci!==b.c){b.c=ci;b.cnt.textContent=fmt(ci);}
+      var f=Math.round(c/LIMIT*1000)/1000; if(f!==b.f){b.f=f;b.bar.style.transform='scaleX('+f+')';}
+      if(done!==b.done){b.done=done;b.el.classList.toggle('ex-done',done);}
+    });
+  }
+  var t=0, last=0, raf=0, vis=false, going=true, held=false;
+  var ICON={pause:'<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg>',go:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>'};
+  function mark(){btn.innerHTML=going?ICON.pause:ICON.go;btn.setAttribute('aria-label',going?'Pause the examples':'Resume the examples');box.classList.toggle('ex-hold',!going);}
+  function frame(now){
+    raf=0; if(!vis||!going||held){last=0;return;}
+    if(last){t+=Math.min(0.1,(now-last)/1000);if(t>=CYCLE)t-=CYCLE;}
+    last=now; at(t); raf=requestAnimationFrame(frame);
+  }
+  function kick(){if(!raf&&vis&&going&&!held){last=0;raf=requestAnimationFrame(frame);}}
+  box.classList.add('ex-live'); reserve(); at(0); mark();
+  btn.addEventListener('click',function(){going=!going;mark();kick();});
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting;kick();},{rootMargin:'-8% 0px -8% 0px'}).observe(box);
+  window.addEventListener('resize',reserve);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(reserve);
+  /* for stills: hold the clock at s seconds */
+  window.__ltExSeek=function(s){held=true;t=s;at(t);};
+})();
+</script>

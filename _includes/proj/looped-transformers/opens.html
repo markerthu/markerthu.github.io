@@ -1,0 +1,269 @@
+<style>
+/* what it opens: a quiet manufacturing line in the loop motif, one clock for every part, drawn by the script below */
+#lt-op{position:relative;border:1px solid var(--rule);border-radius:var(--radius);background:var(--card);overflow:hidden}
+#lt-opens svg{display:block;width:100%;height:auto;overflow:hidden}
+#lt-opens text{font-family:var(--sans);font-size:var(--t-fine);fill:var(--muted)}
+#lt-opens .op-z{font-weight:600;fill:var(--muted)}
+#lt-opens .op-z.on{fill:var(--lt-ours-t)}
+#lt-opens .op-sb{font-weight:600;fill:var(--lt-agent-t)}
+#lt-opens .op-ag{font-weight:600;fill:var(--lt-agent-t)}
+#lt-opens .op-ph{fill:var(--lt-agent-t)}
+#lt-opens .op-n1{font-weight:600;fill:var(--ink)}
+#lt-opens .op-n1.ours{fill:var(--lt-ours-t)}
+#lt-opens .op-dl{fill:var(--muted)}
+#lt-opens .op-floor{stroke:var(--hair);stroke-width:1.6;stroke-linecap:round}
+#lt-opens .op-chev{fill:none;stroke:var(--faint);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#lt-opens .op-box{fill:var(--lt-agent-l)}
+#lt-opens .op-wall{fill:none;stroke:var(--lt-agent-e);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#lt-opens .op-ab{fill:var(--lt-agent);stroke:var(--lt-agent-e);stroke-width:1.4}
+#lt-opens .op-al{fill:none;stroke:var(--lt-agent-e);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#lt-opens .op-car{stroke:var(--lt-agent-t);stroke-width:1.6;stroke-linecap:round}
+#lt-opens .op-bm{fill:var(--lt-agent)}
+#lt-opens .op-bm.w{fill:var(--lt-ours)}
+#lt-opens .op-scan{stroke:var(--lt-agent-e);stroke-width:1.3;stroke-linecap:round}
+#lt-opens .op-s{fill:var(--lt-orig-e);fill-opacity:.42;stroke:var(--lt-orig-e);stroke-width:.8;stroke-linejoin:round}
+#lt-opens .op-s.ours{fill:var(--lt-ours-e);stroke:var(--lt-ours-e)}
+#lt-opens .op-p{fill:var(--lt-orig);stroke:var(--lt-orig-e);stroke-width:.8;stroke-linejoin:round}
+#lt-opens .op-p.ours{fill:var(--lt-ours);stroke:var(--lt-ours-e)}
+#lt-opens .op-tk{fill:var(--lt-ours-t)}
+#lt-opens .op-trk{fill:none;stroke:var(--faint);stroke-width:1;opacity:.45}
+#lt-opens .op-hl.o{fill:var(--lt-orig-e)}
+#lt-opens .op-hl.a,#lt-opens .op-tr{fill:var(--lt-ours-e)}
+#lt-opens .op-bd{fill:var(--card);stroke-width:1.5}
+#lt-opens .op-bd.o{stroke:var(--lt-orig-e)}
+#lt-opens .op-bd.a{stroke:var(--lt-ours-e)}
+body.dark-mode #lt-opens .op-bd.o{fill:var(--lt-orig-t)}
+body.dark-mode #lt-opens .op-bd.a{fill:var(--lt-ours-t)}
+#lt-opens .op-sh{fill:var(--hair);opacity:.55}
+#lt-opens .op-dt{stroke:var(--faint);stroke-width:1.6;stroke-linecap:round}
+#lt-opens .op-dt.on{stroke:var(--lt-ours-e)}
+#lt-opens .op-d{fill:none;stroke:var(--faint);stroke-width:1.1;stroke-dasharray:2.6 2.4;stroke-linejoin:round}
+#lt-opens .op-db{opacity:.5}
+#lt-opens .op-ld{stroke:var(--faint);stroke-width:1.1;stroke-dasharray:2 2}
+#lt-opens .op-pip{fill:var(--card);stroke:var(--faint);stroke-width:1.2}
+#lt-opens .op-pip.on{fill:var(--lt-ours-e);stroke:var(--lt-ours-e)}
+#lt-opens .op-div{stroke:var(--faint);stroke-width:1.2;stroke-dasharray:2 2.4}
+.op-pp{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--hair);background:var(--card);cursor:pointer;display:grid;place-items:center;padding:0;transition:border-color .2s}
+.op-pp:hover{border-color:var(--lt-ours-e)}
+.op-pp:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.op-pp svg{width:11px;height:11px;fill:var(--ink)}
+@media(max-width:700px){.op-pp{top:10px;right:10px;width:30px;height:30px}}
+</style>
+<div class="fig lt-js pausable" id="lt-op">
+  <div id="lt-opens" role="img" aria-label="An illustration of a manufacturing line. Ouro, a looped transformer trained at four loops, enters a sandbox, where a frontier language model, acting as an agent, diagnoses the failure loop by loop and writes the fix into the weights. It leaves as Altum, an ordinary checkpoint, and runs loop after loop, past its trained depth. Then two outlines enter the same line, as a possibility: other looped transformers and recurrent-depth language models."></div>
+  <button type="button" class="op-pp" aria-label="Pause the illustration"></button>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('lt-op'), el=document.getElementById('lt-opens'); if(!box||!el) return;
+  var btn=box.querySelector('.op-pp'), PI=Math.PI;
+  var reduced=document.body.classList.contains('no-anim')||!('IntersectionObserver' in window)||!window.requestAnimationFrame;
+  var ICON={pause:'<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg>',
+            go:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>'};
+  function R(x){return Math.round(x*10)/10;}
+  function cl(x){return x<0?0:x>1?1:x;}
+  function sm(x){x=cl(x);return x*x*(3-2*x);}
+  function sg(t,a,b){return cl((t-a)/(b-a));}
+  function eo(x){x=cl(x);return 1-Math.pow(1-x,3);}
+  function lerp(a,b,u){return a+(b-a)*u;}
+  function f3(x){return (Math.round(x*1000)/1000).toString();}
+  var cv=document.createElement('canvas').getContext('2d');
+  function fine(){var root=getComputedStyle(document.documentElement), v=root.getPropertyValue('--t-fine').trim(), r=parseFloat(root.fontSize)||16;return /rem$/.test(v)?parseFloat(v)*r:(parseFloat(v)||13);}
+  function tw(s,wt,up){var f=fine();cv.font=(wt||400)+' '+f+'px '+getComputedStyle(document.body).fontFamily;var w=cv.measureText(up?s.toUpperCase():s).width;return up?w+0.07*f*s.length:w;}
+  function tx(x,y,s,cls,anchor,extra){return '<text x="'+R(x)+'" y="'+R(y)+'" class="'+cls+'"'+(anchor?' text-anchor="'+anchor+'"':'')+(extra||'')+'>'+s+'</text>';}
+  function lines(x,y,arr,cls,anchor,lh,extra){return '<g'+(extra||'')+'>'+arr.map(function(s,i){return tx(x,y+i*lh,s,cls[i]||cls[cls.length-1],anchor);}).join('')+'</g>';}
+  function clampX(x,w,W){return Math.max(6+w/2,Math.min(W-6-w/2,x));}
+
+  /* the loop motif: one stack of 24 thin layer plates bent into a closed loop, standing on the line and turned a little
+     towards the viewer. Each plate is a thin radial slab; the slabs are painted from the back to the front. */
+  var CPH=Math.cos(0.56), SPH=Math.sin(0.56);
+  function pj(X,Y,Z){return [X*CPH+Z*SPH,-Y,-X*SPH+Z*CPH];}
+  function hull(p){p=p.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});
+    function cr(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);}
+    var lo=[],up=[],i;for(i=0;i<p.length;i++){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p[i])<=0)lo.pop();lo.push(p[i]);}
+    for(i=p.length-1;i>=0;i--){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p[i])<=0)up.pop();up.push(p[i]);}
+    return lo.slice(0,-1).concat(up.slice(0,-1));}
+  function pts(a){return a.map(function(p){return R(p[0])+','+R(p[1]);}).join(' ');}
+  function onRing(o,r,an,z){return pj(r*o.ax*Math.cos(an),r*o.ay*Math.sin(an),z);}
+  function slabs(o){
+    var a=[], ri=o.q*o.r;
+    for(var i=0;i<o.N;i++){var th=PI/2-2*PI*i/o.N, c8=[];
+      [ri,o.r].forEach(function(r){[th-o.dl,th+o.dl].forEach(function(an){c8.push(onRing(o,r,an,-o.d/2),onRing(o,r,an,o.d/2));});});
+      var fr=[[ri,th-o.dl],[o.r,th-o.dl],[o.r,th+o.dl],[ri,th+o.dl]].map(function(v){return onRing(o,v[0],v[1],o.d/2);});
+      a.push({i:i,z:onRing(o,(ri+o.r)/2,th,0)[2],hull:pts(hull(c8)),face:pts(fr),tip:onRing(o,o.r-2.2,th,o.d/2+0.3)});}
+    return a.sort(function(p,q){return p.z-q.z;});}
+  function ringMain(o){
+    var s='', rm=o.r*(1+o.q)/2, zf=o.d/2+0.6, t1=pj(0,o.r+3,o.d/2), t2=pj(0,o.r+9,o.d/2);
+    slabs(o).forEach(function(p){
+      s+='<g data-i="'+p.i+'"><polygon class="op-s" points="'+p.hull+'"/><polygon class="op-s ours" points="'+p.hull+'" opacity="0"/>'+
+        '<polygon class="op-p" points="'+p.face+'"/><polygon class="op-p ours" points="'+p.face+'" opacity="0"/>'+
+        '<circle class="op-tk" cx="'+R(p.tip[0])+'" cy="'+R(p.tip[1])+'" r="'+R(o.tick)+'" opacity="0"/></g>';});
+    return '<ellipse class="op-sh" cx="0" cy="'+R(o.floor)+'" rx="'+R(o.w*0.8)+'" ry="2.6"/>'+
+      '<circle class="op-glow" cx="0" cy="0" r="'+R(o.r*1.75)+'" fill="url(#lt-op-glow)" opacity="0"/>'+
+      s+'<ellipse class="op-trk" cx="'+R(zf*SPH)+'" cy="0" rx="'+R(rm*CPH)+'" ry="'+R(rm)+'"/>'+
+      '<line class="op-dt" x1="'+R(t1[0])+'" y1="'+R(t1[1])+'" x2="'+R(t2[0])+'" y2="'+R(t2[1])+'"/>'+
+      '<g class="op-trail">'+[0.5,0.34,0.22,0.12].map(function(a,j){return '<circle class="op-tr" r="'+R(o.br*(0.9-j*0.14))+'" opacity="0" data-a="'+a+'"/>';}).join('')+'</g>'+
+      '<g class="op-bead"><circle class="op-hl o" r="'+R(o.br*2.6)+'"/><circle class="op-bd o" r="'+R(o.br)+'"/><circle class="op-hl a" r="'+R(o.br*2.6)+'"/><circle class="op-bd a" r="'+R(o.br)+'"/></g>';
+  }
+  function ringDash(o){
+    var ri=o.q*o.r, zf=o.d/2, s='';
+    function ov(r,z,cls){var c=pj(0,0,z);return '<ellipse class="'+cls+'" cx="'+R(c[0])+'" cy="0" rx="'+R(r*o.ax*CPH)+'" ry="'+R(r*o.ay)+'"/>';}
+    s+=ov(o.r,-zf,'op-d op-db')+ov(o.r,zf,'op-d')+ov(ri,zf,'op-d');
+    for(var i=0;i<o.N;i++){var th=PI/2-2*PI*i/o.N, a=onRing(o,ri,th,zf), b=onRing(o,o.r,th,zf);
+      s+='<line class="op-d" x1="'+R(a[0])+'" y1="'+R(a[1])+'" x2="'+R(b[0])+'" y2="'+R(b[1])+'"/>';}
+    return s;
+  }
+
+  /* one clock (seconds). a: it comes in; b: into the sandbox; r: the agent reads it; w: the agent writes; c: out;
+     then it runs loop after loop; d, e: the two outlines come onto the same line */
+  var TL={a0:0.2,a1:1.6,b0:2.1,b1:3.3,r0:3.4,r1:5.2,w0:5.3,w1:6.8,c0:7.2,c1:8.6,d0:9.6,d1:11.2,e0:11.0,e1:12.6};
+  var LAPS=12, laps=[TL.c1];
+  (function(){var t=TL.c1;for(var k=0;k<80;k++){t+=Math.max(0.4,0.85-0.07*k);laps.push(t);}})();
+  var OP={t:0,hold:null,vis:false,raf:0,last:0,going:true,g:null,still:laps[LAPS]+0.02,T:laps[LAPS]+2.0};
+
+  function build(){
+    var W=Math.round(el.clientWidth); if(!W) return;
+    var mode=W>=900?'w':W>=600?'m':'t', wide=mode==='w', tight=mode==='t';
+    var s=wide?1:mode==='m'?0.84:0.62, sd=wide?1:mode==='m'?0.84:0.56;
+    var H=wide?292:mode==='m'?296:290, F=wide?232:mode==='m'?232:230;
+    var bw=wide?270:mode==='m'?Math.round(Math.max(190,W*0.27)):Math.max(108,Math.min(140,Math.round(W*0.31)));
+    var bc=Math.round(W/2), bx0=bc-bw/2, bx1=bc+bw/2, roof=tight?40:44, lift=9;
+    var M={N:24,r:46*s,q:0.63,d:14*s,ax:1,ay:1,dl:0.05,br:tight?2.6:3.2,tick:tight?1.1:1.4};
+    var A={N:12,r:38*sd,q:0.52,d:15*sd,ax:1,ay:1}, B={N:18,r:31*sd,q:0.6,d:11*sd,ax:1.45,ay:1};
+    [M,A,B].forEach(function(o){o.w=o.r*o.ax*CPH+o.d/2*SPH;o.cy=F-lift-o.r*o.ay;o.top=o.cy-o.r*o.ay;});
+    var cy=M.cy, top=M.top, gate=top-16;
+    M.floor=F-cy;
+    var xa=bx0*0.73, xb=bx0*0.27, xr=wide?bx1+(W-bx1)*0.27:bx1+(W-bx1)/2;
+    var L1=tight?22:26, LH=tight?16:17, o='';
+    o+='<defs><radialGradient id="lt-op-glow"><stop offset="0" style="stop-color:var(--lt-ours-e);stop-opacity:.34"/><stop offset=".55" style="stop-color:var(--lt-ours-e);stop-opacity:.12"/><stop offset="1" style="stop-color:var(--lt-ours-e);stop-opacity:0"/></radialGradient></defs>';
+    /* the line, with a mark of its direction in each gap */
+    o+='<line class="op-floor" x1="8" y1="'+F+'" x2="'+(W-8)+'" y2="'+F+'"/>';
+    [[xa+M.w,bx0],[bx1,xr-M.w]].forEach(function(gp){if(gp[1]-gp[0]>=22){var cx=(gp[0]+gp[1])/2;o+='<path class="op-chev" d="M'+R(cx-2.5)+' '+(F-4.5)+'L'+R(cx+2)+' '+F+'L'+R(cx-2.5)+' '+(F+4.5)+'"/>';}});
+    /* the sandbox: a frame over the line, open at both sides where the line runs through; its name on the roof */
+    var sbw=tw('sandbox',600,false)+18, rr=12;
+    o+='<path class="op-box" d="M'+bx0+' '+F+'V'+(roof+rr)+'Q'+bx0+' '+roof+' '+(bx0+rr)+' '+roof+'H'+(bx1-rr)+'Q'+bx1+' '+roof+' '+bx1+' '+(roof+rr)+'V'+F+'Z"/>';
+    o+='<path class="op-wall" d="M'+bx0+' '+R(gate)+'V'+(roof+rr)+'Q'+bx0+' '+roof+' '+(bx0+rr)+' '+roof+'H'+R(bc-sbw/2)+'M'+R(bc+sbw/2)+' '+roof+'H'+(bx1-rr)+'Q'+bx1+' '+roof+' '+bx1+' '+(roof+rr)+'V'+R(gate)+
+      'M'+(bx0-5)+' '+R(gate)+'H'+(bx0+5)+'M'+(bx1-5)+' '+R(gate)+'H'+(bx1+5)+'"/>';
+    o+=tx(bc,roof+4.5,'sandbox','op-sb','middle');
+    /* the agent, a frontier language model: a small window that writes, with its name above it */
+    var agl=tw('a frontier language model',600)<=bw-24?['a frontier language model']:['a frontier','language model'];
+    var ay=roof+(tight?22:24), gw=wide?46:mode==='m'?42:36, gh=Math.round(gw*0.66), gy=ay+(agl.length-1)*LH+(tight?10:12), gb=gy+gh;
+    o+=lines(bc,ay,agl,['op-ag'],'middle',LH-1);
+    o+='<polygon class="op-bm r" points="'+R(bc-gw*0.26)+','+gb+' '+R(bc+gw*0.26)+','+gb+' '+R(bc+M.w*0.95)+','+R(cy)+' '+R(bc-M.w*0.95)+','+R(cy)+'" opacity="0"/>';
+    o+='<polygon class="op-bm w" points="'+R(bc-gw*0.26)+','+gb+' '+R(bc+gw*0.26)+','+gb+' '+R(bc+M.w*0.95)+','+R(cy)+' '+R(bc-M.w*0.95)+','+R(cy)+'" opacity="0"/>';
+    o+='<g transform="translate('+bc+' '+gy+')"><rect class="op-ab" x="'+R(-gw/2)+'" y="0" width="'+gw+'" height="'+gh+'" rx="'+R(gh*0.3)+'"/>'+
+      '<path class="op-al" d="M'+R(-gw/2+gw*0.17)+' '+R(gh*0.33)+'L'+R(-gw/2+gw*0.28)+' '+R(gh*0.5)+'L'+R(-gw/2+gw*0.17)+' '+R(gh*0.67)+'"/>'+
+      '<path class="op-al" d="M'+R(-gw/2+gw*0.4)+' '+R(gh*0.36)+'H'+R(gw/2-gw*0.17)+'M'+R(-gw/2+gw*0.4)+' '+R(gh*0.64)+'H'+R(-gw/2+gw*0.6)+'"/>'+
+      '<line class="op-car" x1="'+R(-gw/2+gw*0.69)+'" y1="'+R(gh*0.5)+'" x2="'+R(-gw/2+gw*0.69)+'" y2="'+R(gh*0.78)+'" opacity="0"/></g>';
+    /* the zones */
+    if(!tight){o+=tx(xb-B.w,30,'as trained','op-z');o+=tx(Math.min(xr-M.w,W-56-tw('manufactured',600,false)),30,'manufactured','op-z op-zr');}
+    /* loop after loop: one pip a loop, the trained depth after the fourth */
+    var pr=tight?2.6:3.1, pg=wide?13:tight?8:10, dl=tw('trained depth'), px0, py;
+    if(wide){px0=xr+M.w+34;py=cy;}
+    else{py=top-(tight?20:24);px0=xr-5.5*pg;var need=bx1+8+dl/2-3.5*pg;if(px0<need)px0=need;if(px0+11*pg+pr>W-8){pg=Math.max(5.5,(W-8-pr-(bx1+8+dl/2))/7.5);px0=bx1+8+dl/2-3.5*pg;}}
+    var pips='';for(var i=0;i<LAPS;i++)pips+='<circle class="op-pip" cx="'+R(px0+i*pg)+'" cy="'+R(py)+'" r="'+pr+'"/>';
+    var xdv=px0+3.5*pg;
+    o+='<g class="op-pips" opacity="0">'+pips+'<line class="op-div" x1="'+R(xdv)+'" y1="'+R(py-8)+'" x2="'+R(xdv)+'" y2="'+R(py+8)+'"/>'+tx(xdv,py-13,'trained depth','','middle')+'</g>';
+    /* the two outlines, other looped transformers and recurrent-depth language models, that may come onto the line */
+    var la=['other looped','transformers'], lb=['recurrent-depth','language models'];
+    var wa=Math.max(tw(la[0]),tw(la[1])), wb=Math.max(tw(lb[0]),tw(lb[1]));
+    o+='<g class="op-ringb" opacity="0">'+ringDash(B)+'</g><g class="op-ringa" opacity="0">'+ringDash(A)+'</g>';
+    o+=lines(clampX(xa,wa,W),F+L1,la,['op-dl'],'middle',LH,' class="op-la" opacity="0"');
+    if(tight){var lby=B.top-14-LH;o+='<g class="op-lb" opacity="0">'+lines(clampX(xb,wb,W),lby,lb,['op-dl'],'middle',LH-1)+
+      '<line class="op-ld" x1="'+R(xb)+'" y1="'+R(lby+LH+5)+'" x2="'+R(xb)+'" y2="'+R(B.top-3)+'"/></g>';}
+    else o+=lines(clampX(xb,wb,W),F+L1,lb,['op-dl'],'middle',LH,' class="op-lb" opacity="0"');
+    /* the ring that goes through: Ouro as trained, Altum when it leaves */
+    o+='<g class="op-ring" opacity="0">'+ringMain(M)+'</g>';
+    o+='<g class="op-scans" opacity="0"><line class="op-scan" x1="'+R(bc-M.w-6)+'" x2="'+R(bc+M.w+6)+'" y1="0" y2="0"/><line class="op-scan" x1="'+R(bc-M.w-6)+'" x2="'+R(bc+M.w+6)+'" y1="0" y2="0"/></g>';
+    var l1=['Ouro','trained at four loops'], l2=['Altum','an ordinary checkpoint'];
+    var w1=Math.max(tw(l1[0],600),tw(l1[1])), w2=Math.max(tw(l2[0],600),tw(l2[1]));
+    o+=lines(clampX(xa,w1,W),F+L1,l1,['op-n1','op-n2'],'middle',LH,' class="op-l1" opacity="0"');
+    o+=lines(clampX(xr,w2,W),F+L1,l2,['op-n1 ours','op-n2'],'middle',LH,' class="op-l2" opacity="0"');
+    /* what the agent does, under the sandbox */
+    var ph=['diagnoses the failure loop by loop','writes the fix into the weights'];
+    ph.forEach(function(p,i){var two=tw(p)>W-16, arr=two?(i?['writes the fix','into the weights']:['diagnoses the failure','loop by loop']):[p];
+      o+=lines(bc,F+L1,arr,['op-ph'],'middle',LH,' class="op-ph'+i+'" opacity="0"');});
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true" focusable="false">'+o+'</svg>';
+    function q(c){return el.querySelector(c);}
+    function qa(c){return [].slice.call(el.querySelectorAll(c));}
+    var pl=qa('.op-ring g[data-i]').map(function(gg){return {i:+gg.getAttribute('data-i'),q:[].slice.call(gg.querySelectorAll('.ours')),k:gg.querySelector('.op-tk')};});
+    OP.g={W:W,bc:bc,xa:xa,xb:xb,xr:xr,cy:cy,top:top,hgt:2*M.r,x0:-M.w-24,rm:M.r*(1+M.q)/2,zf:M.d/2+0.6,N:M.N,
+      ring:q('.op-ring'),pl:pl,tr:qa('.op-tr'),glow:q('.op-glow'),bead:q('.op-bead'),bo:qa('.op-bead .o'),ba:qa('.op-bead .a'),dt:q('.op-dt'),
+      bmr:q('.op-bm.r'),bmw:q('.op-bm.w'),car:q('.op-car'),scans:q('.op-scans'),scl:qa('.op-scan'),
+      pips:q('.op-pips'),pip:qa('.op-pip'),zr:q('.op-zr'),l1:q('.op-l1'),l2:q('.op-l2'),ph0:q('.op-ph0'),ph1:q('.op-ph1'),
+      ra:q('.op-ringa'),rb:q('.op-ringb'),la:q('.op-la'),lb:q('.op-lb'),A:A,B:B};
+    drawAt(OP.hold!=null?OP.hold:reduced?OP.still:OP.t);
+  }
+
+  function drawAt(t){
+    var g=OP.g; if(!g) return;
+    var T=OP.T, fo=1-sm(sg(t,T-0.9,T-0.15)), x;
+    if(t<TL.a1)x=lerp(g.x0,g.xa,eo(sg(t,TL.a0,TL.a1)));
+    else if(t<TL.b0)x=g.xa;
+    else if(t<TL.b1)x=lerp(g.xa,g.bc,sm(sg(t,TL.b0,TL.b1)));
+    else if(t<TL.c0)x=g.bc;
+    else x=lerp(g.bc,g.xr,sm(sg(t,TL.c0,TL.c1)));
+    g.ring.setAttribute('transform','translate('+R(x)+' '+R(g.cy)+')');
+    g.ring.setAttribute('opacity',f3(sm(sg(t,TL.a0,TL.a0+0.5))*fo));
+    /* the agent writes: plate by plate, round the loop, the gain ticks light and the plate takes the colour of the manufactured model */
+    var wl=(TL.w1-TL.w0-0.4)/g.N;
+    g.pl.forEach(function(p){var u=sm(sg(t,TL.w0+p.i*wl,TL.w0+p.i*wl+0.4));p.q.forEach(function(e){e.setAttribute('opacity',f3(u));});p.k.setAttribute('opacity',f3(u));});
+    g.glow.setAttribute('opacity',f3(sm(sg(t,TL.w1-0.3,TL.w1+0.4))));
+    /* the bead: one lap is one loop. As trained it circles slowly; manufactured, it runs loop after loop */
+    var ang, k=0, ob=sm(sg(t,TL.a0+0.3,TL.a0+0.8))*(1-sm(sg(t,TL.b0+0.1,TL.b0+0.5))), ab=sm(sg(t,TL.c1-0.3,TL.c1+0.1));
+    if(t<TL.c1-0.3)ang=PI/2-2*PI*Math.max(0,t-TL.a0)/2.4;
+    else if(t<TL.c1)ang=PI/2;
+    else{while(k<laps.length-2&&laps[k+1]<=t)k++;ang=PI/2-2*PI*(k+(t-laps[k])/(laps[k+1]-laps[k]));}
+    g.bead.setAttribute('transform','translate('+R(g.rm*Math.cos(ang)*CPH+g.zf*SPH)+' '+R(-g.rm*Math.sin(ang))+')');
+    g.bo.forEach(function(c){c.style.opacity=c.classList.contains('op-hl')?f3(0.3*ob):f3(ob);});
+    g.tr.forEach(function(c,j){var a2=ang+0.2*(j+1);c.setAttribute('cx',R(g.rm*Math.cos(a2)*CPH+g.zf*SPH));c.setAttribute('cy',R(-g.rm*Math.sin(a2)));c.setAttribute('opacity',f3(ab*(+c.getAttribute('data-a'))*(t>=TL.c1?1:0)));});
+    g.ba.forEach(function(c){c.style.opacity=c.classList.contains('op-hl')?f3(0.34*ab):f3(ab);});
+    var run=t>=TL.c1;
+    g.pip.forEach(function(p,i){p.classList.toggle('on',run&&k>=i+1);});
+    g.dt.classList.toggle('on',run&&k>=4);
+    g.pips.setAttribute('opacity',f3(sm(sg(t,TL.c1-0.5,TL.c1))*fo));
+    if(g.zr)g.zr.classList.toggle('on',t>=TL.c1-0.2&&fo>0.5);
+    /* the sandbox at work */
+    var pr0=sm(sg(t,TL.r0,TL.r0+0.25))*(1-sm(sg(t,TL.r1-0.1,TL.r1+0.15))), pw=sm(sg(t,TL.w0,TL.w0+0.25))*(1-sm(sg(t,TL.w1+0.1,TL.w1+0.35)));
+    g.ph0.setAttribute('opacity',f3(pr0));g.ph1.setAttribute('opacity',f3(pw));
+    g.bmr.setAttribute('opacity',f3(0.85*pr0));g.bmw.setAttribute('opacity',f3(0.8*pw));
+    g.car.setAttribute('opacity',(t>=TL.r0&&t<TL.w1+0.2&&Math.floor((t-TL.r0)*3.2)%2===0)?'1':'0');
+    if(t>=TL.r0&&t<TL.r1){var env=pr0;g.scans.setAttribute('opacity','1');
+      g.scl.forEach(function(l,i){var p=((t-TL.r0)/0.95+i*0.5)%1, y=g.top-5+p*(g.hgt+10);l.setAttribute('y1',R(y));l.setAttribute('y2',R(y));l.style.opacity=f3(env*Math.sin(PI*p));});}
+    else g.scans.setAttribute('opacity','0');
+    g.l1.setAttribute('opacity',f3(sm(sg(t,TL.a1-0.4,TL.a1+0.1))*(1-sm(sg(t,TL.b0,TL.b0+0.35)))));
+    g.l2.setAttribute('opacity',f3(sm(sg(t,TL.c1-0.3,TL.c1+0.3))*fo));
+    /* the two outlines come onto the line and wait at the sandbox, as a possibility */
+    var xA=lerp(-g.A.w-24,g.xa,eo(sg(t,TL.d0,TL.d1))), xB=lerp(-g.B.w-24,g.xb,eo(sg(t,TL.e0,TL.e1))), march=reduced?0:-t*5;
+    g.ra.setAttribute('transform','translate('+R(xA)+' '+R(g.A.cy)+')');g.ra.setAttribute('opacity',f3(sm(sg(t,TL.d0,TL.d0+0.6))*fo));
+    g.rb.setAttribute('transform','translate('+R(xB)+' '+R(g.B.cy)+')');g.rb.setAttribute('opacity',f3(sm(sg(t,TL.e0,TL.e0+0.6))*fo));
+    g.ra.style.strokeDashoffset=R(march);g.rb.style.strokeDashoffset=R(march);
+    g.la.setAttribute('opacity',f3(sm(sg(t,TL.d1-0.3,TL.d1+0.2))*fo));
+    g.lb.setAttribute('opacity',f3(sm(sg(t,TL.e1-0.3,TL.e1+0.2))*fo));
+  }
+
+  function frame(now){
+    OP.raf=0;
+    if(!OP.vis||!OP.going||OP.hold!=null||document.hidden){OP.last=0;return;}
+    if(OP.last)OP.t=(OP.t+Math.min(0.1,(now-OP.last)/1000))%OP.T;
+    OP.last=now;drawAt(OP.t);OP.raf=requestAnimationFrame(frame);
+  }
+  function kick(){if(!OP.raf&&OP.vis&&OP.going&&OP.hold==null&&!document.hidden){OP.last=0;OP.raf=requestAnimationFrame(frame);}}
+  function stop(){if(OP.raf){cancelAnimationFrame(OP.raf);OP.raf=0;}OP.last=0;}
+  function mark(){btn.innerHTML=OP.going?ICON.pause:ICON.go;btn.setAttribute('aria-label',OP.going?'Pause the illustration':'Resume the illustration');}
+  window.__ltOpensSeek=function(t){if(t==null){OP.hold=null;kick();return;}OP.hold=t;stop();drawAt(t);};   /* for a still at time t */
+
+  try{build();}catch(e){if(window.console)console.error('opens',e);}
+  if(reduced){if(btn)btn.style.display='none';}
+  else{
+    if(btn){mark();btn.addEventListener('click',function(){OP.going=!OP.going;mark();if(OP.going)kick();else stop();});}
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v===OP.vis)return;OP.vis=v;if(v)kick();else stop();},{threshold:0.05}).observe(box);
+    document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else kick();});
+  }
+  var lastW=window.innerWidth, rt=0;
+  window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-lastW)<24)return;clearTimeout(rt);rt=setTimeout(function(){lastW=window.innerWidth;try{build();}catch(e){if(window.console)console.error('opens',e);}},180);});
+  function rebuild(){try{build();}catch(e){if(window.console)console.error('opens',e);}}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rebuild);
+  if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',rebuild);
+})();
+</script>

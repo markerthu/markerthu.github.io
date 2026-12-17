@@ -1,0 +1,336 @@
+<style>
+/* Findings 01, 02 and 04: the charts drawn by the script below, from the data block (#lt-data). Role colours only;
+   type sizes are the shared tokens (the SVG text inherits them through .ch text, .sm, .mid, .big). */
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) svg{overflow:visible}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) text.lf-ta{fill:var(--lt-ours-t)}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) text.lf-to{fill:var(--lt-orig-t)}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) text.lf-tg{fill:var(--lt-gain-t)}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) text.lf-w6{font-weight:600}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) text.lf-num{font-size:var(--t-h2);font-weight:700;letter-spacing:-.01em}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) tspan.lf-sup{font-size:var(--t-fine);font-weight:600}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-deep{fill:var(--hair);fill-opacity:.26}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-train{stroke:var(--faint);stroke-width:1.2;stroke-dasharray:2 3}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-band-o{fill:var(--lt-orig);fill-opacity:.72}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-band-a{fill:var(--lt-ours);fill-opacity:.6}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-lo{fill:none;stroke:var(--lt-orig-e);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-la{fill:none;stroke:var(--lt-ours-e);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-lg{fill:none;stroke:var(--lt-gain-e);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-po{fill:var(--lt-orig-e);stroke:var(--card);stroke-width:1.5}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-pa{fill:var(--lt-ours-e);stroke:var(--card);stroke-width:1.5}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-pg{fill:var(--card);stroke:var(--lt-gain-e);stroke-width:1.7}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-best{fill:none;stroke:var(--lt-orig-e);stroke-width:1.5;stroke-dasharray:4 4}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-halo{fill:var(--lt-ours);fill-opacity:.75}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-gap{fill:none;stroke:var(--lt-ours-e);stroke-width:2;stroke-linecap:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-lift{fill:var(--lt-ours);stroke:var(--lt-ours-e);stroke-width:1.2}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-side{stroke:var(--lt-ours-e);stroke-width:2;stroke-linecap:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-mk{fill:none;stroke:#fff;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-ci{stroke:var(--lt-ours-e);stroke-width:1.5;stroke-linecap:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-prop{fill:none;stroke:var(--lt-ours-t);stroke-width:1.6;stroke-linecap:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-fit{fill:none;stroke:var(--lt-ours-t);stroke-width:1.6;stroke-dasharray:7 5}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-pill{fill:var(--lt-ours);stroke:var(--lt-ours-e);stroke-width:1.2}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-pill.no{fill:var(--card);stroke:var(--faint);stroke-dasharray:3 3}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-chk{fill:none;stroke:var(--lt-ours-t);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-so{fill:none;stroke:var(--lt-orig-e);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-sa{fill:none;stroke:var(--lt-ours-e);stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-fb{fill:var(--lt-ours-l)}
+body.dark-mode :is(#ch-frontier) .lf-fb{fill:var(--lt-ours);fill-opacity:.6}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-qo{fill:var(--lt-orig);stroke:var(--lt-orig-e);stroke-width:1.2}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-qa{fill:var(--lt-ours);stroke:var(--lt-ours-e);stroke-width:1.2}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-co{fill:var(--lt-orig-e)}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-ca{fill:var(--lt-ours-e)}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-arr{fill:none;stroke:var(--lt-ours-e);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:is(#ch-limit,#ch-law,#ch-sig,#ch-frontier) .lf-track{fill:var(--band)}
+</style>
+<script>
+(function(){
+  /* Findings 01, 02 and 04 of the looped-transformers page. Every value comes from the data block; each chart is drawn at
+     the width of its box, so its text keeps the page's type sizes, and plays once when the page marks it in view (.in). */
+  var src=document.getElementById('lt-data'); if(!src) return;
+  var D=JSON.parse(src.textContent), body=document.body;
+  var hasIO='IntersectionObserver' in window, reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(reduced||!hasIO)body.classList.add('no-anim');
+  var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+  function R(v){return Math.round(v*10)/10;}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function D_(v){return ' style="--d:'+v.toFixed(2)+'s"';}
+  function tx(x,y,s,cls,anc,extra){return '<text x="'+R(x)+'" y="'+R(y)+'"'+(cls?' class="'+cls+'"':'')+(anc&&anc!=='start'?' text-anchor="'+anc+'"':'')+(extra||'')+'>'+s+'</text>';}
+  function rect(x,y,w,h,r,cls,extra){return '<rect'+(cls?' class="'+cls+'"':'')+' x="'+R(x)+'" y="'+R(y)+'" width="'+R(Math.max(0,w))+'" height="'+R(Math.max(0,h))+'" rx="'+R(Math.max(0,r||0))+'"'+(extra||'')+'/>';}
+  function line(x1,y1,x2,y2,cls,extra){return '<line class="'+cls+'" x1="'+R(x1)+'" y1="'+R(y1)+'" x2="'+R(x2)+'" y2="'+R(y2)+'"'+(extra||'')+'/>';}
+  function circ(x,y,r,cls,extra){return '<circle class="'+cls+'" cx="'+R(x)+'" cy="'+R(y)+'" r="'+r+'"'+(extra||'')+'/>';}
+  function path(d,cls,extra){return '<path class="'+cls+'" d="'+d+'"'+(extra||'')+'/>';}
+  function svg(W,H,inner,defs){W=Math.round(W);H=Math.ceil(H);return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true" focusable="false">'+(defs?'<defs>'+defs+'</defs>':'')+inner+'</svg>';}
+  function setLens(root){$$('.draw',root).forEach(function(p){try{p.style.setProperty('--len',Math.ceil(p.getTotalLength())+2);}catch(e){}});}
+  var mctx=document.createElement('canvas').getContext('2d');
+  function tok(name){var s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;font-size:var('+name+')';body.appendChild(s);var v=parseFloat(getComputedStyle(s).fontSize);s.remove();return v;}
+  var FS={};
+  function sizes(){FS={label:tok('--t-label'),fine:tok('--t-fine'),card:tok('--t-card'),h2:tok('--t-h2')};}
+  function tw(s,size,weight){mctx.font=(weight||400)+' '+size+'px '+getComputedStyle(body).fontFamily;return mctx.measureText(String(s).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')).width;}
+  function wrap(s,maxW,size,weight){var out=[],cur='';String(s).split(' ').forEach(function(w){var t=cur?cur+' '+w:w;if(cur&&tw(t,size,weight)>maxW){out.push(cur);cur=w;}else cur=t;});if(cur)out.push(cur);return out;}
+  var WORD=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen'];
+  function f1(v){return Number(v).toFixed(1);}
+  function sgn(v){return (v<0?'−':'+')+Math.abs(v).toFixed(1);}
+  var TS=D.T.map(Number), TR=Number(D.trained), NT=TS.length;
+  function lg(v){return Math.log(v)/Math.LN2;}
+  /* the loop count on a log2 axis, the same in every chart: a little room before the first and after the last count */
+  function Xmap(x0,x1){var a=lg(TS[0])-0.075, b=lg(TS[NT-1])+0.075;return function(t){return x0+(lg(t)-a)/(b-a)*(x1-x0);};}
+  function pathOf(ts,xf,yf){return ts.map(function(t,i){return (i?'L':'M')+R(xf(t))+' '+R(yf(t));}).join('');}
+  function has(o,t){return o&&o[String(t)]!=null;}
+  /* a dashed line that draws itself: a solid copy of it in a mask is drawn, and the dashes show where it has passed */
+  function dashDraw(defs,id,d,cls,delay){defs.s+='<mask id="'+id+'" maskUnits="userSpaceOnUse">'+path(d,'lf-mk draw',D_(delay))+'</mask>';return path(d,cls,' mask="url(#'+id+')"');}
+
+  /* the key: short swatches drawn as the marks they stand for, laid out on as many lines as the width needs */
+  function sw(k,x,y){
+    var m=y-4;
+    if(k==='a')return line(x,m,x+24,m,'lf-la')+circ(x+12,m,4,'lf-pa');
+    if(k==='o')return line(x,m,x+24,m,'lf-lo')+circ(x+12,m,4,'lf-po');
+    if(k==='g')return line(x,m,x+24,m,'lf-lg')+circ(x+12,m,3.4,'lf-pg');
+    if(k==='sa')return line(x,m,x+24,m,'lf-sa');
+    if(k==='so')return line(x,m,x+24,m,'lf-so');
+    if(k==='q')return circ(x+6,m,4,'lf-qo')+circ(x+18,m,4,'lf-qa');
+    if(k==='fit')return line(x,m,x+24,m,'lf-fit');
+    if(k==='ci')return line(x+12,m-7,x+12,m+7,'lf-ci')+line(x+8.5,m-7,x+15.5,m-7,'lf-ci')+line(x+8.5,m+7,x+15.5,m+7,'lf-ci')+circ(x+12,m,4.5,'lf-pa');
+    return '';
+  }
+  function key(items,x0,y,maxW,size,anchorEnd){
+    var gap=18, rows=[[]], ws=[], cur=0;
+    items.forEach(function(it){var w=30+tw(it[1],size,400);
+      if(rows[rows.length-1].length&&cur+gap+w>maxW){rows.push([]);cur=0;}
+      cur+=(rows[rows.length-1].length?gap:0)+w;rows[rows.length-1].push([it,w]);});
+    var o='', lh=Math.round(size*1.65);
+    rows.forEach(function(r,j){var tot=r.reduce(function(a,p,i){return a+p[1]+(i?gap:0);},0), x=anchorEnd?x0-tot:x0;
+      r.forEach(function(p){o+=sw(p[0][0],x,y+j*lh)+tx(x+30,y+j*lh,esc(p[0][1]),'sm');x+=p[1]+gap;});});
+    return {s:'<g class="fade"'+D_(0.05)+'>'+o+'</g>',rows:rows.length,lh:lh,w:Math.max.apply(null,rows.map(function(r){return r.reduce(function(a,p,i){return a+p[1]+(i?gap:0);},0);}))};
+  }
+  /* "proportional to T to the power a": the sign is drawn, the T and the power are text */
+  function propT(x,y,size,alpha,cls,supCls,delay){
+    var u=size*0.62/12, v=size*0.2/4.4, my=y-size*0.33, P=function(a,b){return R(x+a*u)+' '+R(my+b*v);};
+    var d='M'+P(12,-4.4)+'C'+P(8.5,-4.4)+' '+P(7.5,4.4)+' '+P(3.5,4.4)+'C'+P(1.5,4.4)+' '+P(0,2.4)+' '+P(0,0)+'C'+P(0,-2.4)+' '+P(1.5,-4.4)+' '+P(3.5,-4.4)+'C'+P(7.5,-4.4)+' '+P(8.5,4.4)+' '+P(12,4.4);
+    var tx0=x+size*0.62+size*0.28;
+    return '<g class="fade"'+D_(delay)+'>'+path(d,'lf-prop')+tx(tx0,y,'T<tspan class="lf-sup" dy="'+R(-size*0.42)+'">'+alpha+'</tspan>',cls)+'</g>';
+  }
+  function keyWidth(items,size){return items.reduce(function(a,it,i){return a+30+tw(it[1],size,400)+(i?18:0);},0);}
+  function lines(arr,x,y,lh,cls,anc,delay){return arr.map(function(s,i){return tx(x,y+i*lh,esc(s),cls,anc,delay!=null?D_(delay):'');}).join('');}
+
+  /* ---------- Finding 01: accuracy against the loop count; one loop past the trained depth, above the original's best ---------- */
+  function limit(el){
+    var W=Math.round(el.clientWidth), small=W<640, o='', defs={s:''}, fl=FS.label, ff=FS.fine, fsTick=small?ff:fl;
+    var A=D.acc, B=D.band, T=TS;
+    var tb=T.reduce(function(b,t){return A.orig[t]>A.orig[b]?t:b;},T[0]);
+    var ta=T.filter(function(t){return t>TR;})[0];
+    var Lm=D.limit['altum'+ta+'_vs_orig'+tb];
+    var side=small?0:Math.round(Math.max(172,Math.min(244,W*0.225)));
+    var pl=Math.ceil(tw('80%',fsTick,400))+12, pr=W-side-(small?12:40);
+    var X=Xmap(pl,pr), y=0, ph=small?244:(W>=900?330:290);
+    var dGap=3.55, dPt=3.85, dNum=4.0;
+    var deltaTxt=sgn(Lm.diff)+' points · '+Lm.p;
+    if(small){
+      var n1=f1(A.altum[ta]), w1=tw(n1,FS.h2,700);
+      o+=tx(0,FS.h2,n1,'lf-num lf-ta fade','start',D_(dNum));
+      o+=tx(w1+10,FS.h2-1,esc('Altum at '+WORD[ta]+' loops'),'sm lf-ta lf-w6 fade','start',D_(dNum+0.05));
+      var n2=f1(A.orig[tb]), w2=tw(n2,FS.card,600), l2=wrap('the original model at '+WORD[tb]+' loops, its best',W-w2-12,ff,400);
+      y=FS.h2+FS.card+12;
+      o+=tx(0,y,n2,'big lf-to fade','start',D_(dNum+0.15));
+      o+=lines(l2,w2+10,y-1,ff+4,'sm fade','start',dNum+0.2);
+      y+=Math.max(0,l2.length-1)*(ff+4)+ff+12;
+      o+=tx(0,y,esc(deltaTxt),'sm lf-ta lf-w6 fade','start',D_(dNum+0.3));
+      y+=Math.round(fl*2.4);
+    }
+    /* title and key */
+    var title='Accuracy, mean of GSM8K and MATH-500', items=[['a','Altum'],['o','original model'],['g','gain scaling ×1.05']];
+    o+=tx(0,y+fl,esc(title),'t-ink mid');
+    var kw=keyWidth(items,ff), ky;
+    if(!small&&tw(title,fl,600)+32+kw<=pr){var k=key(items,pr,y+fl,kw+1,ff,true);o+=k.s;y+=fl+6;}
+    else{var k2=key(items,0,y+fl+22,small?W:pr,ff,false);o+=k2.s;y+=fl+22+(k2.rows-1)*k2.lh+6;}
+    /* the stretch beyond the trained depth, and the trained depth itself */
+    var next=T.filter(function(t){return t>TR;})[0], xd=X(Math.sqrt(TR*next)), hy=y+28, top=hy+16, bot=top+ph;
+    var Y=function(v){return bot-v/80*ph;};
+    o+=rect(xd,hy-16,pr-xd+8,bot-hy+16,0,'lf-deep fade',D_(0.05));
+    o+=tx(xd+10,hy,'beyond the trained depth','sm fade','start',D_(0.1));
+    o+=line(X(TR),hy-16,X(TR),bot,'lf-train fade',D_(0.1));
+    if(!small)o+=tx(X(TR)-7,hy,'trained depth','sm fade','end',D_(0.1));
+    [0,20,40,60,80].forEach(function(v){o+=line(pl,Y(v),pr+8,Y(v),v?'grid':'ax');o+=tx(pl-9,Y(v)+4.5,v+'%',small?'sm':'','end');});
+    T.forEach(function(t){o+=tx(X(t),bot+21,String(t),(t===TR?'t-ink mid':'')+(small?' sm':''),'middle');});
+    var by=bot+(small?38:42);
+    if(small)o+=tx(X(TR),by,'trained depth','sm','middle');
+    o+=tx(pr+8,by,'loop count','sm','end');
+    var H=by+6;
+    /* bands, then the lines in order: the original model, its best, gain scaling, Altum, the gap; the point that matters last */
+    var band=function(m){return pathOf(T,X,function(t){return Y(B[m][t][1]);})+pathOf(T.slice().reverse(),X,function(t){return Y(B[m][t][0]);}).replace('M','L')+'Z';};
+    o+=path(band('orig'),'lf-band-o fade',D_(0.4));
+    o+=path(band('altum'),'lf-band-a fade',D_(2.2));
+    o+=path(pathOf(T,X,function(t){return Y(A.orig[t]);}),'lf-lo draw',D_(0.15));
+    var yb=Y(A.orig[tb]);
+    o+=dashDraw(defs,'lf-m-best','M'+R(X(T[0]))+' '+R(yb)+'H'+R(pr+8),'lf-best',1.2);
+    var bl=small?wrap('original model, best loop count',pr+8-X(T[NT-3])-4,ff,500):['original model, best loop count'];
+    o+=lines(bl,pr+8,yb-7-(bl.length-1)*(ff+3),ff+3,'sm lf-to lf-w6 fade','end',1.6);
+    var Tg=T.filter(function(t){return has(A.g105,t);});
+    o+=dashDraw(defs,'lf-m-g',pathOf(Tg,X,function(t){return Y(A.g105[t]);}),'lf-lg',1.55);
+    o+=path(pathOf(T,X,function(t){return Y(A.altum[t]);}),'lf-la draw',D_(2.05));
+    var xa=X(ta), ya=Y(A.altum[ta]), r=small?4.6:5.4;
+    var gw=small?10:12;
+    o+=circ(xa,ya,small?11:14,'lf-halo pop',D_(dPt));
+    o+=rect(xa-gw/2,ya,gw,yb-ya,gw/2,'lf-lift growy',D_(dGap));
+    o+=line(xa-gw/2-4,yb,xa+gw/2+4,yb,'lf-gap fade',D_(dGap));
+    T.forEach(function(t,i){o+=circ(X(t),Y(A.orig[t]),small?3.6:4.4,'lf-po pop',D_(0.25+i*0.16));});
+    Tg.forEach(function(t,i){o+=circ(X(t),Y(A.g105[t]),small?3:3.6,'lf-pg pop',D_(1.65+i*0.16));});
+    T.forEach(function(t,i){if(t!==ta)o+=circ(X(t),Y(A.altum[t]),small?3.8:4.6,'lf-pa pop',D_(2.15+i*0.18));});
+    o+=circ(xa,ya,r+0.6,'lf-pa pop',D_(dPt+0.05));
+    /* beside the chart: the number that the finding is about */
+    if(!small){
+      var sx=W-side+20, sw_=side-20, sy=top+4, lh=ff+5;
+      var sy0=sy;
+      var hd=wrap('One loop past the trained depth',sw_,ff,600);
+      o+=lines(hd,sx,sy+ff,lh,'sm t-ink lf-w6 fade','start',dNum);sy+=ff+(hd.length-1)*lh+FS.h2+14;
+      o+=tx(sx,sy,f1(A.altum[ta]),'lf-num lf-ta fade','start',D_(dNum+0.05));sy+=ff+8;
+      o+=tx(sx,sy,esc('Altum at '+WORD[ta]+' loops'),'sm lf-ta lf-w6 fade','start',D_(dNum+0.1));sy+=FS.card+20;
+      o+=tx(sx,sy,f1(A.orig[tb]),'big lf-to fade','start',D_(dNum+0.2));sy+=ff+8;
+      var ol=wrap('the original model at '+WORD[tb]+' loops, its best loop count',sw_,ff,400);
+      o+=lines(ol,sx,sy,lh,'sm fade','start',dNum+0.25);sy+=(ol.length-1)*lh+lh+14;
+      var dl=wrap(deltaTxt,sw_,ff,600);
+      o+=lines(dl,sx,sy,lh,'sm lf-ta lf-w6 fade','start',dNum+0.4);
+      o+=line(W-side,sy0-2,W-side,sy+(dl.length-1)*lh+6,'lf-side fade',D_(dNum-0.1));
+    }
+    el.innerHTML=svg(W,H,o,defs.s);
+  }
+
+  /* ---------- Finding 02: the relative gain on log-log axes, and where it is significant ---------- */
+  function lawGeom(W){
+    var small=W<640, G=small?0:(W>=900?226:Math.round(W*0.27));
+    var tickW=Math.ceil(tw('100%',small?FS.fine:FS.label,400));
+    var px0=small?tickW+10:G+tickW+14, px1=W-(small?20:34);
+    return {small:small,G:G,px0:px0,px1:px1,X:Xmap(px0,px1)};
+  }
+  function law(el){
+    var W=Math.round(el.clientWidth), g=lawGeom(W), small=g.small, X=g.X, o='', defs={s:''}, fl=FS.label, ff=FS.fine;
+    var Rl=D.rel, CI=D.rel_ci, LB=D.rel_label, F=D.fit, T=TS, y=0;
+    if(small){
+      var tl=wrap('Relative gain of Altum over the original model',W,fl,600);
+      o+=lines(tl,0,fl,fl+5,'t-ink mid','start',null);y=fl+(tl.length-1)*(fl+5);
+      o+=tx(0,y+ff+8,'both axes logarithmic','sm');y+=ff+20;
+    }
+    var lo=2, hi=200, ph=small?250:300, top=y+(small?12:8), bot=top+ph;
+    var L10=function(v){return Math.log(v)/Math.LN10;}, Y=function(v){return bot-(L10(v)-L10(lo))/(L10(hi)-L10(lo))*ph;};
+    [2,5,10,20,50,100].forEach(function(v){o+=line(g.px0,Y(v),g.px1,Y(v),v===lo?'ax':'grid');o+=tx(g.px0-9,Y(v)+4.5,v+'%',small?'sm':'','end');});
+    T.forEach(function(t){o+=tx(X(t),bot+21,String(t),(t===TR?'t-ink mid':'')+(small?' sm':''),'middle');});
+    o+=tx(g.px1,bot+(small?38:42),'loop count','sm','end');
+    var H=bot+(small?44:48);
+    if(!small){
+      var sy=top+fl, tt=wrap('Relative gain of Altum over the original model',g.G-24,fl,600);
+      o+=lines(tt,0,sy,fl+6,'t-ink mid','start',null);sy+=(tt.length-1)*(fl+6)+ff+10;
+      o+=tx(0,sy,'both axes logarithmic','sm');sy+=Math.round(ff*3);
+      var k1=wrap('Altum, with its 95% interval',g.G-60,ff,400);
+      o+='<g class="fade"'+D_(0.1)+'>'+sw('ci',0,sy)+lines(k1,32,sy,ff+4,'sm','start',null)+'</g>';sy+=(k1.length-1)*(ff+4)+Math.round(ff*2.3);
+      o+='<g class="fade"'+D_(2.4)+'>'+sw('fit',0,sy)+tx(32,sy,'power-law fit','sm')+'</g>';
+    }else{
+      var fy=Y(150);
+      var pt='power-law fit,', pw_=tw(pt,ff,400);
+      o+='<g class="fade"'+D_(2.4)+'>'+sw('fit',g.px0+6,fy)+tx(g.px0+36,fy,pt,'sm lf-ta')+'</g>'+propT(g.px0+36+pw_+6,fy,ff,Number(F.alpha).toFixed(2),'sm lf-ta','',2.4);
+    }
+    /* the points in order of the loop count, each with its interval and its label; the fit comes last */
+    var dt=small?0.26:0.3, placed=[];
+    T.forEach(function(t,i){var x=X(t), v=Rl[t], ci=CI[t], d=0.25+i*dt, cw=small?3.5:4.5, first=i===0, end=i===NT-1;
+      o+='<g class="fade"'+D_(d+0.08)+'>'+line(x,Y(ci[0]),x,Y(ci[1]),'lf-ci')+line(x-cw,Y(ci[0]),x+cw,Y(ci[0]),'lf-ci')+line(x-cw,Y(ci[1]),x+cw,Y(ci[1]),'lf-ci')+'</g>';
+      o+=circ(x,Y(v),small?4.4:5.4,'lf-pa pop',D_(d));
+      var lab='+'+LB[t]+(small?'':'%'), big=(first||end)&&!small, cls=(big?'big ':(small&&(first||end)?'mid ':'sm lf-w6 '))+'lf-ta fade';
+      var lw=tw(lab,big?FS.card:(small&&(first||end)?fl:ff),600), ly=Y(ci[1])-(big?9:7), lh_=big?FS.card:fl;
+      if(placed.some(function(b){return x-lw/2<b[1]+5&&x+lw/2>b[0]-5&&ly>b[2]-2&&ly-lh_<b[3]+2;}))ly=Y(ci[0])+lh_+4;
+      var lx=Math.max(x,g.px0-6+lw/2);
+      placed.push([lx-lw/2,lx+lw/2,ly-lh_,ly]);
+      o+=tx(lx,ly,lab,cls,'middle',D_(d+0.2));
+    });
+    var dFit=0.25+NT*dt+0.15;
+    o+=dashDraw(defs,'lf-m-fit',pathOf(T,X,function(t){return Y(F.line[t]);}),'lf-fit',dFit);
+    if(!small){
+      var t8=T[NT-3], t12=T[NT-2], lx=X(t8)+(X(t12)-X(t8))*0.4, lt=Math.exp(Math.log(t8)+(Math.log(t12)-Math.log(t8))*0.4);
+      var fv=Math.exp(Math.log(F.line[t8])+(Math.log(F.line[t12])-Math.log(F.line[t8]))*(Math.log(lt/t8)/Math.log(t12/t8)));
+      o+=propT(lx,Y(fv)+FS.card+10,FS.card,Number(F.alpha).toFixed(2),'big lf-ta','',dFit+0.9);
+    }
+    el.innerHTML=svg(W,H,o,defs.s);
+  }
+  function sig(el){
+    var W=Math.round(el.clientWidth), g=lawGeom(W), small=g.small, X=g.X, o='', fl=FS.label, ff=FS.fine, T=TS, M=D.mark, V=D.vs_g105;
+    var gaps=T.slice(1).map(function(t,i){return X(t)-X(T[i]);}), mg=Math.min.apply(null,gaps), pw=Math.max(18,Math.min(58,mg-12)), ph=small?20:24;
+    var rows=[['above the original model',function(t){return M[t]==='‡'||M[t]==='†'?'y':'n';}],
+              ['above tuned gain scaling',function(t){return M[t]==='‡'?'y':(V[t]==null?'nr':'n');}]];
+    var y=0, notRunIn=tw('not run',ff,400)+12<=pw, extra=0;
+    o+=tx(0,fl,'Significantly more accurate','t-ink mid');y=fl+(small?14:20);
+    rows.forEach(function(rw,j){
+      var cy;
+      if(small){o+=tx(0,y+ff,esc(rw[0]),'sm t-ink');cy=y+ff+8+ph/2;}
+      else{cy=y+ph/2;var rl=wrap(rw[0],g.G-24,ff,400);o+=lines(rl,0,cy+4.5-(rl.length-1)*(ff+4)/2,ff+4,'sm t-ink','start',null);}
+      T.forEach(function(t,i){var s=rw[1](t), x=X(t), d=0.25+i*(small?0.26:0.3)+0.3+j*0.2, px=Math.min(x-pw/2,W-1-pw);
+        var gg=rect(px,cy-ph/2,pw,ph,ph/2,'lf-pill'+(s==='y'?'':' no'));
+        if(s==='y'){var cx=px+pw/2, k=small?3.6:4.4;gg+='<path class="lf-chk" d="M'+R(cx-k)+' '+R(cy+0.2)+'L'+R(cx-k*0.3)+' '+R(cy+k*0.75)+'L'+R(cx+k*1.05)+' '+R(cy-k*0.8)+'"/>';}
+        else if(s==='nr'&&notRunIn)gg+=tx(px+pw/2,cy+4.5,'not run','sm','middle');
+        o+='<g class="pop"'+D_(d)+'>'+gg+'</g>';
+        if(s==='nr'&&!notRunIn){var nw=tw('not run',ff,400);o+=tx(Math.min(px+pw/2,W-nw/2),small?cy-ph/2-ff+4:cy+ph/2+ff+6,'not run','sm fade','middle',D_(d));if(!small)extra=ff+4;}
+      });
+      y=cy+ph/2+(small?14:16);
+    });
+    el.innerHTML=svg(W,y-(small?6:8)+extra,o);
+  }
+
+  /* ---------- Finding 04: accuracy against computation per token, and the best accuracy reachable with at most that much ---------- */
+  function frontier(el){
+    var W=Math.round(el.clientWidth), small=W<640, o='', fl=FS.label, ff=FS.fine, fsTick=small?ff:fl, A=D.acc, T=TS;
+    var pl=Math.ceil(tw('80%',fsTick,400))+12, pr=W-(small?12:24), X=Xmap(pl,pr), y=0;
+    var title='Accuracy, mean of GSM8K and MATH-500', items=[['sa','Altum'],['so','original model'],['q','accuracy at each loop count']];
+    o+=tx(0,y+fl,esc(title),'t-ink mid');
+    var kw=keyWidth(items,ff);
+    if(!small&&tw(title,fl,600)+32+kw<=pr){o+=key(items,pr,y+fl,kw+1,ff,true).s;y+=fl;}
+    else{var k=key(items,0,y+fl+22,small?W:pr,ff,false);o+=k.s;y+=fl+22+(k.rows-1)*k.lh;}
+    var sub=wrap('Bold lines: the best accuracy reachable with at most that computation per token.',small?W:pr,ff,400);
+    o+=lines(sub,0,y+ff+12,ff+4,'sm','start',null);y+=ff+12+(sub.length-1)*(ff+4);
+    var ph=small?236:(W>=900?300:270), top=y+28, bot=top+ph, Y=function(v){return bot-v/80*ph;};
+    [0,20,40,60,80].forEach(function(v){o+=line(pl,Y(v),pr,Y(v),v?'grid':'ax');o+=tx(pl-9,Y(v)+4.5,v+'%',small?'sm':'','end');});
+    /* running best over the loop counts from the first one reported, for each model */
+    function best(m){var b=-1;return T.map(function(t){b=Math.max(b,A[m][t]);return b;});}
+    var bo=best('orig'), ba=best('altum');
+    function step(b){var d='M'+R(X(T[0]))+' '+R(Y(b[0]));for(var i=1;i<NT;i++)d+='H'+R(X(T[i]))+'V'+R(Y(b[i]));return d;}
+    function stepPts(b){var p=[[X(T[0]),Y(b[0])]];for(var i=1;i<NT;i++){p.push([X(T[i]),Y(b[i-1])]);p.push([X(T[i]),Y(b[i])]);}return p;}
+    var pa=stepPts(ba), po=stepPts(bo).reverse();
+    var area='M'+pa.map(function(p){return R(p[0])+' '+R(p[1]);}).join('L')+'L'+po.map(function(p){return R(p[0])+' '+R(p[1]);}).join('L')+'Z';
+    o+=path(area,'lf-fb fade',D_(3.0));
+    T.forEach(function(t,i){o+=circ(X(t),Y(A.orig[t]),small?3.4:4.2,'lf-qo pop',D_(0.2+i*0.12));o+=circ(X(t),Y(A.altum[t]),small?3.4:4.2,'lf-qa pop',D_(0.26+i*0.12));});
+    o+=path(step(bo),'lf-so draw',D_(1.15));
+    o+=path(step(ba),'lf-sa draw',D_(1.7));
+    T.forEach(function(t,i){
+      if(i===0||bo[i]>bo[i-1])o+=circ(X(t),Y(bo[i]),small?4.2:5,'lf-po pop',D_(2.85));
+      if(i===0||ba[i]>ba[i-1])o+=circ(X(t),Y(ba[i]),small?4.4:5.4,'lf-pa pop',D_(2.95+i*0.05));
+    });
+    /* the frontier moves up: an arrow in the band where it is widest, and its words above it */
+    var iw=NT-1, y0=Y(bo[iw]), y1=Y(ba[iw]), ah=4, ml='the frontier moves up', mw=tw(ml,ff,600), vw=tw(f1(ba[iw]),fl,600);
+    var xm=Math.max(X(T[2])+12+mw/2,Math.min((X(T[NT-3])+X(T[NT-2]))/2,pr-vw-16-mw/2));
+    o+='<g class="fade"'+D_(3.35)+'>'+path('M'+R(xm)+' '+R(y0-3)+'V'+R(y1+3)+'M'+R(xm-ah)+' '+R(y1+3+ah)+'L'+R(xm)+' '+R(y1+3)+'L'+R(xm+ah)+' '+R(y1+3+ah),'lf-arr')+
+      tx(xm,y1-12,ml,'sm lf-ta lf-w6','middle')+'</g>';
+    if(xm+mw/2+12<pr-vw){o+=tx(pr,y1-10,f1(ba[iw]),'lf-ta lf-w6 fade','end',D_(3.5));o+=tx(pr,y0+FS.label+5,f1(bo[iw]),'lf-to lf-w6 fade','end',D_(3.5));}
+    /* under the axis: the computation per token at each loop count, one tick per model, the same for both */
+    var cb=bot+16, hm=small?22:30, bw=small?3.6:5, tmax=T[NT-1];
+    o+=rect(pl,cb-6,pr-pl,hm+6,6,'lf-track');
+    T.forEach(function(t,i){var x=X(t), h=Math.max(3,hm*t/tmax), d=0.3+i*0.09;
+      o+=rect(x-bw-1,cb+hm-h,bw,h,1,'lf-co growy',D_(d))+rect(x+1,cb+hm-h,bw,h,1,'lf-ca growy',D_(d+0.04));});
+    T.forEach(function(t){o+=tx(X(t),cb+hm+19,String(t),small?'sm':'','middle');});
+    var ay=cb+hm+(small?38:42), at='computation per token (loops)', nt='each pair of ticks: the two models, the same computation per token';
+    var H;
+    if(!small&&tw(nt,ff,400)+tw(at,ff,400)+40<=pr-pl){o+=tx(pl,ay,esc(nt),'sm');o+=tx(pr,ay,esc(at),'sm t-ink','end');H=ay+6;}
+    else{o+=tx(pr,ay,esc(at),'sm t-ink','end');var nl=wrap(nt,W,ff,400);o+=lines(nl,0,ay+ff+8,ff+4,'sm','start',null);H=ay+ff+8+(nl.length-1)*(ff+4)+6;}
+    el.innerHTML=svg(W,H,o);
+  }
+
+  /* ---------- build at the width of each box; rebuild when the width or the fonts change ---------- */
+  var charts=[['#ch-limit',limit],['#ch-law',law],['#ch-sig',sig],['#ch-frontier',frontier]];
+  var built={}, sig_='';
+  /* the text widths the layout was made with: a font that arrives later rebuilds the charts only if these change */
+  function fontSig(){return [FS.label,FS.fine,FS.card,FS.h2].join(',')+':'+Math.round(tw('Accuracy, mean of GSM8K and MATH-500',FS.label,600)*10)+','+Math.round(tw('beyond the trained depth',FS.fine,400)*10);}
+  function build(force){sizes();sig_=fontSig();charts.forEach(function(c){var el=$(c[0]);if(!el||el.clientWidth<=0)return;var w=el.clientWidth;if(!force&&built[c[0]]===w)return;
+    try{c[1](el);setLens(el);built[c[0]]=w;}catch(err){if(window.console)console.error(c[0],err);}});}
+  build(true);
+  var rt=0;
+  window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build(false);},160);});
+  function onFonts(){sizes();if(fontSig()!==sig_)build(true);}
+  if(document.fonts){
+    if(document.fonts.ready)document.fonts.ready.then(onFonts);
+    if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',onFonts);
+  }
+})();
+</script>

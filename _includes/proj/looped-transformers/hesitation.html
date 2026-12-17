@@ -1,0 +1,182 @@
+<style>
+/* Finding 03: hesitation markers against the loop count, one small chart a benchmark; then where the edit is placed,
+   five versions of the model on one accuracy axis at six, eight and twelve loops */
+#hesitation .hz-lo{fill:none;stroke:var(--lt-orig-e);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#hesitation .hz-lg{fill:none;stroke:var(--lt-gain-e);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round}
+#hesitation .hz-la{fill:none;stroke:var(--lt-ours-e);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#hesitation .hz-po{fill:var(--lt-orig-e);stroke:var(--card);stroke-width:1.5}
+#hesitation .hz-pg{fill:var(--card);stroke:var(--lt-gain-e);stroke-width:1.7}
+#hesitation .hz-pa{fill:var(--lt-ours-e);stroke:var(--card);stroke-width:1.5}
+#hesitation .hz-gd{stroke:var(--lt-ours-e);stroke-width:1.4;stroke-dasharray:1.4 4;stroke-linecap:round}
+#hesitation .hz-bey{fill:var(--hair);fill-opacity:.26}
+#hesitation .hz-td{stroke:var(--faint);stroke-width:1.2;stroke-dasharray:2 3}
+#hesitation .hz-tick{stroke:var(--hair);stroke-width:1}
+#hesitation .ch .hz-to{fill:var(--lt-orig-t)}
+#hesitation .ch .hz-tg{fill:var(--lt-gain-t)}
+#hesitation .ch .hz-ta{fill:var(--lt-ours-t);font-weight:700}
+#hesitation .ch .hz-tn{fill:var(--body)}
+#hesitation .hz-band{fill:var(--ink);fill-opacity:.035}
+#hesitation .hz-hl{fill:var(--lt-ours-l)}
+#hesitation .hz-tr{stroke:var(--hair);stroke-width:1}
+#hesitation .hz-k0{fill:var(--lt-orig);stroke:var(--lt-orig-e);stroke-width:1.6}
+#hesitation .hz-k1{fill:var(--lt-gain);stroke:var(--lt-gain-e);stroke-width:1.6}
+#hesitation .hz-k2{fill:var(--card);stroke:var(--lt-ours-e);stroke-width:1.8}
+#hesitation .hz-k3{fill:var(--card);stroke:var(--lt-gain-e);stroke-width:1.8;stroke-dasharray:2.2 2}
+#hesitation .hz-k4{fill:var(--lt-ours-e);stroke:var(--card);stroke-width:1.4}
+#hesitation .hz-quote{margin-top:26px;max-width:34em;font-size:var(--t-card);line-height:1.45;font-weight:500;color:var(--ink);text-wrap:pretty}
+#hesitation .hz-quote::before{content:'\201C';color:var(--lt-ours-e);margin-right:.08em}
+#hesitation .hz-quote::after{content:'\201D';color:var(--lt-ours-e);margin-left:.04em}
+#hesitation .hz-parts-cap{margin-top:14px}
+</style>
+<div class="fig panel">
+  <div class="ch anim" id="ch-hes" role="img" aria-label="Hesitation markers, whole-word wait and hmm, per 1,000 generated tokens on held-out problems, at 3, 4, 5, 6, 8 and 12 loops; the model was trained at four. GSM8K: the original model 0.7, 0.3, 3.5, 2.5, 1.1 and 16.7; gain scaling times 1.1: 3.8, 4.2, not run at five, 5.5, 6.0 and 17.9; Altum 0.7, 0.7, 0.6, 0.8, 0.5 and 0.4. MATH-500: the original model 4.1, 3.6, 4.2, 5.4, 5.0 and 12.1; gain scaling times 1.1: 4.1, 4.1, not run at five, 5.3, 6.7 and 15.1; Altum 0.5, 0.5, 0.5, 0.6, 0.6 and 0.9. Altum stays under one marker per 1,000 tokens at every loop count shown."></div>
+</div>
+<p class="cap">Whole-word &ldquo;wait&rdquo; and &ldquo;hmm&rdquo; per 1,000 generated tokens on held-out problems. Gain scaling &times;1.1 is the round&rsquo;s starting point; Altum adds the readout edit on five hesitation tokens.</p>
+<h3 class="eyebrow sub">Where the edit is placed</h3>
+<div class="fig panel">
+  <div class="ch anim" id="ch-parts" role="img" aria-label="Accuracy, mean of GSM8K and MATH-500, at 6, 8 and 12 loops, for five versions of the model. The original model: 60.7, 48.5 and 19.2. Gain scaling times 1.1: 63.3, 53.4 and 20.9. The readout edit alone: 62.8, 50.4 and 23.1. Gain times 1.1 with five random tokens: 63.1, 51.6 and 21.0. Altum, gain scaling times 1.1 with the readout edit on five hesitation tokens: 68.4, 57.5 and 28.3, the highest at each loop count."></div>
+</div>
+<p class="cap hz-parts-cap">Altum is significantly above every other row at each loop count shown (p&nbsp;&lt;&nbsp;0.001).</p>
+<p class="hz-quote">The gain comes from where the agent placed the edit, not from scaling down any five output rows.</p>
+<script>
+(function(){
+  /* both charts are drawn from #lt-data at the width of their box and redrawn when it changes; their parts carry the
+     shared draw, pop and fade classes, so they draw themselves in order once the page script marks them in view */
+  var D=null, cv=null, fonts={};
+  function R(v){return Math.round(v*10)/10;}
+  function tx(x,y,s,cls,anchor,d){return '<text x="'+R(x)+'" y="'+R(y)+'"'+(cls?' class="'+cls+'"':'')+(anchor?' text-anchor="'+anchor+'"':'')+(d!=null?' style="--d:'+d+'s"':'')+'>'+s+'</text>';}
+  function ln(x1,y1,x2,y2,cls,d){return '<line x1="'+R(x1)+'" y1="'+R(y1)+'" x2="'+R(x2)+'" y2="'+R(y2)+'" class="'+cls+'"'+(d!=null?' style="--d:'+d+'s"':'')+'/>';}
+  function rc(x,y,w,h,r,cls,d){return '<rect x="'+R(x)+'" y="'+R(y)+'" width="'+R(Math.max(0,w))+'" height="'+R(Math.max(0,h))+'" rx="'+r+'" class="'+cls+'"'+(d!=null?' style="--d:'+d+'s"':'')+'/>';}
+  function dot(x,y,r,cls,d){return '<circle cx="'+R(x)+'" cy="'+R(y)+'" r="'+r+'" class="'+cls+'" style="--d:'+d+'s"/>';}
+  function path(pts){return pts.map(function(p,i){return (i?'L':'M')+R(p[0])+' '+R(p[1]);}).join('');}
+  /* text width: the font of an SVG text of that class inside the chart, measured on a canvas */
+  function fontOf(el,cls){
+    var key=cls||'-'; if(fonts[key]) return fonts[key];
+    el.insertAdjacentHTML('beforeend','<svg class="hz-probe" width="0" height="0" aria-hidden="true"><text class="'+(cls||'')+'">0</text></svg>');
+    var pr=el.querySelector('.hz-probe'), cs=getComputedStyle(pr.querySelector('text'));
+    fonts[key]=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily; pr.parentNode.removeChild(pr); return fonts[key];
+  }
+  function tw(el,s,cls){if(!cv)cv=document.createElement('canvas').getContext('2d');cv.font=fontOf(el,cls);return cv.measureText(s.replace(/&times;/g,'×')).width;}
+  function svg(W,H,inner){return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true">'+inner+'</svg>';}
+  function setLens(el){[].slice.call(el.querySelectorAll('.draw')).forEach(function(p){p.style.setProperty('--len',Math.ceil(p.getTotalLength())+2);});}
+  function hit(box,segs,pts){
+    var i,j,s,n,x,y;
+    for(i=0;i<segs.length;i++){s=segs[i];n=Math.max(2,Math.ceil(Math.hypot(s[2]-s[0],s[3]-s[1])/3));
+      for(j=0;j<=n;j++){x=s[0]+(s[2]-s[0])*j/n;y=s[1]+(s[3]-s[1])*j/n;if(x>box[0]-3&&x<box[2]+3&&y>box[1]-3&&y<box[3]+3)return true;}}
+    for(i=0;i<pts.length;i++){if(pts[i][0]+6>box[0]&&pts[i][0]-6<box[2]&&pts[i][1]+6>box[1]&&pts[i][1]-6<box[3])return true;}
+    return false;
+  }
+
+  /* hesitation markers per 1,000 generated tokens, T = 3 to 12 (Tab. 10), one chart a benchmark on one scale; the scale
+     runs a little past 20 so the two depth labels sit above every line */
+  function hes(){
+    var el=document.getElementById('ch-hes'); if(!el||!D) return; var W=Math.round(el.clientWidth); if(!W) return; el._w=W;
+    var Ts=[3,4,5,6,8,12], small=W<620, gap=48, pw=small?W:Math.floor((W-gap)/2), ML=32, MR=small?40:46, ph=small?172:200, hdr=34, foot=50, VMAX=23.5;
+    var L0=Math.log2(3)-0.17, L1=Math.log2(12)+0.17, SER=[['orig','o','original model'],['g11','g','gain scaling &times;1.1'],['altum','a','Altum']];
+    var o='', lx=0, ly=14, row=0, items=SER.map(function(s){return [s[1],s[2]];}).concat([['u','one per 1,000 tokens']]);
+    /* key */
+    items.forEach(function(it){
+      var w=30+tw(el,it[1],'sm');
+      if(lx>0&&lx+w>W){lx=0;ly+=22;row++;}
+      var gy=ly-4.5, g='';
+      if(it[0]==='o') g=ln(lx,gy,lx+22,gy,'hz-lo')+'<circle cx="'+(lx+11)+'" cy="'+gy+'" r="3.4" class="hz-po"/>';
+      if(it[0]==='g') g=ln(lx,gy,lx+22,gy,'hz-lg')+'<circle cx="'+(lx+11)+'" cy="'+gy+'" r="3.4" class="hz-pg"/>';
+      if(it[0]==='a') g=ln(lx,gy,lx+22,gy,'hz-la')+'<circle cx="'+(lx+11)+'" cy="'+gy+'" r="3.8" class="hz-pa"/>';
+      if(it[0]==='u') g=ln(lx,gy,lx+22,gy,'hz-gd');
+      o+='<g class="fade" style="--d:0s">'+g+tx(lx+30,ly,it[1],'sm'+(it[0]==='a'?' hz-ta':''))+'</g>';
+      lx+=w+22;
+    });
+    var top=ly+22, ph0=hdr+ph+foot, H=top+(small?2*ph0+18:ph0);
+    [['gsm8k','GSM8K'],['math500','MATH-500']].forEach(function(bk,pi){
+      var ox=small?0:pi*(pw+gap), oy=small?top+pi*(ph0+18):top, x0=ox+ML, x1=ox+pw-MR, y0=oy+hdr, y1=y0+ph;
+      function X(T){return x0+(Math.log2(T)-L0)/(L1-L0)*(x1-x0);}
+      function Y(v){return y1-v/VMAX*ph;}
+      var segs=[], pts=[], p='', unit='hesitation markers per 1,000 generated tokens', tw0=tw(el,bk[1],'mid');
+      if(ox+tw0+12+tw(el,unit,'sm')>ox+pw) unit='markers per 1,000 tokens';
+      p+=tx(ox,oy+14,bk[1],'t-ink mid')+tx(ox+tw0+10,oy+14,unit,'sm');
+      /* beyond the trained depth, shaded; the trained depth itself, dashed */
+      var xb=X(Math.sqrt(20));
+      p+=rc(xb,y0,x1-xb+6,ph,0,'hz-bey fade',0.05)+ln(X(4),y0,X(4),y1,'hz-td fade',0.05);
+      [5,10,15,20].forEach(function(v){p+=ln(x0-4,Y(v),x1+6,Y(v),'grid')+tx(x0-9,Y(v)+4.5,v,'sm','end');});
+      p+=ln(x0-4,Y(0),x1+6,Y(0),'ax')+tx(x0-9,Y(0)+4.5,'0','sm','end');
+      Ts.forEach(function(T){p+=ln(X(T),y1,X(T),y1+5,'hz-tick')+tx(X(T),y1+20,T,'sm'+(T===4?' t-ink mid':''),'middle');});
+      p+=tx((x0+x1)/2,y1+41,'loop count','sm','middle');
+      /* the three series: original, gain x1.1 (dashed, drawn through a mask so the dashes stay), Altum */
+      var ser={}, ends=[], lines='', dots='';
+      SER.forEach(function(s,si){
+        var v=D.hes[bk[0]][s[0]], P=[];
+        Ts.forEach(function(T){if(v[String(T)]!=null)P.push([X(T),Y(v[String(T)]),v[String(T)]]);});
+        ser[s[1]]=P; for(var i=1;i<P.length;i++)segs.push([P[i-1][0],P[i-1][1],P[i][0],P[i][1]]);
+        P.forEach(function(q){pts.push(q);});
+        var d=path(P), dl=[0.1,0.8,2.0][si];
+        if(s[1]==='g') lines+='<mask id="hzm-'+bk[0]+'" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><path d="'+d+'" class="draw" style="--d:'+dl+'s" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></mask><path d="'+d+'" class="hz-lg" mask="url(#hzm-'+bk[0]+')"/>';
+        else lines+='<path d="'+d+'" class="hz-l'+s[1]+' draw" style="--d:'+dl+'s"/>';
+        P.forEach(function(q,j){dots+=dot(q[0],q[1],s[1]==='a'?4:3.6,'hz-p'+s[1]+' pop',(s[1]==='a'?2.2:s[1]==='g'?0.95:0.25)+j*(s[1]==='a'?0.1:0.12));});
+        var last=P[P.length-1]; ends.push({y:last[1],v:last[2],k:s[1],d:[1.55,2.3,3.1][si]});
+      });
+      /* one per 1,000 tokens: the dotted guide, named in the key (the original model runs close to it on GSM8K) */
+      p+=ln(x0,Y(1),x1+6,Y(1),'hz-gd fade',1.8);
+      /* the two depth labels, only where they fit clear of the lines */
+      var bl='beyond the trained depth', bw=tw(el,bl,'sm'), tl='trained depth', tlw=tw(el,tl,'sm');
+      if(xb+8+bw<=x1+4&&!hit([xb+8,y0+3,xb+8+bw,y0+17],segs,pts)) p+=tx(xb+8,y0+14,bl,'sm fade',null,0.05);
+      if(X(4)-7-tlw>=ox&&!hit([X(4)-7-tlw,y0+3,X(4)-7,y0+17],segs,pts)) p+=tx(X(4)-7,y0+14,tl,'sm fade','end',0.05);
+      p+=lines+dots;
+      /* end values at twelve loops, kept apart */
+      ends.sort(function(a,b){return a.y-b.y;});
+      for(var e=1;e<ends.length;e++) if(ends[e].y-ends[e-1].y<15) ends[e].y=ends[e-1].y+15;
+      if(ends[ends.length-1].y>y1+4){var sh=ends[ends.length-1].y-(y1+4);ends.forEach(function(q){q.y-=sh;});}
+      ends.forEach(function(q){p+=tx(x1+12,q.y+4.5,q.v.toFixed(1),'mid hz-t'+q.k+(q.k==='a'?' pop':' fade'),null,q.d);});
+      o+=p;
+    });
+    el.innerHTML=svg(W,H,o); setLens(el);
+  }
+
+  /* where the edit is placed: five versions on one accuracy axis, a track a row, a dot a loop count (Tab. 2) */
+  function parts(){
+    var el=document.getElementById('ch-parts'); if(!el||!D) return; var W=Math.round(el.clientWidth); if(!W) return; el._w=W;
+    var P=D.parts, Ts=['12','8','6'], small=W<600, lo=14, hi=small?76:72, o='';
+    var lw=0; P.forEach(function(r){lw=Math.max(lw,tw(el,r.row,r.readout==='five hesitation tokens'&&r.gain?'mid':''));});
+    var x0=small?6:Math.ceil(lw)+30, x1=W-10, top=small?28:34, rh=small?54:40, n=P.length, yb=top+n*rh;
+    function X(v){return x0+(v-lo)/(hi-lo)*(x1-x0);}
+    function kind(r){return !r.gain&&r.readout==='none'?0:r.gain&&r.readout==='none'?1:!r.gain?2:r.readout==='five random tokens'?3:4;}
+    function yc(i){return top+i*rh+(small?34:rh/2);}
+    /* a faint column a loop count, from its lowest to its highest row, with room for the value beside the dot */
+    var bands=Ts.map(function(T){var vs=P.map(function(r){return r.v[T];});return [X(Math.min.apply(null,vs))-(small?9:13),X(Math.max.apply(null,vs))+(small?9:13)];});
+    bands.forEach(function(b,j){
+      if(j<bands.length-1&&b[1]>bands[j+1][0]-4){var m=(b[1]+bands[j+1][0])/2;b[1]=m-2;bands[j+1][0]=m+2;}
+    });
+    bands.forEach(function(b,j){
+      o+=rc(b[0],top-2,b[1]-b[0],yb-top+4,10,'hz-band fade',0)+tx((b[0]+b[1])/2,top-12,Ts[j]+' loops','sm mid t-ink fade','middle',0);
+    });
+    [20,30,40,50,60,70].forEach(function(v){o+=ln(X(v),yb+2,X(v),yb+7,'hz-tick')+tx(X(v),yb+22,v,'sm','middle');});
+    o+=ln(x0,yb+2,x1,yb+2,'ax')+tx((x0+x1)/2,yb+42,'accuracy (%), mean of GSM8K and MATH-500','sm','middle');
+    P.forEach(function(r,i){
+      var k=kind(r), ours=k===4, y=yc(i), d0=ours?1.5:0.15+i*0.28, rr=(ours?7:6)-(small?1:0);
+      if(ours) o+=rc(small?-4:-8,top+i*rh+(small?2:3),W+(small?8:16),rh-(small?4:6),10,'hz-hl fade',d0-0.1);
+      o+=ln(x0,y,x1,y,'hz-tr fade',d0);
+      if(small) o+=tx(x0,y-15,r.row,'sm '+(ours?'hz-ta':'hz-tn')+' fade',null,d0);
+      else o+=tx(0,y+5,r.row,(ours?'mid hz-ta':'hz-tn')+' fade',null,d0);
+      var xs=Ts.map(function(T){return X(r.v[T]);});
+      Ts.forEach(function(T,j){
+        var v=r.v[T], x=xs[j], s=v.toFixed(1), w=tw(el,s,'sm'+(ours?' mid':'')), right=j<2?xs[j+1]:W+rr+4;
+        o+=dot(x,y,rr,'hz-k'+k+' pop',d0+0.12+j*0.08);
+        if(x+rr+5+w<=right-rr-5) o+=tx(x+rr+5,y+4.5,s,'sm'+(ours?' mid hz-ta pop':' fade'),null,d0+0.3+j*0.08);
+        else o+=tx(x,y-rr-6,s,'sm'+(ours?' mid hz-ta pop':' fade'),'middle',d0+0.3+j*0.08);
+      });
+    });
+    el.innerHTML=svg(W,yb+50,o); setLens(el);
+  }
+
+  function draw(){hes();parts();}
+  function go(){
+    var s=document.getElementById('lt-data'); if(!s) return;
+    try{D=JSON.parse(s.textContent);}catch(e){return;}
+    draw();
+    var pend=0;
+    window.addEventListener('resize',function(){if(pend)return;pend=requestAnimationFrame(function(){pend=0;
+      ['ch-hes','ch-parts'].forEach(function(id){var el=document.getElementById(id);if(el&&Math.abs(el.clientWidth-(el._w||0))>24){if(id==='ch-hes')hes();else parts();}});});});
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){fonts={};['ch-hes','ch-parts'].forEach(function(id){var el=document.getElementById(id);if(el&&!el.classList.contains('in')){if(id==='ch-hes')hes();else parts();}});});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
+</script>

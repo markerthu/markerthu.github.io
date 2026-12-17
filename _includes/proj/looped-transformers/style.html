@@ -1,0 +1,83 @@
+<style>
+/* Looped-transformers page: its colours, named by role, and the page-level rules the shared design system
+   (selfrw/style.html) does not already provide. OURS the manufactured model, ORIG the original model as trained,
+   GAIN uniform gain scaling, HES hesitation and the token limit, AGENT the frontier language model acting as agent.
+   Each role: fill, -e edge, -t text, -l tint. Sizes come from the shared tokens only; blocks keep their own CSS. */
+:root{
+  --lt-ours:#C9C1EB; --lt-ours-e:#6D60B2; --lt-ours-t:#4C4192; --lt-ours-l:#EEEBF8; --lt-ours-hl:#DCD6F3;
+  --lt-orig:#D9EAF6; --lt-orig-e:#5F82B3; --lt-orig-t:#3F5F8E; --lt-orig-l:#EEF5FB;
+  --lt-gain:#FBE8BF; --lt-gain-e:#AA8A41; --lt-gain-t:#7A5E1E; --lt-gain-l:#FDF6E6;
+  --lt-hes:#FBD9C9; --lt-hes-e:#B28370; --lt-hes-t:#8A5640; --lt-hes-l:#FDEEE6;
+  --lt-agent:#CFE8E1; --lt-agent-e:#4F8F80; --lt-agent-t:#2F6357; --lt-agent-l:#EBF5F2;
+}
+body.dark-mode{
+  --lt-ours:#3A3366; --lt-ours-e:#A99DE6; --lt-ours-t:#D4CCF7; --lt-ours-l:#1C1A2E; --lt-ours-hl:#2F2A55;
+  --lt-orig:#22344A; --lt-orig-e:#8FB0DA; --lt-orig-t:#C7DAF0; --lt-orig-l:#131C27;
+  --lt-gain:#4A3D1E; --lt-gain-e:#D7B66A; --lt-gain-t:#F1DDAE; --lt-gain-l:#221D10;
+  --lt-hes:#4A2C22; --lt-hes-e:#D9A28C; --lt-hes-t:#F3CDBE; --lt-hes-l:#24160F;
+  --lt-agent:#1F3D36; --lt-agent-e:#86C2B3; --lt-agent-t:#C4E6DD; --lt-agent-l:#101E1A;
+}
+/* the shared parts (eyebrow, highlight, takeaway, cards, pills, yes and no marks, buttons, chapter bar) read the shared
+   names; on this page they carry the roles: the manufactured model, the original, hesitation, the agent */
+:root,body.dark-mode{
+  --mint:var(--lt-ours); --mint-e:var(--lt-ours-e); --mint-t:var(--lt-ours-t); --mint-l:var(--lt-ours-l); --mint-hl:var(--lt-ours-hl);
+  --ice:var(--lt-orig); --ice-e:var(--lt-orig-e); --ice-t:var(--lt-orig-t); --ice-l:var(--lt-orig-l);
+  --peach:var(--lt-hes); --peach-e:var(--lt-hes-e); --peach-t:var(--lt-hes-t); --peach-l:var(--lt-hes-l);
+  --rose:var(--lt-hes); --rose-e:var(--lt-hes-e); --rose-t:var(--lt-hes-t); --rose-l:var(--lt-hes-l);
+  --lav:var(--lt-agent); --lav-e:var(--lt-agent-e); --lav-t:var(--lt-agent-t); --lav-l:var(--lt-agent-l);
+}
+
+/* headings break evenly; a phrase that must not split carries .nw */
+.scene h2,.scene h3,.scene h4{text-wrap:balance}
+#evidence{scroll-margin-top:44px}
+
+/* hero: the title is long, so it is set a step under the display size and keeps the paper's two lines on a desktop */
+.lt-hero h1{white-space:normal;font-size:calc(var(--t-display) * .9)}
+@media(max-width:1139px){.lt-hero h1 .l2{display:inline}}
+.lt-claim{margin:14px auto 0;max-width:40em;font-size:var(--t-card);line-height:1.45;color:var(--body);text-wrap:balance}
+.lt-claim b{font-weight:600;color:var(--ink)}
+.lt-hero .byline{max-width:58em}
+.lt-logos{gap:8px 18px;max-width:1000px;margin-left:auto;margin-right:auto}
+.lt-logos .lt-br{flex-basis:100%;height:0;padding:0;margin:0}
+.lt-stage{max-width:860px}
+.lt-stage .stage-steps li:nth-child(1){--sc:var(--lt-orig-e)}
+.lt-stage .stage-steps li:nth-child(2){--sc:var(--lt-hes-e)}
+.lt-stage .stage-steps li:nth-child(3){--sc:var(--lt-agent-e)}
+.lt-stage .stage-steps li:nth-child(4){--sc:var(--lt-ours-e)}
+.lt-fine{font-size:var(--t-fine);line-height:1.5;color:var(--muted);margin-top:12px}
+@media(min-width:601px){.lt-hero .cta .btn{min-width:128px}}
+@media(min-width:701px) and (max-height:860px){.lt-logos{margin-top:10px}.lt-claim{margin-top:10px}}
+@media(min-width:701px) and (max-height:800px){.lt-claim{margin-top:8px}.lt-logos{margin-top:8px}}
+@media(max-width:760px){.lt-logos .lt-br{display:none}.lt-hero .cta{display:flex;max-width:440px}.lt-hero .cta .btn{flex:1 1 0}}
+@media(max-width:700px){.lt-claim{margin-left:0;margin-right:0}.lt-fine{text-align:left}}
+@media(max-width:600px){.lt-claim{font-size:var(--t-body)}.lt-hero .byline{font-size:var(--t-label);line-height:1.65}.lt-logos{gap:6px 12px}.lt-logos span{font-size:var(--t-fine)}}
+
+/* the film button and chapter link show once the film section is shown */
+body:has(#film[hidden]) a[href="#film"]{display:none}
+
+/* chapter bar: on a narrow window the strip fades at its right edge to show that it scrolls */
+@media(max-width:1140px){.chapters .wrap{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent);scroll-padding-right:40px}}
+
+/* at a glance */
+.nots li.lt-one::before{border-color:var(--lt-ours-e);background:radial-gradient(circle,var(--lt-ours-e) 0 2.5px,transparent 3px)}
+.say + .lt-glance{margin-top:var(--sp-fig)}
+.lt-glance{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lt-creed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap);margin-top:30px}
+.lt-creed li{border-top:1px solid var(--hair);padding:16px 0 0}
+.lt-creed b{display:block;font-weight:600;font-size:var(--t-card);line-height:1.25;color:var(--ink)}
+.lt-creed li > span{display:block;font-size:var(--t-label);line-height:1.5;color:var(--muted);margin-top:6px}
+@media(max-width:1000px){.lt-glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.lt-glance .card.result{padding:0 0 18px}}
+@media(max-width:560px){.lt-glance{grid-template-columns:1fr}.lt-creed{grid-template-columns:1fr}.lt-creed li{padding-bottom:14px}}
+
+/* a block's include may open with its own style or script: its figure still keeps the gap under the heading */
+.scene .say + div,.scene .say + figure,.say + style + *,.say + script + *,.say + style + script + *,.say + script + style + *{margin-top:var(--sp-fig)}
+.lt-sig{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
+
+/* what it opens, film, footer */
+#opens .cap,#opens .belief{max-width:640px}
+#opens .belief{margin-top:20px;color:var(--lt-ours-t);font-weight:500}
+#opens .cta{justify-content:flex-start;margin-top:22px}
+.lt-sep{color:var(--faint);margin:0 .4em}
+@media(max-width:600px){footer p{line-height:1.8}}
+</style>

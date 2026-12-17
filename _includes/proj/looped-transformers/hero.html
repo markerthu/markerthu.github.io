@@ -1,0 +1,528 @@
+<style>
+/* hero stage: the loop of layer plates, the dial of its loops, the readout strip and the output, on one canvas */
+.lt-hero .lt-stage{margin-top:16px}
+#lt-stage{height:372px}
+@media(min-width:768px) and (max-height:960px){#lt-stage{height:348px}}
+@media(min-width:768px) and (max-height:860px){#lt-stage{height:326px}}
+@media(min-width:768px) and (max-height:800px){#lt-stage{height:272px}.lt-hero .lt-stage{margin-top:6px}}
+@media(max-width:767px){#lt-stage{height:430px}}
+</style>
+    <div class="stage lt-stage">
+      <canvas id="lt-stage" role="img" aria-label="A looped transformer, drawn as a ring of 24 layer plates: one stack of layers bent into a closed loop. A token runs laps around the ring, one lap per loop; a counter and a dial at the foot of the ring count the loops, and a tick on the dial marks the trained depth, four loops. Looped past it, to eight loops, its output repeats “Wait”, “Hmm” and “let me check again” after the answer it already has, until the token limit cuts it off, and the ring dims. A frontier language model, acting as an agent, then reads the ring, plate by plate, and writes the edit into the weights: the round starts from every MLP gain times 1.1, and the agent scales five rows of the readout, those of the hesitation tokens “wait” and “Wait”, each with and without a leading space, and “Hmm” with one, by 0.8. The rewritten ring loops deeper, faster, to sixteen loops, and its output now commits to the answer and stops early. A schematic: no result number is drawn."></canvas>
+      <ol class="stage-steps" aria-hidden="true">
+        <li><b>It loops one stack</b>several times per token</li>
+        <li><b>Past its trained depth</b>it hesitates</li>
+        <li><b>A language model</b>rewrites its weights</li>
+        <li><b>It loops deeper</b>and gains more</li>
+      </ol>
+      <p class="lt-fine">The looped transformer shown is Ouro, trained at four loops; the rewrite is the paper&rsquo;s whole edit, Eq.&nbsp;(5).</p>
+    </div>
+<script>
+(function(){
+  /* Hero: THE LOOP. The looped transformer is a ring of its layer plates, one stack bent into a closed loop, seen in
+     gentle perspective. A token bead runs one lap per loop; the dial at the foot of the ring counts the loops and its
+     tick marks the trained depth. Looped past it, the output piles up hesitation until the token limit, and the ring
+     dims. The agent reads the ring; the round starts from every MLP gain scaled up, and the agent writes the readout
+     edit on the five hesitation rows. The rewritten ring loops deeper, faster, and its output commits. The layer count,
+     the trained depth, the loop counts, both factors and the five tokens are read from the page's data block, which
+     comes at the end of the page; the drawing is a schematic and draws no result number. */
+  var cv=document.getElementById('lt-stage');
+  if(!cv||!cv.getContext) return;
+  function boot(){
+    var src=document.getElementById('lt-data');
+    if(!src) return;
+    var D=JSON.parse(src.textContent), E=D.edit, NL=E.layers, TR=D.trained, TOK=E.tokens, RO=E.readout;
+    var TMAX=Math.max.apply(null,D.T), TB=D.T.indexOf(2*TR)>=0?2*TR:TMAX;
+    var XG='×'+E.gain, XR='×'+E.readout, ELL='…';
+    var ctx=cv.getContext('2d'), W=0, H=0, dpr=1, G=null, C=null, F=null, GA=1;
+    var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+    var steps=[].slice.call(document.querySelectorAll('.lt-stage .stage-steps li'));
+    var TAU=Math.PI*2, PI=Math.PI, PHI=0.78, cycle=0, visible=true, raf=0, t0=0, curT=0, seeking=false, lastStep=-2;
+
+    /* the clock, in seconds: (a) laps to the trained depth, (b) past it, the output to the token limit,
+       (c) the agent reads and writes, (d) the rewritten ring loops deeper and commits; then it starts again */
+    var EN0=0.1, EN1=0.8, LA=0.533, LB=0.36, LTR=EN1+TR*LA, LTB=LTR+(TB-TR)*LB;
+    var S0=LTR+0.75, S1=6.62, LIM=6.68, DIM0=6.8, AG0=7.25, GN0=7.55, RD0=7.85, RD1=8.72, WR0=8.8, SH0=9.3, WR1=10.0;
+    var D0=10.3, DE0=10.6, DL0=10.9, DLN=2.1, RQ=0.9, FINAL=13.75, RS0=14.25, T=15;
+    var dA=DLN*(1-RQ)/(1-Math.pow(RQ,TMAX)), dCum=[0], k0;
+    for(k0=0;k0<TMAX;k0++)dCum.push(dCum[k0]+dA*Math.pow(RQ,k0));
+    var DLE=DL0+dCum[TMAX], DTB=DL0+dCum[TB];
+
+    function hex(s){s=s.trim().replace('#','');if(s.length===3)s=s[0]+s[0]+s[1]+s[1]+s[2]+s[2];return [parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)];}
+    function mix(a,b,t){t=t<0?0:t>1?1:t;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+    function rgba(c,a){a=(a==null?1:a)*GA;return 'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+(a<0?0:a>1?1:a)+')';}
+    function clamp(x){return x<0?0:x>1?1:x;}
+    function ease(x){x=clamp(x);return x*x*(3-2*x);}
+    function seg(t,a,b){return clamp((t-a)/(b-a));}
+    function gauss(d,s){return Math.exp(-d*d/(2*s*s));}
+    function wrapT(a){a=a%TAU;return a<0?a+TAU:a;}
+    function angd(a,b){var d=wrapT(a-b);return d>PI?TAU-d:d;}
+    function spring(x){x=clamp(x);return 1+Math.sin(x*PI)*0.22*(1-x);}
+    function colors(){
+      var cs=getComputedStyle(document.body), v=function(n){return hex(cs.getPropertyValue(n));};
+      C={bg:v('--bg'),card:v('--card'),ink:v('--ink'),body:v('--body'),muted:v('--muted'),faint:v('--faint'),hair:v('--hair'),rule:v('--rule'),
+         ours:v('--lt-ours'),oursE:v('--lt-ours-e'),oursT:v('--lt-ours-t'),oursL:v('--lt-ours-l'),
+         orig:v('--lt-orig'),origE:v('--lt-orig-e'),origT:v('--lt-orig-t'),origL:v('--lt-orig-l'),
+         gain:v('--lt-gain'),gainE:v('--lt-gain-e'),gainT:v('--lt-gain-t'),
+         hes:v('--lt-hes'),hesE:v('--lt-hes-e'),hesT:v('--lt-hes-t'),hesL:v('--lt-hes-l'),
+         agent:v('--lt-agent'),agentE:v('--lt-agent-e'),agentT:v('--lt-agent-t'),agentL:v('--lt-agent-l'),
+         dark:document.body.classList.contains('dark-mode')};
+      var probe=document.querySelector('.lt-stage .stage-steps li b'), fine=document.querySelector('.lt-stage .lt-fine');
+      var rootPx=parseFloat(getComputedStyle(document.documentElement).fontSize)||16, card=cs.getPropertyValue('--t-card').trim();
+      F={fam:cs.fontFamily,mono:cs.getPropertyValue('--mono').trim()||'monospace',
+         label:probe?parseFloat(getComputedStyle(probe).fontSize):rootPx*0.875,
+         fine:fine?parseFloat(getComputedStyle(fine).fontSize):rootPx*0.8125,
+         card:/rem$/.test(card)?parseFloat(card)*rootPx:(parseFloat(card)||rootPx*1.1875)};
+    }
+    function font(w,px,mono){ctx.font=w+' '+px+'px '+(mono?F.mono:F.fam);}
+    function measure(s,px,w,mono){font(w||400,px,mono);return ctx.measureText(s).width;}
+    function txt(s,x,y,col,a,al){ctx.fillStyle=rgba(col,a);ctx.textAlign=al||'left';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);}
+    function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+    function bz(p,u){var o=1-u;return [o*o*o*p[0][0]+3*o*o*u*p[1][0]+3*o*u*u*p[2][0]+u*u*u*p[3][0],o*o*o*p[0][1]+3*o*o*u*p[1][1]+3*o*u*u*p[2][1]+u*u*u*p[3][1]];}
+    function rp(th,r){return [G.cx+r*Math.cos(th),G.cy+G.k*r*Math.sin(th)];}
+    function fp(th,r){return [G.cx+r*Math.cos(th),G.fy+G.k*r*Math.sin(th)];}
+    function glowOn(){if(C.dark)ctx.globalCompositeOperation='lighter';}
+    function glowOff(){ctx.globalCompositeOperation='source-over';}
+
+    /* what the output says: the original model has the answer, then re-checks it to the token limit; the rewritten one
+       commits. Kinds: n plain, h hesitation, a the answer, c the check. A hesitation word that is one of the five
+       tokens fires its own readout row. */
+    var PB=[[ELL,'n'],['=','n'],['8.','a'],['Wait,','h',2],['let','h'],['me','h'],['check','h'],['again.','h'],[ELL,'n'],['Hmm,','h',4],['wait,','h',0],[ELL,'n'],
+            ['Wait,','h',2],[ELL,'n'],['let','h'],['me','h'],['check','h'],['again.','h'],['Hmm,','h',4],[ELL,'n'],['Wait,','h',2],[ELL,'n'],['Hmm,','h',4],[ELL,'n']];
+    var PD=[[ELL,'n'],['=','n'],['8','a'],['✓','c']];
+    var WB=[], WD=[];
+
+    function layout(){
+      var r=cv.getBoundingClientRect();W=Math.max(280,r.width);H=Math.max(240,r.height);
+      dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+      var wide=W>=660, g={wide:wide}, labW=0, s;
+      for(s=0;s<TOK.length;s++)labW=Math.max(labW,measure(TOK[s],F.fine,500,1));
+      g.lh=Math.round(F.fine*1.62);
+      if(wide){
+        g.pad=14;g.topY=H<300?22:28;
+        g.cx=W*0.335;g.R=W*0.215;g.w=W*0.02;g.k=H<300?0.31:0.36;g.Rd=g.R+g.w+13;
+        var top=g.topY+22, bot=H-F.fine-22, avail=bot-top;
+        g.h=Math.max(34,Math.min(W*0.07,avail-g.k*(g.R+g.Rd)));
+        var span=g.k*(g.R+g.Rd)+g.h;
+        g.cy=top+Math.max(0,avail-span)*0.46+g.k*g.R+g.h/2;g.fy=g.cy+g.h/2;
+        g.inX=g.pad+measure('a token',F.fine,500)+10;
+        g.sx=W*0.64;g.sw=W*0.045;
+        var bTop=Math.max(g.topY+40,g.cy-(g.k*g.R+g.h/2)-6), bBot=Math.min(H-14,g.fy+g.k*g.Rd+4);
+        g.by=bTop;g.bh=bBot-bTop;g.lx=g.sx+g.sw+9;g.bx=g.lx+labW+16;g.bw=W-g.pad-g.bx;
+        g.tY=bTop-9;g.sTop=bTop+10;g.sBot=bBot-10;g.pitch=3.6;
+        g.gx=g.cx+g.R*0.5;g.gy=g.topY;g.gainX=g.pad;g.gainY=g.topY+F.fine*0.36;
+        g.ex=[g.cx+g.R+g.w*0.6,g.cy];g.name=2*(g.k*g.R-g.h/2)>F.card+F.fine*2.6;
+      }else{
+        g.pad=12;g.topY=22;
+        g.cx=W/2;g.R=Math.min(W*0.37,150);g.w=Math.max(11,g.R*0.11);g.k=0.34;g.Rd=g.R+g.w+10;
+        g.h=Math.max(38,Math.min(60,g.R*0.4));
+        g.cy=g.topY+34+g.k*g.R+g.h/2;g.fy=g.cy+g.h/2;
+        g.inX=0;
+        var tdY=g.fy+g.k*g.Rd+8+F.fine+2;
+        g.tY=tdY+24;g.by=g.tY+8;g.bh=H-12-g.by;
+        g.sw=30;g.sx=W-g.pad-g.sw;g.lx=g.sx-8;g.bx=g.pad;g.bw=g.lx-labW-12-g.bx;
+        g.sTop=g.by+10;g.sBot=g.by+g.bh-10;g.pitch=3.4;
+        g.gx=W-g.pad-10;g.gy=g.topY+4;g.gainX=g.pad;g.gainY=g.topY+4+F.fine*0.36;
+        g.ex=[g.cx+g.R,g.cy];g.name=2*(g.k*g.R-g.h/2)>F.card+F.fine*2.6;
+      }
+      /* the plates, one a layer, in order round the ring from where the token enters; drawn back to front */
+      g.th=[];g.order=[];
+      for(s=0;s<NL;s++){g.th.push(PI-(s+0.5)*TAU/NL);g.order.push(s);}
+      g.order.sort(function(a,b){return Math.sin(g.th[a])-Math.sin(g.th[b]);});
+      /* the readout strip: one line a row, five of them the hesitation tokens */
+      g.nr=Math.max(12,Math.floor((g.sBot-g.sTop)/g.pitch)+1);g.rows=[];g.spec=[];
+      var rnd=(function(){var q=20261127;return function(){q=(q*1664525+1013904223)%4294967296;return q/4294967296;};})();
+      for(s=0;s<g.nr;s++)g.rows.push({y:g.sTop+s*(g.sBot-g.sTop)/(g.nr-1),len:0.34+0.62*rnd(),sp:-1});
+      for(s=0;s<TOK.length;s++){var j=Math.round((0.1+0.8*s/(TOK.length-1))*(g.nr-1));g.rows[j].sp=s;g.rows[j].len=0.9;g.spec.push(j);}
+      g.plain=[];for(s=0;s<g.nr;s++)if(g.rows[s].sp<0)g.plain.push(s);
+      G=g;
+      /* the output, flowed into the box */
+      var tagH=F.fine+9;G.tagH=tagH;G.tagW=measure('token limit',F.fine,600)+16;
+      var y0=G.by+10+F.fine, yMax=G.by+G.bh-tagH/2-6, maxL=Math.max(2,Math.floor((yMax-y0)/G.lh)+1), list=[], q;
+      list=PB.slice(0,3);for(q=0;q<12;q++)list=list.concat(PB.slice(3));
+      WB=flow(list,maxL);
+      for(q=0;q<WB.length;q++)WB[q].t=S0+(S1-S0)*Math.pow(q/(WB.length-1),0.92);
+      WD=flow(PD,maxL);
+      var dt=[DTB,DTB+0.13,DTB+0.27,DTB+0.5];
+      for(q=0;q<WD.length;q++)WD[q].t=dt[q];
+    }
+    function flow(list,maxL){
+      font(400,F.fine,1);
+      var sp=ctx.measureText(' ').width, x0=G.bx+11, x1=G.bx+G.bw-10, x=x0, line=0, out=[], h=0, i;
+      for(i=0;i<list.length;i++){
+        var s=list[i][0], wd=ctx.measureText(s).width;
+        if(x>x0&&x+wd>x1){line++;x=x0;}
+        if(line>=maxL) break;
+        var row=list[i][2]!=null?G.spec[list[i][2]]:G.plain[(i*37+line*11)%G.plain.length];
+        out.push({s:s,k:list[i][1],row:row,x:x,y:G.by+10+F.fine+line*G.lh,w:wd,line:line});
+        x+=wd+sp;h=line;
+      }
+      return out;
+    }
+
+    /* where the token is: entering, on the ring (laps done, the time a lap takes now), or gone */
+    function bead(t){
+      var b={on:false,ring:false,laps:0,lap:LA,x:0,y:0,th:PI,a:1,col:C.origE,fc:C.orig,d:false};
+      if(t<D0-0.4){
+        if(t<EN0) return b;
+        b.on=true;
+        if(t<EN1){var u=ease(seg(t,EN0,EN1));b.x=G.inX+(G.cx-G.R-G.inX)*u;b.y=G.cy;b.a=seg(t,EN0,EN0+0.15);return b;}
+        b.ring=true;b.laps=t<LTR?(t-EN1)/LA:TR+(t-LTR)/LB;b.lap=t<LTR?LA:LB;
+        b.col=mix(C.origE,C.hesE,seg(b.laps,TR,TR+0.6));b.fc=mix(C.orig,C.hes,seg(b.laps,TR,TR+0.6));
+        b.a=1-seg(t,DIM0,DIM0+0.3);if(b.a<=0)b.on=false;
+      }else{
+        b.d=true;b.col=C.oursE;b.fc=C.ours;
+        if(t<DE0) return b;
+        b.on=true;
+        if(t<DL0){var u2=ease(seg(t,DE0,DL0));b.x=G.inX+(G.cx-G.R-G.inX)*u2;b.y=G.cy;b.lap=dA;b.a=seg(t,DE0,DE0+0.12);return b;}
+        b.ring=true;
+        if(t<DLE){var u3=t-DL0,kk=0;while(kk<TMAX-1&&dCum[kk+1]<=u3)kk++;b.laps=kk+(u3-dCum[kk])/(dCum[kk+1]-dCum[kk]);b.lap=dCum[kk+1]-dCum[kk];}
+        else{b.lap=dCum[TMAX]-dCum[TMAX-1];b.laps=TMAX+(t-DLE)/b.lap;b.a=1-ease(seg(t,DLE,DLE+0.4));if(b.a<=0)b.on=false;}
+      }
+      if(b.ring){b.th=PI-TAU*b.laps;var p=rp(b.th,G.R);b.x=p[0];b.y=p[1];}
+      b.trail=b.ring?Math.max(0.5,Math.min(5.6,TAU/b.lap*0.09)):0;
+      return b;
+    }
+    function pathTo(row){
+      var y=G.rows[row].y, e=G.ex;
+      if(G.wide)return [e,[e[0]+46,e[1]],[G.sx-46,y],[G.sx-1,y]];
+      var mx=G.sx+G.sw*0.5;return [e,[e[0]+16,e[1]+40],[mx,G.sTop-40],[mx,y]];
+    }
+
+    function scene(t){
+      var wide=G.wide, i, q, s, motion=moving()?1:0;
+      var b=bead(t);
+      var oursM=ease(seg(t,D0,D0+0.6)), dim=ease(seg(t,DIM0,DIM0+0.5))*(1-oursM), old=1-ease(seg(t,D0,D0+0.35));
+      var settle=ease(seg(t,DLE-0.2,DLE+0.5));
+      var agA=ease(seg(t,AG0,AG0+0.35))*(1-0.3*seg(t,WR1,WR1+0.3));
+      var scanOn=seg(t,RD0-0.12,RD0+0.04)*(1-seg(t,RD1-0.06,RD1+0.04)), thS=PI-TAU*seg(t,RD0,RD1);
+      var writeOn=seg(t,WR0-0.05,WR0+0.1)*(1-seg(t,WR1-0.12,WR1+0.08));
+      var lit5=[], shr5=[];
+      for(s=0;s<TOK.length;s++){lit5.push(ease(seg(t,WR0+0.06+s*0.08,WR0+0.16+s*0.08)));shr5.push(ease(seg(t,SH0+s*0.12,SH0+s*0.12+0.24)));}
+      var limA=ease(seg(t,LIM,LIM+0.22))*old;
+
+      /* the floor under the ring: a soft shadow, and in the dark a glow of the ring's colour */
+      var gR=G.Rd*1.14, glC=C.dark?mix(C.origE,C.oursE,oursM):C.ink, glA=C.dark?(0.15+0.12*oursM)*(1-0.5*dim):0.065;
+      var gr=ctx.createRadialGradient(G.cx,G.fy,2,G.cx,G.fy,gR);
+      gr.addColorStop(0,rgba(glC,glA));gr.addColorStop(1,rgba(glC,0));
+      ctx.save();ctx.translate(0,G.fy);ctx.scale(1,G.k*1.1);ctx.translate(0,-G.fy);ctx.fillStyle=gr;ctx.fillRect(G.cx-gR,G.fy-gR,2*gR,2*gR);ctx.restore();
+      if(!C.dark&&oursM>0.01){
+        var g2=ctx.createRadialGradient(G.cx,G.cy,2,G.cx,G.cy,G.R*1.2);
+        g2.addColorStop(0,rgba(C.ours,0.34*oursM*(0.6+0.4*settle)));g2.addColorStop(1,rgba(C.ours,0));
+        ctx.save();ctx.translate(0,G.cy);ctx.scale(1,G.k*1.3);ctx.translate(0,-G.cy);ctx.fillStyle=g2;ctx.fillRect(G.cx-G.R*1.2,G.cy-G.R*1.2,G.R*2.4,G.R*2.4);ctx.restore();
+      }
+
+      /* the floor of the ring, tinted by whose ring it is */
+      var fR=G.R-G.w*1.4;
+      ctx.beginPath();ctx.ellipse(G.cx,G.fy,fR,G.k*fR,0,0,TAU);
+      ctx.fillStyle=rgba(mix(C.origL,C.oursL,oursM),(C.dark?0.85:0.9)*(1-0.4*dim));ctx.fill();
+      ctx.lineWidth=1;ctx.strokeStyle=rgba(mix(C.origE,C.oursE,oursM),(C.dark?0.28:0.22)*(1-0.5*dim));ctx.stroke();
+      /* the path of the token: in from the left, round the ring, out to the readout; it glows as the laps come faster */
+      var en=b.on&&b.ring?b.a*Math.min(1,0.12+0.9*Math.pow(LA/b.lap,0.9)*0.25):0;
+      if(b.d&&b.ring)en=b.a*Math.min(1,0.25+0.75*seg(LA/b.lap,1,6));
+      en=Math.max(en,0.55*settle);
+      var enC=b.on?b.col:C.oursE;
+      if(en>0.01){
+        glowOn();ctx.beginPath();ctx.ellipse(G.cx,G.cy,G.R,G.k*G.R,0,0,TAU);
+        ctx.lineWidth=10;ctx.strokeStyle=rgba(enC,(C.dark?0.16:0.1)*en);ctx.stroke();
+        ctx.lineWidth=3.2;ctx.strokeStyle=rgba(enC,(C.dark?0.4:0.3)*en);ctx.stroke();glowOff();
+      }
+      ctx.lineWidth=1;ctx.strokeStyle=rgba(C.hair,0.9);
+      ctx.beginPath();ctx.ellipse(G.cx,G.cy,G.R,G.k*G.R,0,0,TAU);ctx.setLineDash([2,4]);ctx.stroke();ctx.setLineDash([]);
+      ctx.beginPath();ctx.moveTo(G.inX,G.cy);ctx.lineTo(G.cx-G.R-G.w*0.7,G.cy);ctx.stroke();
+      ctx.fillStyle=rgba(C.hair,1);ctx.beginPath();var ax=G.cx-G.R-G.w*0.7;ctx.moveTo(ax+1,G.cy);ctx.lineTo(ax-5,G.cy-3.4);ctx.lineTo(ax-5,G.cy+3.4);ctx.closePath();ctx.fill();
+      if(wide){font(500,F.fine);txt('a token',G.pad,G.cy+F.fine*0.36,C.faint,1);}
+      var mid=pathTo(G.spec[2]);
+      ctx.beginPath();ctx.moveTo(mid[0][0],mid[0][1]);ctx.bezierCurveTo(mid[1][0],mid[1][1],mid[2][0],mid[2][1],mid[3][0],mid[3][1]);ctx.strokeStyle=rgba(C.hair,0.9);ctx.stroke();
+
+      /* the dial: one segment a loop, the original's loops (to the trained depth, then past it), then the rewritten ring's */
+      var nS=TMAX, dth=TAU/nS, gap=0.055, dw=wide?3:2.6;
+      var fillA=!b.d?(b.ring?Math.min(TB,b.laps):0):TB, fillD=b.d&&b.ring?Math.min(TMAX,b.laps):(t>=DLE?TMAX:0);
+      if(t>=DLE)fillD=TMAX;
+      function arcSeg(j,f,col,a,wd){
+        var a0=PI-j*dth-gap, a1=PI-(j+1)*dth+gap, a2=a0+(a1-a0)*f, n=10, p;
+        ctx.beginPath();for(q=0;q<=n;q++){p=fp(a0+(a2-a0)*q/n,G.Rd);if(q)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);}
+        ctx.lineWidth=wd;ctx.lineCap='round';ctx.strokeStyle=rgba(col,a);ctx.stroke();
+      }
+      for(s=0;s<nS;s++){
+        arcSeg(s,1,C.hair,0.95,dw);
+        var fa=clamp(fillA-s)*old, fd=clamp(fillD-s);
+        if(fa>0.01)arcSeg(s,clamp(fillA-s),s<TR?C.origE:C.hesE,old*(1-0.45*dim),dw);
+        if(fd>0.01){
+          if(C.dark){glowOn();arcSeg(s,fd,C.oursE,0.22,dw+5);glowOff();}
+          arcSeg(s,fd,C.oursE,1,dw);
+        }
+      }
+
+      /* the token's light on the floor under it */
+      if(b.on&&b.ring){
+        var fs=fp(b.th,G.R), sr=G.w*2.6, sg=ctx.createRadialGradient(fs[0],fs[1],0,fs[0],fs[1],sr);
+        sg.addColorStop(0,rgba(b.col,(C.dark?0.42:0.3)*b.a));sg.addColorStop(1,rgba(b.col,0));
+        ctx.save();ctx.translate(fs[0],fs[1]);ctx.scale(1,G.k*1.4);ctx.translate(-fs[0],-fs[1]);
+        glowOn();ctx.fillStyle=sg;ctx.beginPath();ctx.arc(fs[0],fs[1],sr,0,TAU);ctx.fill();glowOff();ctx.restore();
+      }
+      /* the plates, back to front, with the token passing through them */
+      var bDepth=b.on&&b.ring?Math.sin(b.th):9, drawn=false;
+      for(q=0;q<NL;q++){
+        i=G.order[q];
+        if(!drawn&&Math.sin(G.th[i])>bDepth){beadDraw(b,t);drawn=true;}
+        plate(i,t,b,oursM,dim,settle,scanOn,thS,motion);
+      }
+      if(!drawn)beadDraw(b,t);
+
+      /* the trained depth, a fixed tick on the dial */
+      var thT=PI-TR*dth, pt=fp(thT,G.Rd), tl=ease(seg(t,LTR-0.05,LTR+0.25)), pulse=seg(t,LTR,LTR+0.9), pd=0;
+      if(b.d&&b.ring&&b.laps>=TR)pd=seg((b.laps-TR)*b.lap,0,0.7);
+      if(t<LTR-0.05)tl=0;
+      [[pulse,C.origE],[pd,C.oursE]].forEach(function(P){
+        if(P[0]<=0||P[0]>=1)return;
+        var rad=8+26*P[0], hg=ctx.createRadialGradient(pt[0],pt[1],0,pt[0],pt[1],rad);
+        hg.addColorStop(0,rgba(P[1],0.55*(1-P[0])));hg.addColorStop(1,rgba(P[1],0));
+        glowOn();ctx.fillStyle=hg;ctx.beginPath();ctx.arc(pt[0],pt[1],rad,0,TAU);ctx.fill();glowOff();
+      });
+      ctx.lineWidth=1.8;ctx.lineCap='round';ctx.strokeStyle=rgba(mix(C.faint,C.ink,tl),1);
+      ctx.beginPath();ctx.moveTo(pt[0],pt[1]-8);ctx.lineTo(pt[0],pt[1]+8);ctx.stroke();
+      font(600,F.fine);txt('trained depth',pt[0],pt[1]+10+F.fine,mix(C.faint,C.ink,tl),1,'center');
+
+      /* the loop counter in the middle of the ring */
+      var n=0, ncol=C.origT, cA=1;
+      if(t<DE0){
+        if(t>=EN1-0.1)n=(!b.d&&b.on&&b.ring)?Math.min(TB,Math.floor(b.laps)+1):(t<EN1?1:TB);
+        ncol=n>TR?C.hesT:C.origT;cA=(1-0.45*dim)*old;
+      }else{
+        if(t>=DE0+0.1){n=b.ring?Math.min(TMAX,Math.floor(b.laps)+1):1;if(t>=DLE)n=TMAX;}
+        ncol=C.oursT;cA=ease(seg(t,DE0,DE0+0.25));
+      }
+      if(n>0&&cA>0.01){
+        var nm=String(n), sfx=n===1?' loop':' loops', w1=measure(nm,F.card,700), w2=measure(sfx,F.label,500), x0=G.cx-(w1+w2)/2, ny=G.cy-4+F.card*0.36;
+        if(G.name)ny=G.cy-4.5-(F.card*0.72+F.fine*1.8)/2+F.card*0.72;
+        font(700,F.card);txt(nm,x0,ny,ncol,cA);font(500,F.label);txt(sfx,x0+w1,ny,C.muted,cA);
+        if(G.name){font(500,F.fine);txt(b.d?'the manufactured model':'the original model',G.cx,ny+F.fine*1.55,b.d?C.oursT:C.origT,cA*0.95,'center');}
+      }
+
+      /* the readout: rows of the output matrix; a token's row fires as it is written */
+      var fl=[], fc=[];
+      for(s=0;s<G.nr;s++){fl.push(0);fc.push(C.origE);}
+      function fire(list,al,col0){
+        for(var k=0;k<list.length;k++){
+          var w=list[k];if(t<w.t-0.32||t>w.t+0.3)continue;
+          var col=w.k==='h'?C.hesE:col0, p=seg(t,w.t-0.3,w.t-0.04);
+          if(p>0&&p<1){
+            var pth=pathTo(w.row), pp=bz(pth,ease(p)), hg=ctx.createRadialGradient(pp[0],pp[1],0,pp[0],pp[1],7);
+            hg.addColorStop(0,rgba(col,0.5*al));hg.addColorStop(1,rgba(col,0));
+            glowOn();ctx.fillStyle=hg;ctx.beginPath();ctx.arc(pp[0],pp[1],7,0,TAU);ctx.fill();glowOff();
+            ctx.beginPath();ctx.arc(pp[0],pp[1],2,0,TAU);ctx.fillStyle=rgba(col,al);ctx.fill();
+          }
+          var f=t>=w.t-0.05?1-seg(t,w.t-0.05,w.t+0.28):0;
+          if(f>fl[w.row]){fl[w.row]=f*al;fc[w.row]=col;}
+        }
+      }
+      fire(WB,old,mix(C.origE,C.hesE,0.5));fire(WD,1,C.oursE);
+      for(s=0;s<G.nr;s++){
+        var R0=G.rows[s], sp=R0.sp, len=R0.len*G.sw, col=C.hair, th=1.4, la=1;
+        if(sp>=0){
+          len*=1-(1-RO)*shr5[sp];
+          col=mix(mix(C.hair,C.hesE,lit5[sp]),C.oursE,shr5[sp]);th=1.4+1.2*Math.max(lit5[sp],shr5[sp]);
+        }
+        if(fl[s]>0.01){col=mix(col,fc[s],fl[s]);th=Math.max(th,1.4+1.4*fl[s]);}
+        ctx.fillStyle=rgba(col,la);ctx.fillRect(G.sx,R0.y-th/2,len,th);
+        if(sp>=0&&lit5[sp]>0.01){
+          var ly=R0.y+F.fine*0.34, lc=mix(C.hesT,C.oursT,shr5[sp]);
+          font(500,F.fine,1);txt(TOK[sp],G.lx,ly,lc,lit5[sp],wide?'left':'right');
+        }
+      }
+      font(500,F.fine);
+      var rw=measure('readout',F.fine,500), xw=measure(XR,F.fine,700), sA=ease(seg(t,SH0+0.2,SH0+0.6));
+      if(wide){font(500,F.fine);txt('readout',G.sx,G.tY,C.muted,1);if(sA>0.01){font(700,F.fine);txt(XR,G.sx+rw+6,G.tY,C.oursT,sA);}}
+      else{var rx=G.lx;if(sA>0.01){font(700,F.fine);txt(XR,rx,G.tY,C.oursT,sA,'right');}font(500,F.fine);txt('readout',rx-xw-6,G.tY,C.muted,1,'right');}
+
+      /* the output: what the original writes, past its trained depth, and what the rewritten model writes */
+      rr(G.bx,G.by,G.bw,G.bh,10);ctx.fillStyle=rgba(C.card,1);ctx.fill();
+      var comA=WD.length?ease(seg(t,WD[WD.length-1].t,WD[WD.length-1].t+0.3)):0;
+      ctx.lineWidth=1;ctx.strokeStyle=rgba(mix(mix(C.hair,C.hesE,limA),C.oursE,comA*0.85),1);ctx.stroke();
+      font(500,F.fine);txt('its output',G.bx,G.tY,C.muted,1);
+      words(WB,t,old);words(WD,t,1);
+      if(limA>0.01){
+        var tx=G.bx+G.bw-G.tagW-10, ty=G.by+G.bh-G.tagH/2, sc=spring(seg(t,LIM,LIM+0.35));
+        ctx.save();ctx.translate(tx+G.tagW/2,ty+G.tagH/2);ctx.scale(sc,sc);ctx.translate(-tx-G.tagW/2,-ty-G.tagH/2);
+        rr(tx,ty,G.tagW,G.tagH,G.tagH/2);ctx.fillStyle=rgba(C.hes,limA);ctx.fill();ctx.lineWidth=1.1;ctx.strokeStyle=rgba(C.hesE,limA);ctx.stroke();
+        font(600,F.fine);txt('token limit',tx+G.tagW/2,ty+G.tagH/2+F.fine*0.35,C.hesT,limA,'center');
+        ctx.restore();
+      }
+
+      /* the agent: it reads the ring, then writes the readout edit; the round starts from every MLP gain scaled up */
+      if(agA>0.01){
+        var gx=G.gx, gy=G.gy, act=Math.max(scanOn,writeOn);
+        if(scanOn>0.01){
+          var c0=rp(thS,G.R), hh=G.h*0.5*(1+0.06*Math.sin(thS));
+          ctx.beginPath();ctx.moveTo(gx,gy+9);ctx.lineTo(c0[0]-2,c0[1]-hh);ctx.lineTo(c0[0]+2,c0[1]+hh);ctx.closePath();
+          ctx.fillStyle=rgba(C.agentE,0.09*scanOn*agA);ctx.fill();
+          ctx.lineWidth=0.8;ctx.strokeStyle=rgba(C.agentE,0.5*scanOn*agA);
+          ctx.beginPath();ctx.moveTo(gx,gy+9);ctx.lineTo(c0[0],c0[1]-hh);ctx.moveTo(gx,gy+9);ctx.lineTo(c0[0],c0[1]+hh);ctx.stroke();
+        }
+        if(writeOn>0.01){
+          var sPos=t<WR0+0.42?4*seg(t,WR0,WR0+0.42):t<SH0?4*(1-seg(t,WR0+0.42,SH0)):4*seg(t,SH0,SH0+0.6);
+          var s0=Math.floor(sPos), s1=Math.min(4,s0+1), fr=sPos-s0, ra=G.rows[G.spec[s0]], rb=G.rows[G.spec[s1]];
+          var pyy=ra.y+(rb.y-ra.y)*fr, la0=ra.len*G.sw*(1-(1-RO)*shr5[s0]), lb0=rb.len*G.sw*(1-(1-RO)*shr5[s1]), pxx=G.sx+la0+(lb0-la0)*fr+2;
+          ctx.lineWidth=1.1;ctx.strokeStyle=rgba(C.agentE,0.75*writeOn*agA);
+          ctx.beginPath();ctx.moveTo(gx,gy+9);ctx.bezierCurveTo(gx,gy+60,pxx+(wide?-30:-50),pyy-30,pxx,pyy);ctx.stroke();
+          var pc=t<SH0?C.hesE:C.oursE;
+          for(q=0;q<8;q++){var age=(t*1.6+q/8)%1, ang=q*2.399, rad=3+age*14;
+            ctx.beginPath();ctx.arc(pxx+Math.cos(ang)*rad,pyy-age*12+Math.sin(ang)*3,1.8*(1-age),0,TAU);ctx.fillStyle=rgba(pc,(1-age)*0.85*writeOn);ctx.fill();}
+          var hr=13+2*Math.sin(t*9), hg3=ctx.createRadialGradient(pxx,pyy,0,pxx,pyy,hr);
+          hg3.addColorStop(0,rgba(pc,0.5*writeOn));hg3.addColorStop(1,rgba(pc,0));
+          glowOn();ctx.fillStyle=hg3;ctx.beginPath();ctx.arc(pxx,pyy,hr,0,TAU);ctx.fill();glowOff();
+          ctx.beginPath();ctx.arc(pxx,pyy,3.2,0,TAU);ctx.fillStyle=rgba(pc,writeOn);ctx.fill();
+        }
+        var hr2=20+3*Math.sin(t*4), hg4=ctx.createRadialGradient(gx,gy,0,gx,gy,hr2);
+        hg4.addColorStop(0,rgba(C.agentE,(0.16+0.26*act)*agA));hg4.addColorStop(1,rgba(C.agentE,0));
+        glowOn();ctx.fillStyle=hg4;ctx.beginPath();ctx.arc(gx,gy,hr2,0,TAU);ctx.fill();glowOff();
+        var gs=0.6+0.4*ease(seg(t,AG0,AG0+0.3));
+        ctx.save();ctx.translate(gx,gy);ctx.scale(gs,gs);
+        var bw=12,bh=9.5,br=5;ctx.beginPath();ctx.moveTo(-bw+br,-bh);ctx.lineTo(bw-br,-bh);ctx.quadraticCurveTo(bw,-bh,bw,-bh+br);ctx.lineTo(bw,bh-br);ctx.quadraticCurveTo(bw,bh,bw-br,bh);ctx.lineTo(-bw+br,bh);ctx.quadraticCurveTo(-bw,bh,-bw,bh-br);ctx.lineTo(-bw,-bh+br);ctx.quadraticCurveTo(-bw,-bh,-bw+br,-bh);ctx.closePath();
+        ctx.fillStyle=rgba(C.agent,agA);ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle=rgba(C.agentE,agA);ctx.stroke();
+        var blink=(act>0.01&&motion)?(Math.sin(t*7)>0?1:0.25):1;
+        ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=1.6;ctx.strokeStyle=rgba(C.agentT,agA);
+        ctx.beginPath();ctx.moveTo(-6.6,-3.8);ctx.lineTo(-2.8,0);ctx.lineTo(-6.6,3.8);ctx.stroke();
+        ctx.strokeStyle=rgba(C.agentT,agA*blink);ctx.beginPath();ctx.moveTo(0.4,3.8);ctx.lineTo(6.6,3.8);ctx.stroke();
+        ctx.restore();
+        font(600,F.fine);
+        if(wide)txt('a frontier language model',gx+17,gy+F.fine*0.36,C.agentT,agA);
+        else{txt('a frontier',gx-17,gy-2,C.agentT,agA,'right');txt('language model',gx-17,gy-2+F.fine*1.25,C.agentT,agA,'right');}
+      }
+      var gnA=ease(seg(t,GN0+0.05,GN0+0.45));
+      if(gnA>0.01){
+        var w0=measure('start:',F.fine,700);
+        font(700,F.fine);txt('start:',G.gainX,G.gainY,C.gainT,gnA);
+        font(500,F.fine);txt(' every MLP gain '+XG,G.gainX+w0,G.gainY,C.gainT,gnA);
+      }
+
+      var step=t<LTR?0:t<AG0?1:t<D0?2:3;
+      if(t>=RS0+0.4)step=0;
+      return step;
+    }
+
+    function plate(i,t,b,oursM,dim,settle,scanOn,thS,motion){
+      var th=G.th[i], sn=Math.sin(th), s=1+0.06*sn, c=rp(th,G.R), q;
+      var lit=0;
+      if(b.on&&b.ring){var bh=wrapT(th-b.th);lit=bh<b.trail?Math.pow(1-bh/b.trail,1.4)*0.95:0;lit=Math.max(lit,gauss(TAU-bh,0.12));lit*=b.a;}
+      lit=Math.max(lit,settle*(0.2+0.1*Math.sin(t*2.2-i*0.45)*motion));
+      var sc=scanOn*gauss(angd(th,thS),0.24);
+      var lift=motion*1.1*Math.sin(t*1.3-i*0.52)+3*lit+2*sc;
+      c[1]-=lift;
+      var dx=Math.cos(th+PHI)*G.w*s, dy=G.k*Math.sin(th+PHI)*G.w*s, hh=G.h*0.5*s, depth=(sn+1)/2;
+      var base=mix(C.orig,C.ours,oursM), edge=mix(C.origE,C.oursE,oursM);
+      var lc=b.on?b.col:C.oursE, litF=C.dark?mix(lc,C.ink,0.2):mix(b.on?b.fc:C.ours,lc,0.28);
+      var fill=mix(base,litF,lit*0.85);edge=mix(edge,b.on?b.col:C.oursE,lit);
+      fill=mix(fill,C.dark?C.agentE:C.agentL,sc*0.8);edge=mix(edge,C.agentE,sc);
+      fill=mix(fill,C.bg,0.38*dim);edge=mix(edge,C.faint,0.45*dim);
+      var al=(C.dark?(0.5+0.28*depth):(0.62+0.3*depth))*(1-0.3*dim)+0.22*Math.max(lit,sc);
+      ctx.beginPath();ctx.moveTo(c[0]-dx,c[1]-dy-hh);ctx.lineTo(c[0]+dx,c[1]+dy-hh);ctx.lineTo(c[0]+dx,c[1]+dy+hh);ctx.lineTo(c[0]-dx,c[1]-dy+hh);ctx.closePath();
+      var pg=ctx.createLinearGradient(c[0],c[1]-hh,c[0],c[1]+hh);
+      pg.addColorStop(0,rgba(mix(fill,C.dark?edge:C.card,C.dark?0.22:0.45),al));pg.addColorStop(1,rgba(fill,al));
+      ctx.fillStyle=pg;ctx.fill();
+      ctx.lineWidth=1;ctx.strokeStyle=rgba(edge,(C.dark?0.85:0.78)*(0.75+0.25*depth)+0.15*lit);ctx.stroke();
+      var ds=G.wide?2.2:1.8, dc=mix(edge,C.dark?C.ink:C.card,lit*0.35);
+      for(q=0;q<8;q++){
+        var col=q%2?0.45:-0.45, rw=Math.floor(q/2), px=c[0]+dx*col, py=c[1]+dy*col+(rw-1.5)/4*2*hh*0.78;
+        ctx.fillStyle=rgba(dc,(0.22+0.18*depth)+0.5*Math.max(lit,sc));ctx.fillRect(px-ds/2,py-ds/2,ds,ds);
+      }
+      if(sc>0.2){
+        ctx.lineWidth=1;ctx.strokeStyle=rgba(C.agentE,sc*0.85);ctx.beginPath();
+        for(q=0;q<3;q++){var v=((t*2.4+q/3)%1), oy=-hh+2*hh*v;ctx.moveTo(c[0]-dx,c[1]-dy+oy);ctx.lineTo(c[0]+dx,c[1]+dy+oy);}
+        ctx.stroke();
+      }
+      /* the MLP gain of this layer: a small tick on its top edge */
+      var gb=ease(seg(t,GN0+i*0.022,GN0+i*0.022+0.16)), L=(G.wide?6:5)*(1+(E.gain-1)*gb), y0=c[1]-hh-3;
+      if(gb>0.01&&gb<0.99){var hg=ctx.createRadialGradient(c[0],y0-L,0,c[0],y0-L,9);hg.addColorStop(0,rgba(C.gainE,0.6*Math.sin(PI*gb)));hg.addColorStop(1,rgba(C.gainE,0));glowOn();ctx.fillStyle=hg;ctx.beginPath();ctx.arc(c[0],y0-L,9,0,TAU);ctx.fill();glowOff();}
+      ctx.lineWidth=1.6;ctx.lineCap='round';ctx.strokeStyle=rgba(mix(C.hair,C.gainE,gb),(0.7+0.3*depth)*(1-0.3*dim*(1-gb)));
+      ctx.beginPath();ctx.moveTo(c[0],y0);ctx.lineTo(c[0],y0-L);ctx.stroke();
+      if(gb>0.01){ctx.beginPath();ctx.arc(c[0],y0-L,1.7,0,TAU);ctx.fillStyle=rgba(C.gainE,gb);ctx.fill();}
+    }
+
+    function beadDraw(b,t){
+      if(!b.on) return;
+      var col=b.col, a=b.a, q, K, p0, p1;
+      ctx.save();ctx.lineCap='round';glowOn();
+      if(b.ring){
+        K=Math.round(10+b.trail*10);p0=rp(b.th,G.R);
+        for(q=1;q<=K;q++){
+          p1=rp(b.th+b.trail*q/K,G.R);var u=q/K;
+          ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);
+          ctx.lineWidth=(G.wide?8:6)*(1-0.75*u)+0.6;ctx.strokeStyle=rgba(col,a*(C.dark?0.55:0.7)*Math.pow(1-u,1.3));ctx.stroke();
+          p0=p1;
+        }
+      }else{
+        ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(Math.max(G.inX,b.x-34),b.y);ctx.lineWidth=4;ctx.strokeStyle=rgba(col,0.3*a);ctx.stroke();
+      }
+      var hr=19+2*Math.sin(t*7), hg=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,hr);
+      hg.addColorStop(0,rgba(col,(C.dark?0.65:0.55)*a));hg.addColorStop(1,rgba(col,0));
+      ctx.fillStyle=hg;ctx.beginPath();ctx.arc(b.x,b.y,hr,0,TAU);ctx.fill();
+      glowOff();
+      ctx.beginPath();ctx.arc(b.x,b.y,5,0,TAU);ctx.fillStyle=rgba(col,a);ctx.fill();
+      ctx.beginPath();ctx.arc(b.x,b.y,2,0,TAU);ctx.fillStyle=rgba(C.card,a);ctx.fill();
+      ctx.restore();
+    }
+
+    function words(list,t,al){
+      if(al<=0.01)return;
+      var asc=F.fine*0.8, dsc=F.fine*0.3, i;
+      for(i=0;i<list.length;i++){
+        var w=list[i];if(t<w.t)break;
+        var a=seg(t,w.t,w.t+0.12)*al, nx=list[i+1], join=nx&&nx.k===w.k&&nx.line===w.line&&t>=nx.t;
+        if(w.k==='h'||w.k==='a'){
+          var x1=join?nx.x-2:w.x+w.w+2;
+          ctx.fillStyle=rgba(w.k==='h'?C.hesL:C.oursL,a);ctx.fillRect(w.x-2,w.y-asc,x1-w.x+2,asc+dsc+1);
+        }
+        if(w.k==='c'){
+          var sc=spring(seg(t,w.t,w.t+0.35));
+          ctx.save();ctx.translate(w.x+w.w/2,w.y-F.fine*0.3);ctx.scale(sc*1.4,sc*1.4);
+          font(700,F.fine,1);txt(w.s,0,F.fine*0.3,C.oursE,a,'center');ctx.restore();continue;
+        }
+        font(w.k==='n'?400:500,F.fine,1);
+        txt(w.s,w.x,w.y,w.k==='h'?C.hesT:w.k==='a'?C.oursT:C.body,a*(w.k==='n'?0.85:1));
+      }
+    }
+
+    function draw(t){
+      if(!G||!C) return;
+      curT=t;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+      var step;
+      if(t>=RS0){
+        var r=ease(seg(t,RS0,T));
+        GA=1-r;step=scene(FINAL);
+        GA=r;if(r>0.01)scene(0);GA=1;
+        if(r>0.5)step=0;
+      }else{GA=1;step=scene(t);}
+      if(step!==lastStep){lastStep=step;steps.forEach(function(el,k){el.classList.toggle('on',step<0||k===step);});}
+    }
+    function frame(now){
+      raf=0;if(!moving()||!visible||document.hidden) return;
+      if(!t0)t0=now-curT*1000;var e=(now-t0)/1000;
+      if(e>=T){cycle++;t0=now;e=0;}
+      draw(e);raf=requestAnimationFrame(frame);
+    }
+    function moving(){return !seeking&&!mq.matches&&!document.body.classList.contains('no-anim');}
+    function still(){draw(seeking?curT:FINAL);if(!seeking){lastStep=-1;steps.forEach(function(el){el.classList.add('on');});}}
+    function kick(){
+      if(!moving()){still();return;}
+      if(!raf&&visible&&!document.hidden){t0=0;raf=requestAnimationFrame(frame);}
+    }
+    function refresh(){colors();layout();if(!moving())still();else if(!raf)draw(curT);}
+    window.__ltSeek=function(t){seeking=true;if(raf){cancelAnimationFrame(raf);raf=0;}lastStep=-2;draw(t);};   /* a frame at a chosen time, for the page's own checks */
+    window.__ltHeroT=T;
+    colors();layout();
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)kick();},{threshold:0.05}).observe(cv);
+    }
+    document.addEventListener('visibilitychange',kick);
+    window.addEventListener('resize',function(){var w0=W,h0=H;layout();if(!moving())still();else if(!raf||Math.abs(W-w0)>1||Math.abs(H-h0)>1)draw(curT);});
+    if(mq.addEventListener)mq.addEventListener('change',function(){if(mq.matches)still();else kick();});
+    new MutationObserver(function(){colors();if(!moving())still();else if(!raf)draw(curT);}).observe(document.body,{attributes:true,attributeFilter:['class']});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refresh);
+    if(moving())draw(0);else still();
+    kick();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>

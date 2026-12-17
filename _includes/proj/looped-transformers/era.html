@@ -1,0 +1,151 @@
+<style>
+/* 1982 to 2026: the paper's epigraph beside the sentence of 2026 that answers it, and one line of years under both.
+   A small ring of layer plates rides the line; at each year it stops, its bead runs one lap, and at 2026 it takes the
+   manufactured model's colour. Without script, or under reduced motion, everything shows as it ends. */
+#era .lt-era{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,72px)}
+#era .lt-era > .eyebrow{grid-column:1/-1;margin-bottom:22px}
+#era .lt-era-then{grid-column:1;margin:0}
+#era .lt-era-now{grid-column:2;transition:opacity .9s ease}
+#era .lt-run,#era .lt-era-line,#era .lt-era-key{grid-column:1/-1}
+#era .lt-era-yr{font-size:var(--t-h2);font-weight:600;letter-spacing:-.012em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--lt-orig-t)}
+#era .lt-era-yr.now{color:var(--lt-ours-t)}
+#era .lt-era-then blockquote,#era .lt-era-say{margin:14px 0 0;font-size:var(--t-card);line-height:1.5;font-weight:500;color:var(--ink);font-style:normal;max-width:27em}
+#era .lt-era-then figcaption{font-size:var(--t-label);line-height:1.5;color:var(--muted);margin-top:.85em}
+#era .lt-era-then cite{font-style:normal}
+
+#era .lt-run{margin:clamp(34px,4.4vw,54px) 0 0}
+#era .lt-run-track{position:relative;height:78px;margin:0 40px}
+#era .lt-run-line{position:absolute;left:0;right:0;top:66px;height:2px;border-radius:1px;background:var(--hair)}
+#era .lt-run-fill{position:absolute;left:0;right:0;top:65.5px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--lt-orig-e) 0,var(--lt-orig-e) 86%,var(--lt-ours-e) 100%)}
+#era .lt-run-stop{position:absolute;left:var(--x);top:70px;width:2px;height:8px;margin-left:-1px;border-radius:1px;background:var(--faint);transition:background .3s ease}
+#era .lt-run-stop.hit{background:var(--lt-orig-e)}
+#era .lt-run-ring{position:absolute;left:100%;top:14px;width:80px;height:52px;margin-left:-40px;color:var(--lt-ours-e);transition:color .5s ease}
+#era .lt-run-ring.orig{color:var(--lt-orig-e)}
+#era .lt-run-ring svg{display:block;width:80px;height:52px;overflow:visible}
+#era .lt-run-ring .bk{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.4}
+#era .lt-run-ring .fr{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#era .lt-run-ring .lp{fill:none;stroke:currentColor;stroke-width:1;opacity:.45}
+#era .lt-run-ring .gw{fill:var(--lt-ours);opacity:.5;transition:opacity .5s ease}
+#era .lt-run-ring.orig .gw{opacity:0}
+#era .lt-run-ring .hal{fill:currentColor;opacity:.2}
+#era .lt-run-ring .core{fill:currentColor}
+#era .lt-run-now{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:2px;font-size:var(--t-label);font-weight:600;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0}
+#era .lt-run-lab{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;font-size:var(--t-label);line-height:1.4;font-weight:600;color:var(--lt-orig-t);font-variant-numeric:tabular-nums}
+#era .lt-run-lab > span{min-width:80px;text-align:center}
+#era .lt-run-lab .mid{color:var(--muted);font-weight:500}
+#era .lt-run-lab .end{color:var(--lt-ours-t)}
+#era .lt-run-cap{position:relative;min-height:1.6em;margin-top:12px;font-size:var(--t-label);line-height:1.5;color:var(--body);text-align:center}
+#era .lt-run-cap span{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .35s ease}
+#era .lt-run-cap span.on{opacity:1}
+#era .lt-run-cap b{font-weight:600;color:var(--lt-orig-t);margin-right:.25em;font-variant-numeric:tabular-nums}
+#era .lt-run-cap span[data-y="2026"] b{color:var(--lt-ours-t)}
+
+#era .lt-era-line{font-size:var(--t-h2);line-height:1.25;font-weight:600;color:var(--ink);letter-spacing:-.012em;margin-top:clamp(30px,3.8vw,46px);max-width:34em;text-wrap:balance;transition:opacity .9s ease}
+#era .lt-era-key{font-size:var(--t-fine);line-height:1.5;color:var(--muted);margin-top:18px}
+#era .lt-era.armed:not(.arrived) .lt-era-now,#era .lt-era.armed:not(.arrived) .lt-era-line{opacity:.28}
+
+/* the marks: each phrase of 1982 and its answer of 2026 share one role colour */
+#era .lt-era mark{color:inherit;background-color:transparent;padding:0 .08em;margin:0 -.08em;background-image:linear-gradient(var(--mk),var(--mk));background-repeat:no-repeat;background-position:0 90%;background-size:100% 38%}
+#era .lt-era.armed:not(.lit) mark{background-size:0% 38%}
+#era .lt-era.lit mark{transition:background-size 1s cubic-bezier(.2,.7,.2,1) var(--md,0s)}
+#era .m-rec{--mk:var(--lt-ours)}
+#era .m-desc{--mk:var(--lt-orig);--md:.5s}
+#era .m-time{--mk:var(--lt-agent);--md:1s}
+@supports (color:color-mix(in srgb,red,blue)){
+  #era .m-rec{--mk:color-mix(in srgb,var(--lt-ours) 80%,var(--lt-ours-e))}
+  #era .m-desc{--mk:color-mix(in srgb,var(--lt-orig) 72%,var(--lt-orig-e))}
+  #era .m-time{--mk:color-mix(in srgb,var(--lt-agent) 72%,var(--lt-agent-e))}
+}
+
+@media(max-width:760px){
+  #era .lt-era{display:flex;flex-direction:column}
+  #era .lt-era > .eyebrow{order:0}
+  #era .lt-era-then{order:1}
+  #era .lt-run{order:2;margin:34px 0 30px}
+  #era .lt-era-now{order:3}
+  #era .lt-era-line{order:4;margin-top:22px}
+  #era .lt-era-key{order:5}
+  #era .lt-run-cap{min-height:3em}
+}
+@media(max-width:600px){
+  #era .lt-era-then blockquote,#era .lt-era-say{font-size:var(--t-body)}
+}
+</style>
+<div class="lt-era" id="lt-era">
+  <p class="eyebrow">1982 to 2026</p>
+  <figure class="lt-era-then">
+    <p class="lt-era-yr">1982</p>
+    <blockquote>&ldquo;<mark class="m-rec">Recursion</mark> is the root of computation since it trades <mark class="m-desc">description</mark> for <mark class="m-time">time</mark>.&rdquo;</blockquote>
+    <figcaption>Alan J. Perlis, first Turing Award recipient, <cite>Epigrams on Programming</cite>, 1982</figcaption>
+  </figure>
+  <div class="lt-era-now">
+    <p class="lt-era-yr now">2026</p>
+    <p class="lt-era-say">Looped transformers apply <mark class="m-desc">one stack of layers</mark> <mark class="m-time">several times per token</mark>: <mark class="m-rec">loop more, think deeper</mark>.</p>
+  </div>
+  <div class="lt-run" id="lt-run" role="img" aria-label="A line of years from 1982 to 2026, forty-four years. 2019: a shared block, applied again and again. 2023: looped transformers emulate programmable computers. 2025: looped language models, pretrained at scale. 2026: a language model rewrites the trained weights.">
+    <div class="lt-run-track"><i class="lt-run-line"></i><i class="lt-run-fill"></i><i class="lt-run-stop hit" data-y="2019" style="--x:84.091%"></i><i class="lt-run-stop hit" data-y="2023" style="--x:93.182%"></i><i class="lt-run-stop hit" data-y="2025" style="--x:97.727%"></i><b class="lt-run-ring"><span class="lt-run-now">2026</span><svg viewBox="0 0 80 52"><ellipse class="gw" cx="40" cy="29" rx="38" ry="18"/><path class="bk" d="M6.3 35.4V19.4M8.6 32.4V16.4M13 29.7V13.7M19.3 27.5V11.5M27 25.9V9.9M35.6 25.1V9.1M44.4 25.1V9.1M53 25.9V9.9M60.7 27.5V11.5M67 29.7V13.7M71.4 32.4V16.4M73.7 35.4V19.4"/><ellipse class="lp" cx="40" cy="29" rx="34" ry="12"/><path class="fr" d="M73.7 38.6V22.6M71.4 41.6V25.6M67 44.3V28.3M60.7 46.5V30.5M53 48.1V32.1M44.4 48.9V32.9M35.6 48.9V32.9M27 48.1V32.1M19.3 46.5V30.5M13 44.3V28.3M8.6 41.6V25.6M6.3 38.6V22.6"/><g class="lt-bead" transform="translate(40 41)"><circle class="hal" r="7.5"/><circle class="core" r="3.5"/></g></svg></b></div>
+    <p class="lt-run-lab"><span>1982</span><span class="mid">forty-four years</span><span class="end">2026</span></p>
+    <p class="lt-run-cap"><span data-y="2019"><b>2019</b> A shared block, applied again and again</span><span data-y="2023"><b>2023</b> Looped transformers emulate programmable computers</span><span data-y="2025"><b>2025</b> Looped language models, pretrained at scale</span><span data-y="2026" class="on"><b>2026</b> A language model rewrites the trained weights</span></p>
+  </div>
+  <p class="lt-era-line">Forty-four years later, we show that a language model can <span class="hl">manufacture a looped transformer that scales better with depth.</span></p>
+  <p class="lt-era-key">Marks ours: each phrase of 1982 beside the phrase of 2026 that answers it.</p>
+</div>
+<script>
+/* The ring rides the line from 1982. At 2019, 2023 and 2025, the years of the paper's own account of the work before it, it
+   stops and its bead runs one lap; at 2026 it takes the manufactured model's colour and its bead keeps running, the sentence
+   of 2026 comes up and the marks of both years sweep in. The line runs again while it is in view, and rests when it is not. */
+(function(){
+  var sec=document.getElementById('lt-era'), run=document.getElementById('lt-run'); if(!sec||!run) return;
+  var track=run.querySelector('.lt-run-track'), fill=run.querySelector('.lt-run-fill'), ring=run.querySelector('.lt-run-ring'),
+      now=run.querySelector('.lt-run-now'), bead=run.querySelector('.lt-bead'), line=sec.querySelector('.lt-era-line'),
+      stops=[].slice.call(run.querySelectorAll('.lt-run-stop')), caps=[].slice.call(run.querySelectorAll('.lt-run-cap span'));
+  var A=1982, B=2026, CX=40, CY=29, RX=34, RY=12, LAP=560, HOLD=4400, FADE=360, PI=Math.PI;
+  /* [start ms, end ms, from year, to year, 1 = a lap at a stop] */
+  var SEG=[[0,2600,1982,2019,0],[2600,3500,2019,2019,1],[3500,4100,2019,2023,0],[4100,5000,2023,2023,1],[5000,5400,2023,2025,0],[5400,6300,2025,2025,1],[6300,6800,2025,2026,0]];
+  var END=6800, CYC=END+HOLD, YS=stops.map(function(s){return +s.getAttribute('data-y');}), lastE=END, lastA=1;
+  function ease(u){return u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2;}
+  function state(e){
+    if(e>=END) return {y:B,th:PI/2-2*PI*((e-END)/LAP),cap:B};
+    for(var i=0;i<SEG.length;i++){var s=SEG[i]; if(e<=s[1]){var u=Math.max(0,Math.min(1,(e-s[0])/(s[1]-s[0])));
+      if(s[4]) return {y:s[2],th:PI/2-2*PI*ease(u),cap:s[2]};
+      return {y:s[2]+(s[3]-s[2])*ease(u),th:PI/2,cap:null};}}
+    return {y:B,th:PI/2,cap:B};
+  }
+  function arrive(){if(!sec.classList.contains('arrived')){sec.classList.add('arrived','lit'); if(line)line.classList.add('in');}}
+  function draw(e,a){
+    var w=track.clientWidth, s=state(e), p=(s.y-A)/(B-A), sn=Math.sin(s.th); lastE=e; lastA=a;
+    fill.style.clipPath='inset(0 '+((1-p)*100).toFixed(3)+'% 0 0)';
+    ring.style.transform='translateX('+(p*w).toFixed(1)+'px)';
+    bead.setAttribute('transform','translate('+(CX+RX*Math.cos(s.th)).toFixed(2)+' '+(CY+RY*sn).toFixed(2)+')');
+    bead.style.opacity=(0.45+0.55*(sn+1)/2).toFixed(2);
+    ring.classList.toggle('orig',e<END);
+    now.textContent=String(Math.round(s.y));
+    now.style.opacity=(s.y<=A+0.01||s.y>=B-0.01)?'0':'1';
+    for(var i=0;i<stops.length;i++)stops[i].classList.toggle('hit',s.y>=YS[i]-0.01);
+    for(var k=0;k<caps.length;k++)caps[k].classList.toggle('on',+caps[k].getAttribute('data-y')===s.cap);
+    ring.style.opacity=String(a); fill.style.opacity=String(a);
+    if(e>=END)arrive();
+  }
+  ring.style.left='0'; window.addEventListener('resize',function(){draw(lastE,lastA);});
+  if(document.body.classList.contains('no-anim')||!('IntersectionObserver' in window)){draw(END,1);return;}
+  sec.classList.add('armed'); draw(0,0);
+  var t0=null, raf=0, vis=false;
+  function tick(ts){
+    if(t0===null)t0=ts; var e=ts-t0; if(e>CYC){t0=ts;e=0;}
+    draw(e,e<FADE?e/FADE:(e>CYC-FADE?Math.max(0,(CYC-e)/FADE):1));
+    if(vis)raf=requestAnimationFrame(tick);
+  }
+  /* the sentence of 2026 never stays dim: on screen once the line is scrolled past, it comes up at once, and on screen
+     while the line is still below the window, it comes up after a moment */
+  var nowEl=sec.querySelector('.lt-era-now'), nowVis=false, stl=0;
+  function settle(){
+    clearTimeout(stl); if(!nowVis||vis)return;
+    if(run.getBoundingClientRect().bottom<=0)arrive(); else stl=setTimeout(function(){if(nowVis&&!vis)arrive();},1500);
+  }
+  new IntersectionObserver(function(es){es.forEach(function(en){
+    vis=en.isIntersecting; cancelAnimationFrame(raf); settle();
+    if(vis){t0=null;raf=requestAnimationFrame(tick);}
+  });},{threshold:0.25}).observe(run);
+  if(nowEl)new IntersectionObserver(function(es){nowVis=es[0].isIntersecting;settle();},{threshold:0.5}).observe(nowEl);
+})();
+</script>

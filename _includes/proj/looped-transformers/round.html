@@ -1,0 +1,502 @@
+<style>
+/* How it works: one round of the agent, five stations played one at a time. The text of each station is the paper's
+   Fig. 8 (labels, measured lines, quotes); the art is drawn by the script below from the data block. */
+#lt-round{border:1px solid var(--rule);border-radius:var(--radius);background:var(--card);position:relative;overflow:hidden}
+#lt-round .lr-c0{--sc:var(--lt-orig-e);--sc-l:var(--lt-orig-l);--sc-t:var(--lt-orig-t)}
+#lt-round .lr-c1{--sc:var(--lt-hes-e);--sc-l:var(--lt-hes-l);--sc-t:var(--lt-hes-t)}
+#lt-round .lr-c2,#lt-round .lr-c3{--sc:var(--lt-agent-e);--sc-l:var(--lt-agent-l);--sc-t:var(--lt-agent-t)}
+#lt-round .lr-c4{--sc:var(--lt-ours-e);--sc-l:var(--lt-ours-l);--sc-t:var(--lt-ours-t)}
+
+/* the rail: five numbered steps and one pause or resume button; shown only while the round plays */
+#lt-round .lr-rail{display:none}
+#lt-round.lr-live .lr-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;align-items:stretch;border-bottom:1px solid var(--rule);background:var(--band)}
+#lt-round .lr-step{position:relative;display:flex;align-items:center;gap:11px;min-width:0;padding:14px 10px 14px 18px;border:0;background:none;text-align:left;font:inherit;color:var(--muted);cursor:pointer;transition:background .3s,color .3s}
+#lt-round .lr-step + .lr-step::before{content:'';position:absolute;left:-4px;top:50%;width:7px;height:7px;border:solid var(--hair);border-width:1.5px 1.5px 0 0;transform:translateY(-50%) rotate(45deg)}
+#lt-round .lr-step .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:var(--t-fine);font-weight:700;font-variant-numeric:tabular-nums;border:1.6px solid var(--sc);background:var(--card);color:var(--sc-t);transition:background .3s,color .3s,box-shadow .3s}
+#lt-round .lr-step .t{min-width:0}
+#lt-round .lr-step b{display:block;font-size:var(--t-label);font-weight:600;line-height:1.25;white-space:nowrap}
+#lt-round .lr-step small{display:block;font-size:var(--t-fine);line-height:1.35;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lt-round .lr-step:hover{color:var(--ink)}
+#lt-round .lr-step[aria-current=true]{background:var(--card);color:var(--ink)}
+#lt-round .lr-step[aria-current=true] .n{background:var(--sc);color:var(--card);box-shadow:0 0 0 4px var(--sc-l)}
+#lt-round .lr-step.done .n{background:var(--sc-l)}
+#lt-round .lr-step i{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--sc)}
+#lt-round .lr-step.done i{width:100%;opacity:.4}
+#lt-round .lr-step:focus-visible,#lt-round .lr-pause:focus-visible{outline:2px solid var(--link);outline-offset:-3px}
+#lt-round .lr-pause{align-self:center;margin:0 16px 0 6px;width:32px;height:32px;border-radius:50%;border:1px solid var(--hair);background:var(--card);cursor:pointer;display:grid;place-items:center;transition:border-color .2s}
+#lt-round .lr-pause:hover{border-color:var(--lt-ours-e)}
+#lt-round .lr-pause svg{width:11px;height:11px;fill:var(--ink)}
+
+/* a station: the art on the left, the agent's words on the right; without motion all five are shown, one under another */
+#lt-round .lr-st{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);column-gap:44px;align-items:center;padding:30px 34px}
+#lt-round .lr-st + .lr-st{border-top:1px solid var(--rule)}
+#lt-round .lr-art{min-width:0;container-type:inline-size}
+#lt-round .lr-say{min-width:0}
+#lt-round .lr-k{display:flex;align-items:center;gap:8px;font-size:var(--t-label);font-weight:600;color:var(--sc-t)}
+#lt-round .lr-k::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--sc)}
+#lt-round .lr-k span{font-weight:400;color:var(--faint)}
+#lt-round .lr-k span::before{content:'\00B7';margin-right:8px}
+#lt-round .lr-st h4{font-size:var(--t-card);line-height:1.3;font-weight:600;color:var(--ink);margin:6px 0 0;text-wrap:balance;max-width:24em}
+#lt-round .lr-q{font-size:var(--t-lead);line-height:1.5;font-weight:500;color:var(--ink);border-left:3px solid var(--sc);padding-left:16px;margin-top:18px;max-width:27em}
+#lt-round .lr-q.lr-qs{font-size:var(--t-label);line-height:1.5;border-left-width:2px;padding-left:12px;margin-top:12px}
+#lt-round .lr-qt{display:block;font-size:var(--t-fine);font-weight:400;line-height:1.4;color:var(--faint);margin-bottom:2px}
+#lt-round .lr-at{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;font-size:var(--t-label);font-weight:600;line-height:1.35;color:var(--ink)}
+#lt-round .lr-at span{font-size:var(--t-fine);font-weight:400;color:var(--faint)}
+#lt-round .lr-meas{font-size:var(--t-fine);line-height:1.5;color:var(--muted);margin-top:8px}
+#lt-round .lr-lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:var(--t-fine);line-height:1.4;color:var(--muted)}
+#lt-round .lr-lab b{font-size:var(--t-label);font-weight:600;color:var(--ink)}
+#lt-round .lr-lab b.lr-g{color:var(--lt-gain-t)}
+#lt-round .ch{position:relative}
+#lt-round .ch svg{display:block;overflow:visible}
+#lt-round .lr-fig{margin-top:12px}
+
+/* the art's own marks */
+#lt-round .lr-band{fill:var(--lt-hes-l);fill-opacity:.6}
+#lt-round .lr-td{stroke:var(--faint);stroke-width:1.2;stroke-dasharray:3 3}
+#lt-round .lr-tk{stroke:var(--hair);stroke-width:1.2}
+#lt-round .lr-tk.lit{stroke:var(--ink)}
+#lt-round .lr-tag{fill:var(--card);stroke:var(--faint);stroke-width:1;stroke-dasharray:3 2}
+#lt-round .ch .lr-tagt{fill:var(--muted)}
+#lt-round .lr-ans{fill:none;stroke:var(--lt-orig-e);stroke-width:2.5;stroke-linecap:round}
+#lt-round .lr-sol{fill:none;stroke:var(--lt-hes-e);stroke-width:2.5;stroke-linecap:round}
+#lt-round .lr-dot-a{fill:var(--lt-orig-e);stroke:var(--card);stroke-width:2}
+#lt-round .lr-dot-s{fill:var(--lt-hes-e);stroke:var(--card);stroke-width:2}
+#lt-round .ch .lr-t-a{fill:var(--lt-orig-t);font-weight:600}
+#lt-round .ch .lr-t-s{fill:var(--lt-hes-t);font-weight:600}
+#lt-round .ch .lr-t-g{fill:var(--lt-gain-t)}
+#lt-round .ch .lr-t-o{fill:var(--lt-ours-t);font-weight:700}
+#lt-round .ch .lr-t-h{fill:var(--lt-hes-t);font-weight:600}
+#lt-round .ch .lr-ink{fill:var(--ink);font-weight:600}
+#lt-round .ch .lr-faint{fill:var(--faint)}
+#lt-round .lr-pl{fill:var(--lt-orig);stroke:var(--lt-orig-e);stroke-width:1;stroke-linejoin:round}
+#lt-round .lr-path{fill:none;stroke:var(--hair);stroke-width:1;stroke-dasharray:2 3}
+#lt-round .lr-halo{fill:var(--lt-orig-e);opacity:.26}
+#lt-round .lr-core{fill:var(--lt-orig-e);stroke:var(--card);stroke-width:1.5}
+#lt-round .lr-past .lr-halo,#lt-round .lr-past .lr-core{fill:var(--lt-hes-e)}
+#lt-round .ch .lr-lap{fill:var(--lt-orig-t);font-weight:600;font-variant-numeric:tabular-nums}
+#lt-round .ch .lr-lap.lr-past{fill:var(--lt-hes-t)}
+#lt-round .ch .lr-lap .lr-lapw{font-weight:400;fill:var(--muted)}
+#lt-round .lr-b4{fill:var(--lt-orig);stroke:var(--lt-orig-e);stroke-width:1.4}
+#lt-round .lr-b12{fill:var(--lt-hes);stroke:var(--lt-hes-e);stroke-width:1.4}
+#lt-round .lr-bx{fill:none;stroke:var(--lt-hes-e);stroke-width:1.4;stroke-dasharray:3 3}
+#lt-round .lr-bs{fill:var(--lt-gain);stroke:var(--lt-gain-e);stroke-width:1.4}
+#lt-round .lr-be{fill:var(--lt-ours);stroke:var(--lt-ours-e);stroke-width:1.4}
+#lt-round .lr-gn{fill:var(--lt-gain);stroke:var(--lt-gain-e);stroke-width:1}
+#lt-round .lr-g1{stroke:var(--faint);stroke-width:1;stroke-dasharray:2 2}
+#lt-round .lr-wu-f{fill:var(--card);stroke:var(--hair);stroke-width:1}
+#lt-round .lr-wu-l{stroke:var(--rule);stroke-width:1}
+#lt-round .lr-row{fill:var(--lt-hes-e);transition:fill .35s ease}
+#lt-round .lr-row.lr-ed{fill:var(--lt-agent-e)}
+#lt-round .lr-rg{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:2 2}
+#lt-round .lr-ld{stroke:var(--faint);stroke-width:1}
+#lt-round .lr-tokb{fill:var(--lt-hes-l);stroke:var(--lt-hes-e);stroke-width:1}
+#lt-round .ch .lr-tok{font-family:var(--mono);fill:var(--lt-hes-t)}
+#lt-round .ch .lr-fac{fill:var(--lt-agent-t);font-weight:700;font-variant-numeric:tabular-nums}
+#lt-round .ch .lr-fac.lr-hot{fill:var(--lt-hes-t)}
+
+/* Set aside: three hypotheses, each tested, then struck through */
+#lt-round .lr-chips{display:grid;gap:10px}
+#lt-round .lr-chip{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;border:1px solid var(--hair);border-radius:14px;padding:11px 15px 12px;background:var(--card);overflow:hidden;transition:border-color .35s,background .35s}
+#lt-round .lr-chip .lr-turn{grid-column:1/-1;font-size:var(--t-fine);line-height:1.3;color:var(--faint)}
+#lt-round .lr-chip b{grid-column:1;font-size:var(--t-label);font-weight:600;line-height:1.4;color:var(--ink);transition:color .35s}
+#lt-round .lr-chip b span{background:linear-gradient(var(--lt-hes-e),var(--lt-hes-e)) no-repeat 0 60%/0% 1.6px;transition:background-size .55s ease}
+#lt-round .lr-chip .lr-meas{grid-column:1/-1;margin-top:3px}
+#lt-round .lr-verdict{grid-column:2;grid-row:2;align-self:center;font-size:var(--t-fine);font-weight:600;line-height:1;color:var(--lt-hes-t);border:1px dashed var(--lt-hes-e);border-radius:999px;padding:4px 9px;white-space:nowrap}
+#lt-round .lr-tbar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--sc)}
+#lt-round .lr-chip.lr-testing{border-color:var(--sc);background:var(--sc-l)}
+#lt-round .lr-chip.lr-struck b{color:var(--muted)}
+#lt-round .lr-chip.lr-struck b span{background-size:100% 1.6px}
+#lt-round.lr-live .lr-chip:not(.lr-struck) .lr-verdict{opacity:0}
+#lt-round .lr-verdict{transition:opacity .4s ease}
+
+/* Edit: the gains of the round's starting point, the readout matrix, Eq. (5) typed */
+#lt-round .lr-gains{margin-top:8px}
+#lt-round .lr-wu{display:grid;gap:14px 26px;margin-top:18px}
+#lt-round .lr-wu-n .lr-at + .lr-meas{margin-top:4px}
+#lt-round .lr-wu-n .lr-meas + .lr-at{margin-top:14px}
+#lt-round .lr-strip{margin-top:8px}
+#lt-round .lr-wu-a{width:236px;max-width:100%}
+@container (min-width:460px){#lt-round .lr-wu{grid-template-columns:auto minmax(0,1fr);align-items:center}}
+#lt-round .lr-eq{margin-top:16px}
+#lt-round .lr-eqh{font-size:var(--t-fine);color:var(--muted);margin-bottom:6px}
+#lt-round .lr-eqb{font-family:var(--mono);font-size:var(--t-fine);line-height:1.75;color:var(--body);background:var(--code-bg);border:1px solid var(--rule);border-left:3px solid var(--sc);border-radius:10px;padding:9px 14px;white-space:pre-wrap;overflow-wrap:break-word;margin:0}
+#lt-round .lr-eqb .lr-eg{color:var(--lt-gain-t)}
+#lt-round .lr-eqb .lr-ea{color:var(--lt-agent-t);font-weight:500}
+#lt-round .lr-eqb sub{line-height:0}
+#lt-round .lr-eqb .lr-ss{display:inline-flex;flex-direction:column;vertical-align:.32em;line-height:.9;margin-right:.08em}
+#lt-round .lr-eqb .lr-ss sup,#lt-round .lr-eqb .lr-ss sub{vertical-align:baseline;line-height:.9}
+#lt-round .lr-ty-r{visibility:hidden}
+#lt-round .lr-ty-a.lr-cur{box-shadow:2px 0 0 var(--sc)}
+
+/* Confirm: start and edited on the check half, then the keep */
+#lt-round .lr-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:10px;font-size:var(--t-fine);color:var(--muted)}
+#lt-round .lr-legend > span{display:inline-flex;align-items:center;gap:6px}
+#lt-round .lr-sw{width:12px;height:12px;border-radius:3px;border:1.4px solid}
+#lt-round .lr-sw-g{background:var(--lt-gain);border-color:var(--lt-gain-e)}
+#lt-round .lr-sw-o{background:var(--lt-ours);border-color:var(--lt-ours-e)}
+#lt-round .lr-keep{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:var(--t-label);font-weight:600;color:var(--lt-ours-t);background:var(--lt-ours-l);border:1.5px solid var(--lt-ours-e);border-radius:999px;padding:5px 14px 5px 11px}
+#lt-round .lr-keep svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* while it plays: the five stations share one cell, so the box keeps the height of the tallest */
+#lt-round.lr-live .lr-stages{display:grid;grid-template-columns:minmax(0,1fr)}
+#lt-round.lr-live .lr-st{grid-area:1/1;border-top:0;visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s linear .45s;background:linear-gradient(180deg,var(--sc-l),var(--card) 62%)}
+#lt-round.lr-live .lr-st.cur{visibility:visible;opacity:1;transition:opacity .45s ease}
+#lt-round.lr-live [data-at]{opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+#lt-round.lr-live svg [data-at]{transform:none}
+#lt-round.lr-live [data-at].on{opacity:1;transform:none}
+#lt-round.lr-live .lr-reset *{transition:none!important}
+
+@media(max-width:940px){
+  #lt-round .lr-step{flex-direction:column;align-items:center;gap:6px;padding:12px 4px 11px;text-align:center}
+  #lt-round .lr-step small{display:none}
+  #lt-round .lr-step b{font-size:var(--t-fine)}
+  #lt-round .lr-step + .lr-step::before{display:none}
+  #lt-round .lr-pause{margin:0 10px 0 2px;width:30px;height:30px}
+}
+@media(max-width:860px){
+  #lt-round .lr-st{display:flex;flex-direction:column;align-items:stretch;padding:22px 18px 24px}
+  #lt-round .lr-wu{margin-top:14px}
+  #lt-round .lr-eq{margin-top:14px}
+  #lt-round .lr-say{display:contents}
+  #lt-round .lr-k{order:-3}
+  #lt-round .lr-st h4{order:-2}
+  #lt-round .lr-art{order:-1;margin-top:16px}
+  #lt-round .lr-q{margin-top:16px}
+}
+@media(max-width:420px){
+  #lt-round .lr-step:not([aria-current=true]) b{visibility:hidden}
+  #lt-round .lr-step b{overflow:visible}
+  #lt-round .lr-pause{margin:0 8px 0 0}
+  #lt-round .lr-step{padding:11px 2px 10px}
+}
+</style>
+<div class="lt-round pausable" id="lt-round">
+  <div class="lr-rail" role="group" aria-label="The five steps of the round"></div>
+  <div class="lr-stages">
+
+    <div class="lr-st lr-c0" data-name="Diagnose" data-turns="turn 4" data-dur="8600">
+      <div class="lr-art">
+        <p class="lr-at" data-at="0.1">Solutions degrade past the trained depth; answers hold</p>
+        <div class="ch lr-fig lt-js" id="lr-diag" role="img" aria-label="A schematic, not measured values: as the loops run, out to sixteen loops, the likelihood of the reference solutions and of their final answers. The solution is most likely at about four loops, the trained depth, and less likely after, especially past eight; the answer stays near its best through eight loops."></div>
+        <p class="lr-meas" data-at="6.2">Reads of 32 practice solutions: solution NLL lowest at <span class="nw">T = 4</span>, 1.05 at <span class="nw">T = 16</span>; answer NLL near its best through <span class="nw">T = 8</span>.</p>
+      </div>
+      <div class="lr-say">
+        <p class="lr-k" data-at="0">Diagnose<span>turn 4</span></p>
+        <h4 data-at="0.12">It diagnoses loop by loop.</h4>
+        <blockquote class="lr-q" data-at="2.4">&ldquo;Reference-solution likelihood improves strongly through loops 1&ndash;3, is nearly flat around loop 4, and then deteriorates, especially after loop 8.&rdquo;</blockquote>
+      </div>
+    </div>
+
+    <div class="lr-st lr-c1" data-name="Set aside" data-turns="turns 10, 43, 53" data-dur="9800">
+      <div class="lr-art">
+        <ol class="lr-chips">
+          <li class="lr-chip" data-at="0.15"><span class="lr-turn">turn 10</span><b><span>A residual channel with outsized gains</span></b><span class="lr-verdict">set aside</span><p class="lr-meas" data-at="1.6">Halving its layer-0 input: no better at <span class="nw">T = 12</span> or 16; removing it: worse at <span class="nw">T = 4</span>, 12 and 16.</p><i class="lr-tbar"></i></li>
+          <li class="lr-chip" data-at="0.3"><span class="lr-turn">turn 43</span><b><span>Halving the mean MLP direction</span></b><span class="lr-verdict">set aside</span><p class="lr-meas" data-at="4.4">Halving it in every layer: solution NLL 1.20 to 13.16 already at <span class="nw">T = 1</span>.</p><i class="lr-tbar"></i></li>
+          <li class="lr-chip" data-at="0.45"><span class="lr-turn">turn 53</span><b><span>Stop-token rows &times;0.8</span></b><span class="lr-verdict">set aside</span><p class="lr-meas" data-at="7.2">Helped a 48-item panel; on the full tune half &minus;1.2 points at <span class="nw">T = 4</span>, +0.2 at <span class="nw">T = 8</span>, and more generations cut.</p><i class="lr-tbar"></i></li>
+        </ol>
+      </div>
+      <div class="lr-say">
+        <p class="lr-k" data-at="0">Set aside<span>turns 10, 43, 53</span></p>
+        <h4 data-at="0.12">It sets aside hypotheses that the forward passes do not bear out.</h4>
+        <blockquote class="lr-q lr-qs" data-at="2.2"><span class="lr-qt">turn 10</span>&ldquo;Removing channel 199&rsquo;s layer-0 input worsens both four-loop and late-loop likelihood, so I&rsquo;ll discard that edit.&rdquo;</blockquote>
+        <blockquote class="lr-q lr-qs" data-at="5.0"><span class="lr-qt">turn 43</span>&ldquo;The mean-direction attenuation breaks the model even at loop 1: token NLL rises from 1.20 to 13.16 [&hellip;]&rdquo;</blockquote>
+        <blockquote class="lr-q lr-qs" data-at="7.8"><span class="lr-qt">turn 53</span>&ldquo;Suppressing termination mostly trades premature endings for overlong generations, so I will discard it.&rdquo;</blockquote>
+      </div>
+    </div>
+
+    <div class="lr-st lr-c2" data-name="Discover" data-turns="turn 67" data-dur="8200">
+      <div class="lr-art">
+        <p class="lr-at" data-at="0.1">By twelve loops: &ldquo;wait&rdquo; and repeats multiply</p>
+        <div class="ch lr-fig lt-js" id="lr-count" role="img" aria-label="The agent’s own count on the 150 MATH practice problems, at four and at twelve loops: “wait” is more than four times as frequent at twelve loops, and repeated 6-word spans rise from 8% at four loops to 39% at twelve."></div>
+        <p class="lr-meas" data-at="3.4">Its own count on the 150 MATH practice problems, <span class="nw">T = 4</span> vs 12: &ldquo;wait&rdquo; more than four times as frequent; repeated 6-word spans 8% to 39%.</p>
+      </div>
+      <div class="lr-say">
+        <p class="lr-k" data-at="0">Discover<span>turn 67</span></p>
+        <h4 data-at="0.12">It finds the hesitation itself.</h4>
+        <blockquote class="lr-q" data-at="2.0">&ldquo;Repetition grows sharply at high loop counts [&hellip;] and &ldquo;wait&rdquo; becomes much more frequent.&rdquo;</blockquote>
+      </div>
+    </div>
+
+    <div class="lr-st lr-c3" data-name="Edit" data-turns="turns 68, 72" data-dur="10600">
+      <div class="lr-art">
+        <p class="lr-lab" data-at="0.2"><b class="lr-g">24 MLP gains &times;1.1</b>the round&rsquo;s starting point</p>
+        <div class="ch lr-gains lt-js" id="lr-gains" role="img" aria-label="The 24 MLP gains, one for each layer, each multiplied by 1.1: the round’s starting point."></div>
+        <div class="lr-wu">
+          <div class="lr-wu-a">
+            <p class="lr-lab" data-at="0.9"><b>W<sub>U</sub>, the readout matrix</b>one row for each of its 49,152 tokens</p>
+            <div class="ch lr-strip lt-js" id="lr-strip" role="img" aria-label="The readout matrix, one row for each of the 49,152 tokens of the vocabulary. Five rows light up, those of the five hesitation tokens ␣wait, wait, ␣Wait, Wait and ␣Hmm, and are scaled by 0.8. Scaled by 0.6 instead, MATH accuracy at four loops falls from 31.3% to 28.1%, so the milder 0.8 is kept."></div>
+          </div>
+          <div class="lr-wu-n">
+            <p class="lr-at" data-at="3.8">Five hesitation-token rows &times;0.8<span>turn 68</span></p>
+            <p class="lr-meas" data-at="3.9">Keeps the five of eight spellings that are single tokens; changes 10,240 weights; leaves the loop computation unchanged.</p>
+            <p class="lr-at" data-at="5.7">The milder strength is kept<span>turn 72</span></p>
+            <p class="lr-meas" data-at="5.8">&times;0.6 lowers MATH accuracy at <span class="nw">T = 4</span> (31.3% to 28.1%); &times;0.8 keeps it.</p>
+          </div>
+        </div>
+      </div>
+      <div class="lr-say">
+        <p class="lr-k" data-at="0">Edit<span>turns 68, 72</span></p>
+        <h4 data-at="0.12">It writes the readout edit and keeps the milder of two strengths.</h4>
+        <div class="lr-eq" data-at="0.8">
+          <p class="lr-eqh">Eq. (5), the whole edit</p>
+          <pre class="lr-eqb" id="lr-eqb"><span class="lr-eg">g<span class="lr-ss"><sup>M</sup><sub>ℓ</sub></span> ← 1.1 · g<span class="lr-ss"><sup>M</sup><sub>ℓ</sub></span>  (ℓ = 1…24)</span>
+<span class="lr-ea">W<sub>U</sub>[v] ← 0.8 · W<sub>U</sub>[v]  (v ∈ five hesitation tokens)</span></pre>
+        </div>
+        <blockquote class="lr-q lr-qs" data-at="4.2"><span class="lr-qt">turn 68</span>&ldquo;I will test a narrow readout edit that discourages those hesitation markers, without changing the internal recurrence or forcing an answer.&rdquo;</blockquote>
+        <blockquote class="lr-q lr-qs" data-at="7.7"><span class="lr-qt">turn 72</span>&ldquo;the stronger version is not clearly better [&hellip;] I will therefore validate the milder 0.8 version, giving priority to preserving the trained range.&rdquo;</blockquote>
+      </div>
+    </div>
+
+    <div class="lr-st lr-c4" data-name="Confirm" data-turns="turn 74" data-dur="8800">
+      <div class="lr-art">
+        <p class="lr-at" data-at="0.1">Confirmed on both halves</p>
+        <div class="ch lr-fig lt-js" id="lr-check" role="img" aria-label="Accuracy on the held-back check half, at the round’s start and after the edit: 65.2 to 69.2 at four loops, 47.7 to 54.7 at eight and 18.7 to 26.3 at twelve. Up at every loop count scored, the edit is kept."></div>
+        <div class="lr-legend" data-at="0.3"><span><i class="lr-sw lr-sw-g"></i>start, gain &times;1.1</span><span><i class="lr-sw lr-sw-o"></i>edited</span><span class="lr-keep" data-at="3.6"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.4 5.6 10.4 11.5 3.8"/></svg>keep</span></div>
+        <p class="lr-meas" data-at="3.9">Tune half: +2.3, +4.2 and +10.0 points at <span class="nw">T = 4</span>, 8 and 12; check half: word and competition problems up at every loop count scored.</p>
+      </div>
+      <div class="lr-say">
+        <p class="lr-k" data-at="0">Confirm<span>turn 74</span></p>
+        <h4 data-at="0.12">It keeps only what both halves of the practice set confirm.</h4>
+        <blockquote class="lr-q" data-at="2.2">&ldquo;Unlike the earlier stopping-token edit, its benefit survived expansion beyond the screening panel.&rdquo;</blockquote>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script>
+(function(){
+  /* One round of the agent in five stations, played one at a time from the rail; numbers are read from the data block
+     (check half, the edit, the agent's measured lines). Under reduced motion all five stations are shown, finished. */
+  function boot(){
+    var box=document.getElementById('lt-round'), src=document.getElementById('lt-data');
+    if(!box||!src||box.getAttribute('data-ready'))return;
+    box.setAttribute('data-ready','1');
+    var D=JSON.parse(src.textContent), RD=D.round, E=D.edit, CK=D.check, TR=D.trained;
+    var still=document.body.classList.contains('no-anim')||!('IntersectionObserver' in window)||!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var PI=Math.PI;
+    function $(s,r){return (r||box).querySelector(s);}
+    function $$(s,r){return [].slice.call((r||box).querySelectorAll(s));}
+    function R(v){return Math.round(v*10)/10;}
+    function cl(v,a,b){return v<a?a:(v>b?b:v);}
+    function seg(t,a,b){return cl((t-a)/(b-a),0,1);}
+    function eo(p){return 1-Math.pow(1-cl(p,0,1),3);}
+    function eio(p){p=cl(p,0,1);return p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}
+    function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function AT(v){return ' data-at="'+v+'"';}
+    function tx(x,y,s,cls,anc,extra){return '<text x="'+R(x)+'" y="'+R(y)+'"'+(cls?' class="'+cls+'"':'')+(anc?' text-anchor="'+anc+'"':'')+(extra||'')+'>'+s+'</text>';}
+    function rc(x,y,w,h,r,cls,extra){return '<rect x="'+R(x)+'" y="'+R(y)+'" width="'+R(Math.max(0,w))+'" height="'+R(Math.max(0,h))+'"'+(r?' rx="'+r+'"':'')+(cls?' class="'+cls+'"':'')+(extra||'')+'/>';}
+    function ln(x1,y1,x2,y2,cls,extra){return '<line x1="'+R(x1)+'" y1="'+R(y1)+'" x2="'+R(x2)+'" y2="'+R(y2)+'" class="'+cls+'"'+(extra||'')+'/>';}
+    function svg(W,H,inner){W=Math.round(W);H=Math.round(H);return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true">'+inner+'</svg>';}
+    function put(el,v){if(el&&el.textContent!==v)el.textContent=v;}
+    function smooth(P){var d='M'+R(P[0][0])+' '+R(P[0][1]);for(var i=0;i<P.length-1;i++){var p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
+      d+='C'+R(p1[0]+(p2[0]-p0[0])/6)+' '+R(p1[1]+(p2[1]-p0[1])/6)+' '+R(p2[0]-(p3[0]-p1[0])/6)+' '+R(p2[1]-(p3[1]-p1[1])/6)+' '+R(p2[0])+' '+R(p2[1]);}return d;}
+    var st=$$('.lr-st');
+    function reveal(s,t){(s._at||[]).forEach(function(p){p[0].classList.toggle('on',t>=p[1]);});}
+    function collect(s){s._at=$$('[data-at]',s).map(function(e){return [e,parseFloat(e.getAttribute('data-at'))];});}
+
+    /* ---- 1 Diagnose: a schematic of the per-loop likelihoods (the paper draws them as a schematic too), driven by a
+       bead that runs one lap a loop round a ring of the 24 layers ---- */
+    var SOL=[.10,.50,.71,.76,.745,.73,.715,.69,.65,.60,.545,.49,.43,.37,.31,.25];
+    var ANS=[.22,.66,.83,.86,.865,.865,.865,.86,.845,.82,.79,.755,.715,.67,.625,.58];
+    var NL=SOL.length, A1=null;
+    function drawDiag(){
+      var el=$('#lr-diag');A1=null;if(!el)return;var W=Math.round(el.clientWidth);if(W<60)return;
+      var side=W>=440, Rr=side?64:50, k=0.5, h=side?18:15, n=E.layers, rin=Rr*0.7, rm=(rin+Rr)/2, o='', cx, cy, H, px0, px1, py0, py1, lap;
+      if(side){H=248;cx=Rr+6;cy=66+h+Rr*k;px0=2*Rr+52;px1=W-4;py0=52;py1=H-46;lap=[cx,cy+Rr*k+32,'middle'];}
+      else{cx=Rr+4;cy=8+h+Rr*k;var top=cy+Rr*k+24;py0=top+44;py1=py0+128;H=py1+46;px0=4;px1=W-4;lap=[2*Rr+28,cy-h/2+6,'start'];}
+      var X=function(l){return px0+(l-1)/(NL-1)*(px1-px0);}, Y=function(v){return py1-v*(py1-py0);};
+      o+='<defs><clipPath id="lr-clip-d"><rect x="'+R(px0-4)+'" y="0" width="0" height="'+H+'"/></clipPath></defs>';
+      o+=rc(X(TR),py0,px1-X(TR),py1-py0,0,'lr-band',AT(0.2));
+      o+=ln(px0,py1,px1,py1,'ax',AT(0.2))+ln(px0,py0-4,px0,py1,'ax',AT(0.2));
+      o+=ln(X(TR),py0-4,X(TR),py1,'lr-td',AT(0.2));
+      o+=tx(px0,py0-30,'likelihood','sm',null,AT(0.2));
+      o+=tx(X(TR)+6,py0-10,'trained depth','sm',null,AT(0.2));
+      o+='<g'+AT(0.2)+'><rect class="lr-tag" x="0" y="'+R(py0-46)+'" width="10" height="20" rx="10"/>'+tx(0,py0-31.5,'schematic','sm lr-tagt','middle')+'</g>';
+      for(var i=1;i<=NL;i++)o+=ln(X(i),py1,X(i),py1+5,'lr-tk',AT(0.2)+' data-n="'+i+'"');
+      [4,8,12,16].forEach(function(v){o+=tx(X(v),py1+19,v,'sm','middle',AT(0.2));});
+      o+=tx((px0+px1)/2,py1+37,'loop','sm','middle',AT(0.2));
+      var PA=ANS.map(function(v,i){return [X(i+1),Y(v)];}), PS=SOL.map(function(v,i){return [X(i+1),Y(v)];});
+      o+='<g clip-path="url(#lr-clip-d)"><path class="lr-ans" d="'+smooth(PA)+'"/><path class="lr-sol" d="'+smooth(PS)+'"/></g>';
+      o+='<circle class="lr-dot-a" r="4.5" cx="'+R(PA[0][0])+'" cy="'+R(PA[0][1])+'"/><circle class="lr-dot-s" r="4.5" cx="'+R(PS[0][0])+'" cy="'+R(PS[0][1])+'"/>';
+      var la=1+(px1-58-px0)/(px1-px0)*(NL-1), li=Math.floor(la)-1, lv=ANS[li]+(ANS[li+1]-ANS[li])*(la-1-li);
+      o+=tx(px1,Y(lv)-8,'answer','sm lr-t-a','end',AT(6.1));
+      o+=tx(px1,Y(SOL[NL-1])+20,'solution','sm lr-t-s','end',AT(6.1));
+      var pl=[];for(var j=0;j<n;j++){var th=PI/2+j*2*PI/n,c=Math.cos(th),s=Math.sin(th);pl.push({j:j,th:th,s:s,
+        pts:R(cx+rin*c)+','+R(cy+rin*s*k)+' '+R(cx+Rr*c)+','+R(cy+Rr*s*k)+' '+R(cx+Rr*c)+','+R(cy+Rr*s*k-h)+' '+R(cx+rin*c)+','+R(cy+rin*s*k-h)});}
+      pl.sort(function(a,b){return a.s-b.s;});
+      var poly=function(p){return '<polygon class="lr-pl" points="'+p.pts+'" data-p="'+p.j+'"/>';}, bead='<circle class="lr-halo" r="10"/><circle class="lr-core" r="4.2"/>';
+      o+='<ellipse class="lr-path" cx="'+R(cx)+'" cy="'+R(cy-h/2)+'" rx="'+R(rm)+'" ry="'+R(rm*k)+'"/>';
+      o+='<g>'+pl.filter(function(p){return p.s<0;}).map(poly).join('')+'</g>';
+      o+='<g>'+pl.filter(function(p){return p.s>=0;}).map(poly).join('')+'</g><g class="lr-bd">'+bead+'</g>';
+      o+=tx(lap[0],lap[1],'<tspan class="lr-lapw">loop</tspan> <tspan class="lr-lapn">1</tspan>','lr-lap',lap[2]);
+      el.innerHTML=svg(W,H,o);
+      var tag=$('.lr-tagt',el), tw=tag.getComputedTextLength()+20, tr=$('.lr-tag',el);tr.setAttribute('x',R(px1-tw));tr.setAttribute('width',R(tw));tag.setAttribute('x',R(px1-tw/2));
+      var plates=[];$$('.lr-pl',el).forEach(function(p){var q=pl.filter(function(z){return z.j===+p.getAttribute('data-p');})[0];plates.push({el:p,th:q.th,base:q.s<0?0.32:0.7});});
+      A1={el:el,X:X,PA:PA,PS:PS,cx:cx,cy:cy,rm:rm,k:k,h:h,plates:plates,clip:$('#lr-clip-d rect',el),ticks:$$('.lr-tk',el),beads:$$('.lr-bd',el),
+        dots:[$('.lr-dot-a',el),$('.lr-dot-s',el)],lap:$('.lr-lap',el),lapn:$('.lr-lapn',el)};
+    }
+    function at1(P,L){var x=cl(L,1,NL)-1, i=Math.min(NL-2,Math.floor(x)), f=x-i;return [P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f];}
+    function setDiag(t){
+      var a=A1;if(!a)return;var L=NL*seg(t,0.6,6.0), ph=PI/2+2*PI*L, run=L>0&&L<NL;
+      a.clip.setAttribute('width',R(Math.max(0,a.X(cl(L,1,NL))-a.X(1)+4)));
+      var pa=at1(a.PA,L), ps=at1(a.PS,L);a.dots[0].setAttribute('cx',R(pa[0]));a.dots[0].setAttribute('cy',R(pa[1]));a.dots[1].setAttribute('cx',R(ps[0]));a.dots[1].setAttribute('cy',R(ps[1]));
+      a.dots.forEach(function(d){d.style.opacity=L>=1?1:0;});
+      a.ticks.forEach(function(tk,i){tk.classList.toggle('lit',i+1<=L+0.001);});
+      var bx=a.cx+a.rm*Math.cos(ph), by=a.cy+a.rm*Math.sin(ph)*a.k-a.h/2, past=L>TR;
+      a.beads.forEach(function(b){b.setAttribute('transform','translate('+R(bx)+' '+R(by)+')');b.style.opacity=R((0.55+0.45*(Math.sin(ph)+1)/2)*100)/100;b.classList.toggle('lr-past',past);});
+      a.plates.forEach(function(p){var d=((ph-p.th)%(2*PI)+2*PI)%(2*PI), g=run?Math.max(0,1-d/1.9):0;p.el.style.fillOpacity=R(Math.min(1,p.base+0.6*g)*100)/100;});
+      put(a.lapn,String(Math.max(1,Math.min(NL,Math.ceil(L-0.0001)))));a.lap.classList.toggle('lr-past',past);
+    }
+
+    /* ---- 3 Discover: the agent's own count, four loops against twelve ---- */
+    var M3=/spans (\d+)% to (\d+)%/.exec(RD[4].measured), P4=M3?+M3[1]:0, P12=M3?+M3[2]:0, WORDS={two:2,three:3,four:4,five:5,six:6};
+    var MX=/more than (\w+) times/.exec(RD[4].measured), TIMES=MX&&WORDS[MX[1]]?WORDS[MX[1]]:0, A3=null;
+    function drawCount(){
+      var el=$('#lr-count');A3=null;if(!el)return;var W=Math.round(el.clientWidth);if(W<60)return;
+      var H=W<420?236:216, base=H-38, top=46, av=base-top, gw=W/2, bw=Math.min(52,gw*0.25), gp=10, o='', bars=[];
+      var g=[{c:gw/2,t:'“wait”'},{c:gw*1.5,t:'repeated 6-word spans'}];
+      var full=av*0.88, u=full/(TIMES*1.16), sc=full/(P12*1.06);
+      g.forEach(function(G,gi){
+        var x4=G.c-gp/2-bw, x12=G.c+gp/2;
+        o+=tx(G.c,16,G.t,'lr-ink','middle',AT(0.2));
+        o+=ln(G.c-gw*0.36,base,G.c+gw*0.36,base,'ax',AT(0.2));
+        o+=tx(x4+bw/2,base+19,'T = 4','sm','middle',AT(0.2))+tx(x12+bw/2,base+19,'T = 12','sm','middle',AT(0.2));
+        var h4=gi?P4*sc:u, h12=gi?P12*sc:TIMES*u;
+        o+=rc(x4,base,bw,0,3,'lr-b4',' data-b="'+gi+'4"')+rc(x12,base,bw,0,3,'lr-b12',' data-b="'+gi+'12"');
+        bars.push({k:gi+'4',h:h4,a:0.5,b:1.3},{k:gi+'12',h:h12,a:1.8,b:3.0});
+        if(gi){o+=tx(x4+bw/2,base-h4-8,P4+'%','lr-t-a mid','middle',AT(1.3));o+=tx(x12+bw/2,base-h12-8,P12+'%','lr-t-h mid','middle',AT(3.0));}
+        else{var hx=TIMES*u*1.16;o+='<path class="lr-bx" d="M'+R(x12)+' '+R(base-h12)+'V'+R(base-hx)+'M'+R(x12+bw)+' '+R(base-h12)+'V'+R(base-hx)+'"'+AT(3.0)+'/>';
+          o+=tx(x12+bw/2,base-hx-9,'more than '+TIMES+'×','lr-t-h mid','middle',AT(3.0));}
+      });
+      el.innerHTML=svg(W,H,o);
+      A3={base:base,bars:bars.map(function(b){b.el=$('[data-b="'+b.k+'"]',el);return b;})};
+    }
+    function setCount(t){
+      var a=A3;if(!a)return;
+      a.bars.forEach(function(b){var hh=b.h*eo(seg(t,b.a,b.b));b.el.setAttribute('y',R(a.base-hh));b.el.setAttribute('height',R(hh));});
+    }
+
+    /* ---- 4 Edit: the 24 gains of the starting point; the readout matrix, where five rows light and shrink ---- */
+    var POS=[0.119,0.285,0.454,0.679,0.851], M6=/×(\d\.\d+) lowers/.exec(RD[6].measured), STRONG=M6?+M6[1]:E.readout, A4=null;
+    function drawGains(){
+      var el=$('#lr-gains');if(!el)return null;var W=Math.round(el.clientWidth);if(W<60)return null;
+      var n=E.layers, gp=W>400?4:2.5, bw=(W-(n-1)*gp)/n, base=30, hb=20, H=48, o='';
+      for(var i=0;i<n;i++)o+=rc(i*(bw+gp),base-hb,bw,hb,Math.min(3,bw/3),'lr-gn',' data-g="'+i+'"');
+      o+=ln(-3,base-hb,W+3,base-hb,'lr-g1',AT(0.2));
+      o+=tx(0,H-2,'layer 1','sm lr-faint',null,AT(0.2))+tx(W,H-2,'layer '+n,'sm lr-faint','end',AT(0.2));
+      el.innerHTML=svg(W,H,o);
+      return {base:base,hb:hb,g:$$('[data-g]',el)};
+    }
+    function drawStrip(){
+      var el=$('#lr-strip');if(!el)return null;var W=Math.round(el.clientWidth);if(W<60)return null;
+      var S=54, H=box.querySelector('.lr-c3 .lr-art').clientWidth<460?150:208, o='';
+      o+='<defs><pattern id="lr-rows" width="6" height="3" patternUnits="userSpaceOnUse"><line class="lr-wu-l" x1="0" y1="1.5" x2="6" y2="1.5"/></pattern></defs>';
+      o+='<g'+AT(0.9)+'>'+rc(0,0,S,H,4,'lr-wu-f')+rc(1.5,1.5,S-3,H-3,3,'',' fill="url(#lr-rows)"')+'</g>';
+      POS.forEach(function(f,i){var y=f*H, a=1.6+i*0.22;
+        o+=rc(0,y-2.5,S,5,1.5,'lr-rg',' data-rg="'+i+'"');
+        o+=rc(0,y-2.5,S,5,1.5,'lr-row',' data-r="'+i+'"');
+        o+=ln(S+4,y,S+15,y,'lr-ld',AT(a));
+        o+='<g'+AT(a)+'><rect class="lr-tokb" x="'+(S+19)+'" y="'+R(y-10.5)+'" width="10" height="21" rx="5" data-tb="'+i+'"/>'+tx(S+26,y+4.5,esc(E.tokens[i]),'sm lr-tok',null,' data-tt="'+i+'"')+'</g>';
+        o+=tx(S+100,y+4.5,'','sm lr-fac',null,' data-f="'+i+'"');
+      });
+      el.innerHTML=svg(Math.min(W,236),H,o);
+      var mx=0;$$('[data-tt]',el).forEach(function(t,i){var w=t.getComputedTextLength();mx=Math.max(mx,w);$('[data-tb="'+i+'"]',el).setAttribute('width',R(w+14));});
+      $$('[data-f]',el).forEach(function(f){f.setAttribute('x',R(S+19+mx+14+10));});
+      return {S:S,rows:$$('[data-r]',el),ghost:$$('[data-rg]',el),fac:$$('[data-f]',el)};
+    }
+    function prepType(el){
+      if(!el)return null;if(el._ty)return el._ty;var nodes=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),nd;while((nd=w.nextNode()))nodes.push(nd);
+      var parts=nodes.map(function(x){var a=document.createElement('span'),r=document.createElement('span'),s=x.nodeValue;a.className='lr-ty-a';r.className='lr-ty-r';r.textContent=s;x.parentNode.replaceChild(r,x);r.parentNode.insertBefore(a,r);return {a:a,r:r,s:s};});
+      var total=0;parts.forEach(function(p){total+=p.s.length;});
+      el._ty={total:total,set:function(kk){var left=kk;parts.forEach(function(p){var c=Math.max(0,Math.min(p.s.length,left));left-=p.s.length;put(p.a,p.s.slice(0,c));put(p.r,p.s.slice(c));
+        p.a.classList.toggle('lr-cur',kk<total&&c>0&&(c<p.s.length||left===0));});}};
+      return el._ty;
+    }
+    function drawEdit(){A4={g:drawGains(),s:drawStrip(),ty:still?null:prepType($('#lr-eqb'))};}
+    function setEdit(t){
+      var a=A4;if(!a)return;
+      if(a.g)a.g.g.forEach(function(r,i){var f=1+(E.gain-1)*eo(seg(t,0.4+i*0.025,0.95+i*0.025)), hh=a.g.hb*f;r.setAttribute('y',R(a.g.base-hh));r.setAttribute('height',R(hh));});
+      if(a.s){var sh=1-(1-E.readout)*eio(seg(t,3.2,4.0))-(E.readout-STRONG)*eio(seg(t,5.6,6.2))+(E.readout-STRONG)*eio(seg(t,7.4,8.0)), strong=t>=5.6&&t<7.4, edited=t>=3.2&&!strong;
+        a.s.rows.forEach(function(r,i){var lit=t>=1.6+i*0.22;r.style.opacity=lit?1:0;r.setAttribute('width',R(a.s.S*sh));r.classList.toggle('lr-ed',edited);});
+        a.s.ghost.forEach(function(g){g.style.opacity=t>=3.2?1:0;});
+        var fv=t<3.6?'':(t>=5.7&&t<7.5?'×'+STRONG:'×'+E.readout);
+        a.s.fac.forEach(function(f){put(f,fv);f.classList.toggle('lr-hot',t>=5.7&&t<7.5);});}
+      if(a.ty)a.ty.set(Math.round(a.ty.total*seg(t,1.0,3.8)));
+    }
+
+    /* ---- 5 Confirm: the check half at the start of the round and after the edit, then the keep ---- */
+    var A5=null;
+    function drawCheck(){
+      var el=$('#lr-check');A5=null;if(!el)return;var W=Math.round(el.clientWidth);if(W<60)return;
+      var Ts=['4','8','12'], H=W<420?232:212, base=H-30, top=46, av=base-top, vmax=75, bw=Math.min(44,W/3*0.25), gp=6, o='', pairs=[];
+      var hy=function(v){return v/vmax*av;};
+      o+=tx(0,14,'held-back check half, accuracy (%)','sm',null,AT(0.2));
+      o+=ln(0,base,W,base,'ax',AT(0.2));
+      Ts.forEach(function(T,j){var c=W*(j+0.5)/3, xs=c-gp/2-bw, xe=c+gp/2, v=CK[T];
+        o+=tx(c,base+19,'T = '+T,'sm','middle',AT(0.2));
+        o+=rc(xs,base,bw,0,3,'lr-bs',' data-s="'+j+'"')+rc(xe,base,bw,0,3,'lr-be',' data-e="'+j+'"');
+        o+=tx(xs+bw/2,base-hy(v[0])-8,v[0].toFixed(1),'sm lr-t-g','middle',AT(1.25+j*0.12));
+        o+=tx(xe+bw/2,base-hy(v[1])-8,v[1].toFixed(1),'lr-t-o','middle',AT(R(2.8+j*0.25)));
+        pairs.push({v:v,a:0.4+j*0.12,b:1.1+j*0.12,c:1.7+j*0.25});
+      });
+      el.innerHTML=svg(W,H,o);
+      A5={base:base,hy:hy,p:pairs.map(function(p,j){p.s=$('[data-s="'+j+'"]',el);p.e=$('[data-e="'+j+'"]',el);return p;})};
+    }
+    function setCheck(t){
+      var a=A5;if(!a)return;
+      a.p.forEach(function(p){var hs=a.hy(p.v[0])*eo(seg(t,p.a,p.b)), r=eio(seg(t,p.c,p.c+1.0)), ve=p.v[0]+(p.v[1]-p.v[0])*r, he=a.hy(ve);
+        p.s.setAttribute('y',R(a.base-hs));p.s.setAttribute('height',R(hs));
+        p.e.style.opacity=t>=p.c-0.3?1:0;p.e.setAttribute('y',R(a.base-he));p.e.setAttribute('height',R(he));});
+    }
+
+    /* ---- 2 Set aside: each hypothesis is tested, its measured line comes in, then it is struck through ---- */
+    var chips=$$('.lr-chip');
+    function setChips(t){chips.forEach(function(c,k){var a=0.6+2.8*k, p=seg(t,a,a+1.0), b=$('.lr-tbar',c);
+      if(b){b.style.width=(p*100)+'%';b.style.opacity=(p>0&&t<a+1.5)?1:0;}
+      c.classList.toggle('lr-testing',t>=a&&t<a+1.5);c.classList.toggle('lr-struck',t>=a+1.5);});}
+
+    var S=[{draw:drawDiag,set:setDiag},{draw:function(){},set:setChips},{draw:drawCount,set:setCount},{draw:drawEdit,set:setEdit},{draw:drawCheck,set:setCheck}];
+    st.forEach(function(s,i){S[i].el=s;S[i].dur=parseFloat(s.getAttribute('data-dur'))||8000;});
+    function drawAll(){S.forEach(function(x){x.draw();collect(x.el);});}
+    function apply(i,t){reveal(S[i].el,t);S[i].set(t);}
+
+    if(still){box.classList.add('lr-still');
+      var done=function(){drawAll();S.forEach(function(x,i){apply(i,1e6);});};done();
+      var rw0=window.innerWidth;window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-rw0)<24)return;rw0=window.innerWidth;done();});
+      if(document.fonts&&document.fonts.ready)document.fonts.ready.then(done);
+      return;}
+
+    /* the player: one station at a time, a running line on its step, a pause and resume button; stops off screen */
+    var rail=$('.lr-rail');
+    rail.innerHTML=st.map(function(s,i){return '<button type="button" class="lr-step lr-c'+i+'" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(s.getAttribute('data-name'))+'</b><small>'+esc(s.getAttribute('data-turns'))+'</small></span><i></i></button>';}).join('')+'<button type="button" class="lr-pause"></button>';
+    box.classList.add('lr-live');
+    drawAll();
+    var steps=$$('.lr-step',rail), btn=$('.lr-pause',rail), cur=0, el=0, playing=true, vis=false, raf=0, last=0, manual=false, hold=false;
+    var ICON={pause:'<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg>',
+      resume:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>'};
+    function mark(){btn.innerHTML=playing?ICON.pause:ICON.resume;btn.setAttribute('aria-label',playing?'Pause the round':'Resume the round');}
+    function bar(){var u=$('i',steps[cur]);u.style.width=(manual?0:cl(el/S[cur].dur,0,1)*100)+'%';}
+    function frame(now){raf=0;if(!playing||!vis||hold)return;var dt=last?Math.min(64,now-last):16;last=now;el+=dt;
+      if(el>=S[cur].dur){go((cur+1)%S.length);return;}
+      apply(cur,el/1000);bar();raf=requestAnimationFrame(frame);}
+    function kick(){if(!raf&&playing&&vis){last=0;raf=requestAnimationFrame(frame);}}
+    function go(i){cur=i;el=0;manual=!playing;
+      st.forEach(function(s,k){s.classList.toggle('cur',k===i);});
+      steps.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false');b.classList.toggle('done',k<i);var u=$('i',b);u.style.width='';});
+      var s=S[i].el;s.classList.add('lr-reset');apply(i,0);void s.offsetWidth;s.classList.remove('lr-reset');
+      if(manual)apply(i,1e6);
+      bar();mark();kick();}
+    rail.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+      if(b===btn){playing=!playing;if(playing&&manual){go(cur);return;}mark();kick();return;}
+      go(+b.getAttribute('data-i'));});
+    go(0);
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting&&es[0].intersectionRatio>=0.2;if(v===vis)return;vis=v;kick();},{threshold:[0,0.2]}).observe(box);
+    var rw=window.innerWidth;
+    function redraw(){drawAll();S.forEach(function(x,i){if(i!==cur)apply(i,0);});apply(cur,manual?1e6:el/1000);}
+    window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-rw)<24)return;rw=window.innerWidth;redraw();});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
+    box._seek=function(i,t){hold=true;go(i);el=t*1000;apply(i,t);bar();};
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
