@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-17",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-17T20:00:54Z",
+  "_refreshed": "2026-12-17T21:18:50Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7741,
+  "_total": 7743,
   "_days": 30,
   "_range": "Nov. 18th - Dec. 17th",
   "locations": [
@@ -90,7 +90,7 @@
     {
       "code": "US",
       "name": "Massachusetts, US",
-      "count": 176,
+      "count": 177,
       "cx": 108.5,
       "cy": 41.8,
       "r": 2.81
@@ -130,7 +130,7 @@
     {
       "code": "US",
       "name": "Virginia, US",
-      "count": 147,
+      "count": 148,
       "cx": 101.3,
       "cy": 46.3,
       "r": 2.72
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4263
+      "count": 4265
     },
     {
       "code": "IN",
@@ -1016,7 +1016,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Massachusetts",
-      "count": 176,
+      "count": 177,
       "located": true
     },
     {
@@ -1037,7 +1037,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Virginia",
-      "count": 147,
+      "count": 148,
       "located": true
     },
     {
@@ -1176,7 +1176,7 @@
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1493
+      "count": 1495
     },
     {
       "path": "/cv",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 908
+      "count": 909
     },
     {
       "name": "t.co",
@@ -1338,7 +1338,7 @@
     {
       "name": "scholar.google.com",
       "id": "scholar.google.com",
-      "count": 139
+      "count": 140
     },
     {
       "name": "www.jiajunfan.com/publications",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4919
+      "count": 4920
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2426
+      "count": 2427
     },
     {
       "name": "(unknown)",
@@ -1457,12 +1457,12 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2244
+      "count": 2245
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1592
+      "count": 1593
     },
     {
       "name": "Android",
@@ -1599,21 +1599,54 @@
     },
     {
       "day": "2026-12-17",
-      "n": 35
+      "n": 37
     }
   ],
   "periods": {
-    "today": 35,
+    "today": 37,
     "yesterday": 77,
-    "d7": 485,
+    "d7": 487,
     "d7_prev": 929,
-    "d30": 7741,
+    "d30": 7743,
     "d30_prev": 715,
-    "day_frac": 0.5,
+    "day_frac": 0.554,
     "yesterday_day": "2026-12-16"
   },
-  "_last_visit": "2026-12-17 11:58",
+  "_last_visit": "2026-12-17 13:06",
   "recent": [
+    {
+      "date": "2026-12-17 13:06",
+      "ts": "2026-12-17T21:06:02Z",
+      "loc": "Massachusetts, US",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Chrome 158",
+      "system": "Windows 10",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2026-12-17 12:03",
+      "ts": "2026-12-17T20:03:50Z",
+      "loc": "Illinois, US",
+      "path": "/",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": false
+    },
+    {
+      "date": "2026-12-17 12:00",
+      "ts": "2026-12-17T20:00:06Z",
+      "loc": "Virginia, US",
+      "path": "/",
+      "ref": "scholar.google.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 26.6",
+      "screen": "420px",
+      "first": true
+    },
     {
       "date": "2026-12-17 11:58",
       "ts": "2026-12-17T19:58:42Z",
@@ -1910,41 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1728px",
       "first": true
-    },
-    {
-      "date": "2026-12-17 09:31",
-      "ts": "2026-12-17T17:31:16Z",
-      "loc": "United States",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 26.6",
-      "screen": "402px",
-      "first": true
-    },
-    {
-      "date": "2026-12-17 09:30",
-      "ts": "2026-12-17T17:30:57Z",
-      "loc": "United States",
-      "path": "/",
-      "ref": "",
-      "browser": "Safari 11.0",
-      "system": "iOS 26.6",
-      "screen": "402px",
-      "first": true
-    },
-    {
-      "date": "2026-12-17 09:28",
-      "ts": "2026-12-17T17:28:04Z",
-      "loc": "Peru",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": false
     }
   ],
-  "_recent_total": 15561,
+  "_recent_total": 15564,
   "_recent_shown": 30
 }
