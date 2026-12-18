@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-18",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-18T12:18:30Z",
+  "_refreshed": "2026-12-18T13:18:15Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7661,
+  "_total": 7662,
   "_days": 30,
   "_range": "Nov. 19th - Dec. 18th",
   "locations": [
@@ -210,10 +210,10 @@
     {
       "code": "NL",
       "name": "Netherlands",
-      "count": 65,
+      "count": 66,
       "cx": 185.5,
       "cy": 31.9,
-      "r": 2.41
+      "r": 2.42
     },
     {
       "code": "US",
@@ -552,7 +552,7 @@
     {
       "code": "NL",
       "name": "Netherlands",
-      "count": 65
+      "count": 66
     },
     {
       "code": "AU",
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 4039
+      "count": 4040
     },
     {
       "path": "/",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4947
+      "count": 4948
     },
     {
       "name": "Safari",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1617
+      "count": 1618
     },
     {
       "name": "Android",
@@ -1599,21 +1599,32 @@
     },
     {
       "day": "2026-12-18",
-      "n": 5
+      "n": 6
     }
   ],
   "periods": {
-    "today": 5,
+    "today": 6,
     "yesterday": 81,
-    "d7": 458,
+    "d7": 459,
     "d7_prev": 846,
-    "d30": 7661,
+    "d30": 7662,
     "d30_prev": 781,
-    "day_frac": 0.179,
+    "day_frac": 0.221,
     "yesterday_day": "2026-12-17"
   },
-  "_last_visit": "2026-12-18 02:22",
+  "_last_visit": "2026-12-18 05:07",
   "recent": [
+    {
+      "date": "2026-12-18 05:07",
+      "ts": "2026-12-18T13:07:14Z",
+      "loc": "Netherlands",
+      "path": "/projects/self-rewriting",
+      "ref": "app.raindrop.io",
+      "browser": "Chrome 155",
+      "system": "Windows 10",
+      "screen": "1646px",
+      "first": true
+    },
     {
       "date": "2026-12-18 02:22",
       "ts": "2026-12-18T10:22:23Z",
@@ -1932,19 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": false
-    },
-    {
-      "date": "2026-12-17 20:24",
-      "ts": "2026-12-18T04:24:32Z",
-      "loc": "Canada",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1280px",
-      "first": true
     }
   ],
-  "_recent_total": 15643,
+  "_recent_total": 15644,
   "_recent_shown": 30
 }
