@@ -23,6 +23,7 @@ layout: null
 {%- assign lead = content | replace: '</p>', ' ' | remove: '<p>' | remove: '<strong>' | remove: '</strong>' | remove: '<em>' | remove: '</em>' | strip_newlines | strip -%}
 {%- assign short = page.title | split: ':' | first | strip -%}
 {%- if short.size > 48 -%}{%- assign short = 'Paper' -%}{%- endif -%}
+{%- if page.short and page.short != '' -%}{%- assign short = page.short -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
