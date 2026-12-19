@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-19",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-19T08:18:30Z",
+  "_refreshed": "2026-12-19T09:18:47Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7376,
+  "_total": 7377,
   "_days": 30,
   "_range": "Nov. 20th - Dec. 19th",
   "locations": [
@@ -42,7 +42,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 300,
+      "count": 301,
       "cx": 283.8,
       "cy": 82.7,
       "r": 3.12
@@ -507,7 +507,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 300
+      "count": 301
     },
     {
       "code": "CA",
@@ -1261,7 +1261,7 @@
     {
       "path": "/projects/audiorsi",
       "title": "AudioRSI — Recursively Self-Improving Audio Reasoners | Jiajun Fan",
-      "count": 17
+      "count": 18
     },
     {
       "path": "/projects/procedure-aware-rl",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 888
+      "count": 889
     },
     {
       "name": "t.co",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4952
+      "count": 4953
     },
     {
       "name": "Safari",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1628
+      "count": 1629
     },
     {
       "name": "Android",
@@ -1599,21 +1599,32 @@
     },
     {
       "day": "2026-12-19",
-      "n": 1
+      "n": 2
     }
   ],
   "periods": {
-    "today": 1,
+    "today": 2,
     "yesterday": 47,
-    "d7": 452,
+    "d7": 453,
     "d7_prev": 777,
-    "d30": 7376,
+    "d30": 7377,
     "d30_prev": 1049,
-    "day_frac": 0.013,
+    "day_frac": 0.054,
     "yesterday_day": "2026-12-18"
   },
-  "_last_visit": "2026-12-19 00:02",
+  "_last_visit": "2026-12-19 01:11",
   "recent": [
+    {
+      "date": "2026-12-19 01:11",
+      "ts": "2026-12-19T09:11:33Z",
+      "loc": "Singapore",
+      "path": "/projects/audiorsi",
+      "ref": "Google",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "1463px",
+      "first": true
+    },
     {
       "date": "2026-12-19 00:02",
       "ts": "2026-12-19T08:02:48Z",
@@ -1932,19 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": true
-    },
-    {
-      "date": "2026-12-18 14:19",
-      "ts": "2026-12-18T22:19:01Z",
-      "loc": "Illinois, US",
-      "path": "/publications",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1707px",
-      "first": true
     }
   ],
-  "_recent_total": 15722,
+  "_recent_total": 15723,
   "_recent_shown": 30
 }
