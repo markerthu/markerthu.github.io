@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-20",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-20T10:18:19Z",
+  "_refreshed": "2026-12-20T11:13:34Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7126,
+  "_total": 7127,
   "_days": 30,
   "_range": "Nov. 21st - Dec. 20th",
   "locations": [
@@ -433,18 +433,18 @@
     },
     {
       "code": "US",
-      "name": "South Carolina, US",
-      "count": 21,
-      "cx": 99.0,
-      "cy": 50.3,
+      "name": "Tennessee, US",
+      "count": 22,
+      "cx": 93.7,
+      "cy": 48.1,
       "r": 2.16
     },
     {
       "code": "US",
-      "name": "Tennessee, US",
+      "name": "South Carolina, US",
       "count": 21,
-      "cx": 93.7,
-      "cy": 48.1,
+      "cx": 99.0,
+      "cy": 50.3,
       "r": 2.16
     },
     {
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4129
+      "count": 4130
     },
     {
       "code": "IN",
@@ -1155,14 +1155,14 @@
     {
       "country": "US",
       "country_name": "United States",
-      "name": "South Carolina",
-      "count": 21,
+      "name": "Tennessee",
+      "count": 22,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Tennessee",
+      "name": "South Carolina",
       "count": 21,
       "located": true
     }
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3835
+      "count": 3836
     },
     {
       "path": "/",
@@ -1308,7 +1308,7 @@
     {
       "name": "www.linkedin.com",
       "id": "www.linkedin.com",
-      "count": 878
+      "count": 879
     },
     {
       "name": "Google",
@@ -1430,7 +1430,7 @@
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2367
+      "count": 2368
     },
     {
       "name": "(unknown)",
@@ -1457,7 +1457,7 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2163
+      "count": 2164
     },
     {
       "name": "Windows",
@@ -1599,21 +1599,32 @@
     },
     {
       "day": "2026-12-20",
-      "n": 1
+      "n": 2
     }
   ],
   "periods": {
-    "today": 1,
+    "today": 2,
     "yesterday": 75,
-    "d7": 437,
+    "d7": 438,
     "d7_prev": 700,
-    "d30": 7126,
+    "d30": 7127,
     "d30_prev": 1306,
-    "day_frac": 0.096,
+    "day_frac": 0.134,
     "yesterday_day": "2026-12-19"
   },
-  "_last_visit": "2026-12-20 00:06",
+  "_last_visit": "2026-12-20 02:32",
   "recent": [
+    {
+      "date": "2026-12-20 02:32",
+      "ts": "2026-12-20T10:32:46Z",
+      "loc": "Tennessee, US",
+      "path": "/projects/self-rewriting",
+      "ref": "www.linkedin.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 18.7",
+      "screen": "402px",
+      "first": true
+    },
     {
       "date": "2026-12-20 00:06",
       "ts": "2026-12-20T08:06:26Z",
@@ -1932,19 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": false
-    },
-    {
-      "date": "2026-12-19 18:34",
-      "ts": "2026-12-20T02:34:26Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
     }
   ],
-  "_recent_total": 15830,
+  "_recent_total": 15831,
   "_recent_shown": 30
 }
