@@ -1,16 +1,16 @@
 {
   "_updated": "2026-12-20",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-20T12:18:30Z",
+  "_refreshed": "2026-12-20T13:18:32Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7127,
+  "_total": 7129,
   "_days": 30,
   "_range": "Nov. 21st - Dec. 20th",
   "locations": [
     {
       "code": "US",
       "name": "California, US",
-      "count": 952,
+      "count": 953,
       "cx": 60.0,
       "cy": 46.9,
       "r": 4.2
@@ -34,7 +34,7 @@
     {
       "code": "JP",
       "name": "Japan",
-      "count": 311,
+      "count": 312,
       "cx": 316.0,
       "cy": 48.3,
       "r": 3.17
@@ -101,7 +101,7 @@
       "count": 167,
       "cx": 58.1,
       "cy": 36.6,
-      "r": 2.81
+      "r": 2.8
     },
     {
       "code": "HK",
@@ -125,7 +125,7 @@
       "count": 154,
       "cx": 89.6,
       "cy": 45.7,
-      "r": 2.77
+      "r": 2.76
     },
     {
       "code": "US",
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4130
+      "count": 4131
     },
     {
       "code": "IN",
@@ -502,7 +502,7 @@
     {
       "code": "JP",
       "name": "Japan",
-      "count": 311
+      "count": 312
     },
     {
       "code": "SG",
@@ -995,7 +995,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "California",
-      "count": 952,
+      "count": 953,
       "located": true
     },
     {
@@ -1176,7 +1176,7 @@
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1375
+      "count": 1376
     },
     {
       "path": "/cv",
@@ -1231,7 +1231,7 @@
     {
       "path": "/projects/speechgym",
       "title": "SpeechGym — Training Voice Agents with RL | Jiajun Fan",
-      "count": 36
+      "count": 37
     },
     {
       "path": "/projects/lbc",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2294
+      "count": 2295
     },
     {
       "name": "www.jiajunfan.com",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 833
+      "count": 834
     },
     {
       "name": "t.co",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4810
+      "count": 4812
     },
     {
       "name": "Safari",
@@ -1452,7 +1452,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2661
+      "count": 2662
     },
     {
       "name": "iOS",
@@ -1462,7 +1462,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1604
+      "count": 1605
     },
     {
       "name": "Android",
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-20",
-      "n": 2
+      "n": 4
     }
   ],
   "periods": {
-    "today": 2,
+    "today": 4,
     "yesterday": 75,
-    "d7": 438,
+    "d7": 440,
     "d7_prev": 700,
-    "d30": 7127,
+    "d30": 7129,
     "d30_prev": 1306,
-    "day_frac": 0.179,
+    "day_frac": 0.221,
     "yesterday_day": "2026-12-19"
   },
-  "_last_visit": "2026-12-20 02:32",
+  "_last_visit": "2026-12-20 05:05",
   "recent": [
+    {
+      "date": "2026-12-20 05:05",
+      "ts": "2026-12-20T13:05:37Z",
+      "loc": "California, US",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1470px",
+      "first": true
+    },
+    {
+      "date": "2026-12-20 05:04",
+      "ts": "2026-12-20T13:04:53Z",
+      "loc": "Japan",
+      "path": "/projects/speechgym",
+      "ref": "",
+      "browser": "Chrome 148",
+      "system": "Windows 10",
+      "screen": "1800px",
+      "first": true
+    },
     {
       "date": "2026-12-20 02:32",
       "ts": "2026-12-20T10:32:46Z",
@@ -1921,30 +1943,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": true
-    },
-    {
-      "date": "2026-12-19 18:35",
-      "ts": "2026-12-20T02:35:32Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 156",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
-    },
-    {
-      "date": "2026-12-19 18:35",
-      "ts": "2026-12-20T02:35:43Z",
-      "loc": "Illinois, US",
-      "path": "/cv",
-      "ref": "",
-      "browser": "Chrome 156",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
     }
   ],
-  "_recent_total": 15831,
+  "_recent_total": 15833,
   "_recent_shown": 30
 }
