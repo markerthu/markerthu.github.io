@@ -2047,11 +2047,12 @@ Today's AI is frozen after training. I work to change that: AI that <strong>neve
   <div>
     <p class="awards-col-title"><i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/h-search.png);mask-image:url(/images/icons/h-search.png)"></i>Reviewer</p>
     <ul class="awards-col-list">
-      <li>ICML 2023–2024 · <strong>2025 · 2026</strong></li>
-      <li>ICLR 2024 · <strong>2025 · 2026</strong></li>
+      <li>ICML 2023–2024 · <strong>2025–2027</strong></li>
+      <li>ICLR 2024 · <strong>2025–2027</strong></li>
       <li>NeurIPS 2022–2023 · <strong>2024–2026</strong></li>
-      <li>COLM <strong>2026</strong> · CVPR <strong>2026</strong> · WACV <strong>2027</strong></li>
-      <li>AAAI 2025 · <strong>2027</strong> · AISTATS 2025 · KDD 2024 · TMLR</li>
+      <li>CVPR <strong>2026 · 2027</strong> · COLM <strong>2026</strong> · WACV <strong>2027</strong></li>
+      <li>AAAI 2025 · <strong>2026 · 2027</strong> · AISTATS 2025 · <strong>2026</strong></li>
+      <li>ACL Rolling Review <strong>2026</strong> · KDD 2024 · TMLR</li>
     </ul>
   </div>
 </div>
