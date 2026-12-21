@@ -1,6 +1,78 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "papers": [
+    {
+      "id": "2612.30834",
+      "title": "ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing",
+      "authors": "Guangqi Jiang, Guanxing Qu, Ningyue Wang et al.",
+      "summary": "Developing reliable manipulation policies requires human effort to collect demonstrations, reset scenes, and diagnose deployment failures. ManiCycle autonomously runs this cycle after task and worksta…",
+      "date": "2026-12-18",
+      "tag": "Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.30834"
+    },
+    {
+      "id": "2612.30693",
+      "title": "Learning Dynamics for Feedback-Aware Recursive Self-Improvement",
+      "authors": "Xinrui Chen, Feihu Che, Ou Wu et al.",
+      "summary": "Language models can improve by repeatedly generating and learning from verified solutions. In this parameter-level recursive self-improvement (RSI) loop, each updated learner generates the next round'…",
+      "date": "2026-12-18",
+      "tag": "Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.30693"
+    },
+    {
+      "id": "2612.30126",
+      "title": "SOCR: Applying CPU and Cluster Scheduling Strategies to Recursive Self-Improvement Workflow",
+      "authors": "Yanyu Ren, Xizheng Wang, Li Chen et al.",
+      "summary": "Recursive self-improvement (RSI) agents improve models and harnesses through repeated rounds of serving, sampling, grading, training, and evaluation. Each round mixes CPU-bound and GPU-bound phases an…",
+      "date": "2026-12-18",
+      "tag": "Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.30126"
+    },
+    {
+      "id": "2612.28239",
+      "title": "Beyond Stage Isolation: Cross-Stage Encoder Reuse and I/O--Compute Orchestration for Open-Loop VLA RL Post-Training",
+      "authors": "Ming Li, Ziqi Shi, Jiaxin Lai et al.",
+      "summary": "Reinforcement learning (RL)-based post-training has become an important approach for improving multimodal models but incurs substantial overhead due to its iterative, multi-stage workflow. Existing sy…",
+      "date": "2026-12-17",
+      "tag": "RL Training",
+      "url": "https://arxiv.org/abs/2612.28239"
+    },
+    {
+      "id": "2612.27830",
+      "title": "PostSim: An Operator-Level Simulation Framework for Reinforcement Learning Post-Training",
+      "authors": "Daikang Kuang, Ruiyang Ma, Huijun Yu et al.",
+      "summary": "Reinforcement learning (RL) practitioners need simulation to explore software and hardware configurations for improving the efficiency of RL post-training without costly trials on each target system. …",
+      "date": "2026-12-17",
+      "tag": "RL Training",
+      "url": "https://arxiv.org/abs/2612.27830"
+    },
+    {
+      "id": "2612.28405",
+      "title": "Counterfactual Value-Guided Adversarial Training in Self-Play for Robust Autonomous Driving",
+      "authors": "Daniel Jost, Luca Paparusso, Jörg Wagner et al.",
+      "summary": "Driving policies trained in self-play can converge to behaviors that rely on overly cooperative patterns, causing them to fail in real-world testing, where surrounding agents are not controllable and …",
+      "date": "2026-12-17",
+      "tag": "Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.28405"
+    },
+    {
+      "id": "2612.28290",
+      "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
+      "authors": "Siqi Miao, Xuehan Xiong, Youbao Tang et al.",
+      "summary": "Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence su…",
+      "date": "2026-12-17",
+      "tag": "Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.28290"
+    },
+    {
+      "id": "2612.25436",
+      "title": "Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents",
+      "authors": "Woogyeol Jin, Juyong Lee, Zhiyuan He et al.",
+      "summary": "Process reward models (PRMs) are commonly employed to provide step-level rewards for training multi-turn LLM agents with reinforcement learning (RL). In this work, we show that process rewards are mor…",
+      "date": "2026-12-15",
+      "tag": "Reasoning",
+      "url": "https://arxiv.org/abs/2612.25436"
+    },
     {
       "id": "2612.19717",
       "title": "KeyTree: Efficient RL Post-Training for Interactive Robot World Models with Adaptive Prefix Trees",
@@ -9,78 +81,6 @@
       "date": "2026-12-12",
       "tag": "RL Training",
       "url": "https://arxiv.org/abs/2612.19717"
-    },
-    {
-      "id": "2612.19505",
-      "title": "Understanding Complementarity Among Process Reward Models",
-      "authors": "Xungang Gu, Ming Liu, Gang Li et al.",
-      "summary": "Process reward models (PRMs) score intermediate steps of LLM reasoning, yet different designs are usually studied separately, leaving their relationships and potential gains from fusion unclear. We pr…",
-      "date": "2026-12-12",
-      "tag": "Reasoning",
-      "url": "https://arxiv.org/abs/2612.19505"
-    },
-    {
-      "id": "2612.19604",
-      "title": "MovingListenerBench: Spatial Audio Reasoning When the Source, the Listener, or Both Move",
-      "authors": "Zhengding Luo, Haowen Li, Haozhe Ma et al.",
-      "summary": "A listener's head rotation or translation changes the perceived direction or distance of a sound source even when the source itself stays fixed. Both listener motion and source motion therefore change…",
-      "date": "2026-12-12",
-      "tag": "Audio Reasoning",
-      "url": "https://arxiv.org/abs/2612.19604"
-    },
-    {
-      "id": "2612.20265",
-      "title": "Towards Generalizable Medical Vision-Language Models for Pathology Classification via Reinforcement Learning",
-      "authors": "Ahmet Salih Yaman, Yaşar Utku Alçalar, Yingxue Zhou et al.",
-      "summary": "Vision-language models (VLMs) have demonstrated strong visual reasoning capabilities and are increasingly adopted for medical imaging, including MRI. However, pathology recognition with medical VLMs i…",
-      "date": "2026-12-12",
-      "tag": "Multimodal",
-      "url": "https://arxiv.org/abs/2612.20265"
-    },
-    {
-      "id": "2612.20130",
-      "title": "Probe-Guided Reinforcement Learning for Vision-Language Models",
-      "authors": "Sathwik Reddy, Arihant Rastogi, Hari Aakash K et al.",
-      "summary": "Vision-language models (VLMs) frequently hallucinate, generating objects, attributes, and relations that are not grounded in the input image. Although reinforcement learning (RL) has emerged as a prom…",
-      "date": "2026-12-12",
-      "tag": "Multimodal",
-      "url": "https://arxiv.org/abs/2612.20130"
-    },
-    {
-      "id": "2612.19411",
-      "title": "Beyond the Reward Curve: Profiling and Predicting the Systems Cost of RL Post-Training",
-      "authors": "Zhenhao Zhang, Shuang Feng, Xinyi Yang",
-      "summary": "Reward curves over training updates hide the systems cost of reinforcement learning (RL) post-training. This cost depends on the algorithm, rollout schedule, and token work the evolving policy generat…",
-      "date": "2026-12-11",
-      "tag": "RL Training",
-      "url": "https://arxiv.org/abs/2612.19411"
-    },
-    {
-      "id": "2612.18092",
-      "title": "Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool",
-      "authors": "Xi Wang, Yizhuo Liang, Taeyoon Kim et al.",
-      "summary": "Reinforcement learning (RL) post-training of large language models runs a trainer and rollout workers on dedicated GPUs, so the rollout workers must obtain the updated weights after every update. We o…",
-      "date": "2026-12-11",
-      "tag": "RL Training",
-      "url": "https://arxiv.org/abs/2612.18092"
-    },
-    {
-      "id": "2612.18128",
-      "title": "VEL: Verifiable Experiential Learning for Recursive Self-Improving Agents",
-      "authors": "Zhengzhou Cai, Yuxin Chen, Siyue Hao et al.",
-      "summary": "Large language model (LLM) agents are increasingly applied to long-horizon tasks that require sustained interactions and iterative decision-making. In such environments, agents often need to learn fro…",
-      "date": "2026-12-11",
-      "tag": "Self-Improvement",
-      "url": "https://arxiv.org/abs/2612.18128"
-    },
-    {
-      "id": "2612.19209",
-      "title": "Mitigating Overfitting in Recursive Self-Improvement via Information-Theoretic and Calibrated Semantic Verification",
-      "authors": "Jinyuan Liu, Zhicheng Zhao",
-      "summary": "Deploying LLM agents in evolving workflows relies on recursive self-improvement (RSI) of the agent harness---iteratively revising skill files (SKILL.md) and Python wrappers against a small operational…",
-      "date": "2026-12-11",
-      "tag": "Self-Improvement",
-      "url": "https://arxiv.org/abs/2612.19209"
     }
   ]
 }
