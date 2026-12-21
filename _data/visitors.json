@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-21",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-21T22:18:24Z",
+  "_refreshed": "2026-12-21T23:17:26Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 7121,
+  "_total": 7123,
   "_days": 30,
   "_range": "Nov. 22nd - Dec. 21st",
   "locations": [
@@ -384,6 +384,14 @@
       "r": 2.2
     },
     {
+      "code": "TR",
+      "name": "Turkey",
+      "count": 26,
+      "cx": 216.9,
+      "cy": 45.6,
+      "r": 2.2
+    },
+    {
       "code": "US",
       "name": "Ohio, US",
       "count": 25,
@@ -397,14 +405,6 @@
       "count": 25,
       "cx": 195.8,
       "cy": 34.2,
-      "r": 2.19
-    },
-    {
-      "code": "TR",
-      "name": "Turkey",
-      "count": 25,
-      "cx": 216.9,
-      "cy": 45.6,
       "r": 2.19
     },
     {
@@ -615,13 +615,13 @@
       "count": 27
     },
     {
-      "code": "CZ",
-      "name": "Czechia",
-      "count": 25
-    },
-    {
       "code": "TR",
       "name": "Turkey",
+      "count": 26
+    },
+    {
+      "code": "CZ",
+      "name": "Czechia",
       "count": 25
     },
     {
@@ -770,6 +770,11 @@
       "count": 5
     },
     {
+      "code": "CO",
+      "name": "Colombia",
+      "count": 5
+    },
+    {
       "code": "HR",
       "name": "Croatia",
       "count": 5
@@ -807,11 +812,6 @@
     {
       "code": "AM",
       "name": "Armenia",
-      "count": 4
-    },
-    {
-      "code": "CO",
-      "name": "Colombia",
       "count": 4
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3757
+      "count": 3759
     },
     {
       "path": "/",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 2247
+      "count": 2249
     },
     {
       "name": "www.linkedin.com",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4728
+      "count": 4729
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2403
+      "count": 2404
     },
     {
       "name": "(unknown)",
@@ -1457,12 +1457,12 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2222
+      "count": 2223
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1564
+      "count": 1565
     },
     {
       "name": "Android",
@@ -1599,21 +1599,43 @@
     },
     {
       "day": "2026-12-21",
-      "n": 91
+      "n": 93
     }
   ],
   "periods": {
-    "today": 91,
+    "today": 93,
     "yesterday": 218,
-    "d7": 658,
+    "d7": 660,
     "d7_prev": 672,
-    "d30": 7121,
+    "d30": 7123,
     "d30_prev": 1603,
-    "day_frac": 0.596,
+    "day_frac": 0.637,
     "yesterday_day": "2026-12-20"
   },
-  "_last_visit": "2026-12-21 14:16",
+  "_last_visit": "2026-12-21 15:02",
   "recent": [
+    {
+      "date": "2026-12-21 15:02",
+      "ts": "2026-12-21T23:02:00Z",
+      "loc": "Colombia",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": true
+    },
+    {
+      "date": "2026-12-21 14:33",
+      "ts": "2026-12-21T22:33:09Z",
+      "loc": "Turkey",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 152",
+      "system": "Windows 10",
+      "screen": "1366px",
+      "first": true
+    },
     {
       "date": "2026-12-21 14:16",
       "ts": "2026-12-21T22:16:24Z",
@@ -1921,30 +1943,8 @@
       "system": "Windows 10",
       "screen": "1280px",
       "first": true
-    },
-    {
-      "date": "2026-12-21 11:44",
-      "ts": "2026-12-21T19:44:08Z",
-      "loc": "Indiana, US",
-      "path": "/",
-      "ref": "www.linkedin.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 18.7",
-      "screen": "402px",
-      "first": true
-    },
-    {
-      "date": "2026-12-21 11:40",
-      "ts": "2026-12-21T19:40:24Z",
-      "loc": "Washington, US",
-      "path": "/",
-      "ref": "www.linkedin.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 18.7",
-      "screen": "402px",
-      "first": true
     }
   ],
-  "_recent_total": 16198,
+  "_recent_total": 16200,
   "_recent_shown": 30
 }
