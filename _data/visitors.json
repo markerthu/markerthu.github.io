@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-22",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-22T19:18:25Z",
+  "_refreshed": "2026-12-22T19:40:58Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6898,
+  "_total": 6901,
   "_days": 30,
   "_range": "Nov. 23rd - Dec. 22nd",
   "locations": [
@@ -18,10 +18,10 @@
     {
       "code": "US",
       "name": "Illinois, US",
-      "count": 876,
+      "count": 879,
       "cx": 90.8,
       "cy": 44.6,
-      "r": 4.13
+      "r": 4.14
     },
     {
       "code": "IN",
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4026
+      "count": 4029
     },
     {
       "code": "IN",
@@ -1002,7 +1002,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Illinois",
-      "count": 876,
+      "count": 879,
       "located": true
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3613
+      "count": 3614
     },
     {
       "path": "/",
@@ -1191,7 +1191,7 @@
     {
       "path": "/projects",
       "title": "",
-      "count": 224
+      "count": 225
     },
     {
       "path": "/projects/self-upgrading",
@@ -1264,14 +1264,14 @@
       "count": 16
     },
     {
-      "path": "/projects/procedure-aware-rl",
-      "title": "Procedure-Aware RL for Tool-Augmented LLMs | COLM 2026",
+      "path": "/projects/looped-transformers",
+      "title": "Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting | Jiajun Fan",
       "count": 14
     },
     {
-      "path": "/projects/looped-transformers",
-      "title": "Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting | Jiajun Fan",
-      "count": 13
+      "path": "/projects/procedure-aware-rl",
+      "title": "Procedure-Aware RL for Tool-Augmented LLMs | COLM 2026",
+      "count": 14
     },
     {
       "path": "/blog/reading-papers",
@@ -1308,12 +1308,12 @@
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 913
+      "count": 914
     },
     {
       "name": "Google",
       "id": "Google",
-      "count": 798
+      "count": 799
     },
     {
       "name": "t.co",
@@ -1333,7 +1333,7 @@
     {
       "name": "www.jiajunfan.com/projects",
       "id": "www.jiajunfan.com/projects",
-      "count": 146
+      "count": 147
     },
     {
       "name": "scholar.google.com",
@@ -1430,7 +1430,7 @@
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2344
+      "count": 2347
     },
     {
       "name": "(unknown)",
@@ -1452,7 +1452,7 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2174
+      "count": 2177
     },
     {
       "name": "Windows",
@@ -1594,21 +1594,120 @@
     },
     {
       "day": "2026-12-22",
-      "n": 51
+      "n": 54
     }
   ],
   "periods": {
-    "today": 51,
+    "today": 54,
     "yesterday": 155,
-    "d7": 704,
+    "d7": 707,
     "d7_prev": 592,
-    "d30": 6898,
+    "d30": 6901,
     "d30_prev": 1933,
-    "day_frac": 0.471,
+    "day_frac": 0.486,
     "yesterday_day": "2026-12-21"
   },
-  "_last_visit": "2026-12-22 10:38",
+  "_last_visit": "2026-12-22 11:21",
   "recent": [
+    {
+      "date": "2026-12-22 11:21",
+      "ts": "2026-12-22T19:21:45Z",
+      "loc": "Illinois, US",
+      "path": "/",
+      "ref": "scholar.google.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": false
+    },
+    {
+      "date": "2026-12-22 11:21",
+      "ts": "2026-12-22T19:21:47Z",
+      "loc": "Illinois, US",
+      "path": "/",
+      "ref": "scholar.google.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": false
+    },
+    {
+      "date": "2026-12-22 11:21",
+      "ts": "2026-12-22T19:21:49Z",
+      "loc": "Illinois, US",
+      "path": "/",
+      "ref": "",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": false
+    },
+    {
+      "date": "2026-12-22 11:21",
+      "ts": "2026-12-22T19:21:55Z",
+      "loc": "Illinois, US",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": false
+    },
+    {
+      "date": "2026-12-22 11:20",
+      "ts": "2026-12-22T19:20:47Z",
+      "loc": "Illinois, US",
+      "path": "/projects",
+      "ref": "www.jiajunfan.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": true
+    },
+    {
+      "date": "2026-12-22 11:20",
+      "ts": "2026-12-22T19:20:53Z",
+      "loc": "Illinois, US",
+      "path": "/projects/looped-transformers",
+      "ref": "www.jiajunfan.com/projects",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": true
+    },
+    {
+      "date": "2026-12-22 11:19",
+      "ts": "2026-12-22T19:19:35Z",
+      "loc": "Illinois, US",
+      "path": "/projects/self-rewriting",
+      "ref": "Google",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": true
+    },
+    {
+      "date": "2026-12-22 11:19",
+      "ts": "2026-12-22T19:19:40Z",
+      "loc": "Illinois, US",
+      "path": "/",
+      "ref": "www.jiajunfan.com/projects/self-rewriting",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": false
+    },
+    {
+      "date": "2026-12-22 11:19",
+      "ts": "2026-12-22T19:19:41Z",
+      "loc": "Illinois, US",
+      "path": "/visitors",
+      "ref": "www.jiajunfan.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": false
+    },
     {
       "date": "2026-12-22 10:38",
       "ts": "2026-12-22T18:38:54Z",
@@ -1839,107 +1938,8 @@
       "system": "macOS 10.15",
       "screen": "3440px",
       "first": true
-    },
-    {
-      "date": "2026-12-22 07:37",
-      "ts": "2026-12-22T15:37:51Z",
-      "loc": "Germany",
-      "path": "/",
-      "ref": "www.jiajunfan.com/projects/self-rewriting",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "3440px",
-      "first": true
-    },
-    {
-      "date": "2026-12-22 06:58",
-      "ts": "2026-12-22T14:58:02Z",
-      "loc": "United Kingdom",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Safari 11.0",
-      "system": "iOS 26.6",
-      "screen": "402px",
-      "first": true
-    },
-    {
-      "date": "2026-12-22 06:55",
-      "ts": "2026-12-22T14:55:13Z",
-      "loc": "Indonesia",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-22 06:54",
-      "ts": "2026-12-22T14:54:56Z",
-      "loc": "Indonesia",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Android 10",
-      "screen": "412px",
-      "first": true
-    },
-    {
-      "date": "2026-12-22 06:43",
-      "ts": "2026-12-22T14:43:30Z",
-      "loc": "North Carolina, US",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1710px",
-      "first": true
-    },
-    {
-      "date": "2026-12-22 06:34",
-      "ts": "2026-12-22T14:34:34Z",
-      "loc": "Japan",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "",
-      "system": "iOS 27.2",
-      "screen": "428px",
-      "first": true
-    },
-    {
-      "date": "2026-12-22 06:18",
-      "ts": "2026-12-22T14:18:07Z",
-      "loc": "Japan",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "Safari 27.3",
-      "system": "macOS 10.15",
-      "screen": "2560px",
-      "first": true
-    },
-    {
-      "date": "2026-12-22 05:55",
-      "ts": "2026-12-22T13:55:01Z",
-      "loc": "Japan",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1710px",
-      "first": false
-    },
-    {
-      "date": "2026-12-22 05:44",
-      "ts": "2026-12-22T13:44:29Z",
-      "loc": "California, US",
-      "path": "/",
-      "ref": "www.linkedin.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 18.7",
-      "screen": "440px",
-      "first": true
     }
   ],
-  "_recent_total": 16351,
+  "_recent_total": 16360,
   "_recent_shown": 30
 }
