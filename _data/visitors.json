@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-22",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-22T21:18:25Z",
+  "_refreshed": "2026-12-22T22:18:22Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6918,
+  "_total": 6919,
   "_days": 30,
   "_range": "Nov. 23rd - Dec. 22nd",
   "locations": [
@@ -74,10 +74,10 @@
     {
       "code": "US",
       "name": "New York, US",
-      "count": 197,
+      "count": 198,
       "cx": 104.5,
       "cy": 41.4,
-      "r": 2.9
+      "r": 2.91
     },
     {
       "code": "KR",
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 4037
+      "count": 4038
     },
     {
       "code": "IN",
@@ -1009,7 +1009,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "New York",
-      "count": 197,
+      "count": 198,
       "located": true
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3622
+      "count": 3623
     },
     {
       "path": "/",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 802
+      "count": 803
     },
     {
       "name": "t.co",
@@ -1430,7 +1430,7 @@
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2350
+      "count": 2351
     },
     {
       "name": "(unknown)",
@@ -1452,7 +1452,7 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2181
+      "count": 2182
     },
     {
       "name": "Windows",
@@ -1594,21 +1594,54 @@
     },
     {
       "day": "2026-12-22",
-      "n": 71
+      "n": 72
     }
   ],
   "periods": {
-    "today": 71,
+    "today": 72,
     "yesterday": 155,
-    "d7": 724,
+    "d7": 725,
     "d7_prev": 592,
-    "d30": 6918,
+    "d30": 6919,
     "d30_prev": 1933,
-    "day_frac": 0.554,
+    "day_frac": 0.596,
     "yesterday_day": "2026-12-21"
   },
-  "_last_visit": "2026-12-22 13:08",
+  "_last_visit": "2026-12-22 14:17",
   "recent": [
+    {
+      "date": "2026-12-22 14:17",
+      "ts": "2026-12-22T22:17:14Z",
+      "loc": "New York, US",
+      "path": "/projects/self-rewriting",
+      "ref": "Google",
+      "browser": "Safari 27.0",
+      "system": "iOS 18.7",
+      "screen": "390px",
+      "first": true
+    },
+    {
+      "date": "2026-12-22 13:59",
+      "ts": "2026-12-22T21:59:08Z",
+      "loc": "Illinois, US",
+      "path": "/",
+      "ref": "",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "430px",
+      "first": false
+    },
+    {
+      "date": "2026-12-22 13:22",
+      "ts": "2026-12-22T21:22:34Z",
+      "loc": "India",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1280px",
+      "first": false
+    },
     {
       "date": "2026-12-22 13:08",
       "ts": "2026-12-22T21:08:29Z",
@@ -1905,41 +1938,8 @@
       "system": "iOS 27.2",
       "screen": "430px",
       "first": true
-    },
-    {
-      "date": "2026-12-22 11:19",
-      "ts": "2026-12-22T19:19:35Z",
-      "loc": "Illinois, US",
-      "path": "/projects/self-rewriting",
-      "ref": "Google",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": true
-    },
-    {
-      "date": "2026-12-22 11:19",
-      "ts": "2026-12-22T19:19:40Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "www.jiajunfan.com/projects/self-rewriting",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": false
-    },
-    {
-      "date": "2026-12-22 11:19",
-      "ts": "2026-12-22T19:19:41Z",
-      "loc": "Illinois, US",
-      "path": "/visitors",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": false
     }
   ],
-  "_recent_total": 16381,
+  "_recent_total": 16384,
   "_recent_shown": 30
 }
