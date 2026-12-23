@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-23",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-23T14:18:33Z",
+  "_refreshed": "2026-12-23T14:25:20Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6524,
+  "_total": 6526,
   "_days": 30,
   "_range": "Nov. 24th - Dec. 23rd",
   "locations": [
@@ -18,7 +18,7 @@
     {
       "code": "US",
       "name": "Illinois, US",
-      "count": 845,
+      "count": 846,
       "cx": 90.8,
       "cy": 44.6,
       "r": 4.13
@@ -26,7 +26,7 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 416,
+      "count": 417,
       "cx": 263.6,
       "cy": 60.0,
       "r": 3.43
@@ -492,12 +492,12 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3923
+      "count": 3924
     },
     {
       "code": "IN",
       "name": "India",
-      "count": 416
+      "count": 417
     },
     {
       "code": "JP",
@@ -1002,7 +1002,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Illinois",
-      "count": 845,
+      "count": 846,
       "located": true
     },
     {
@@ -1176,7 +1176,7 @@
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1424
+      "count": 1426
     },
     {
       "path": "/cv",
@@ -1308,7 +1308,7 @@
     {
       "name": "www.linkedin.com",
       "id": "www.linkedin.com",
-      "count": 915
+      "count": 916
     },
     {
       "name": "Google",
@@ -1328,7 +1328,7 @@
     {
       "name": "com.linkedin.android",
       "id": "com.linkedin.android",
-      "count": 215
+      "count": 216
     },
     {
       "name": "www.jiajunfan.com/projects",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4548
+      "count": 4549
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2287
+      "count": 2288
     },
     {
       "name": "(unknown)",
@@ -1452,7 +1452,7 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 2123
+      "count": 2124
     },
     {
       "name": "Windows",
@@ -1462,7 +1462,7 @@
     {
       "name": "Android",
       "id": "Android",
-      "count": 757
+      "count": 758
     },
     {
       "name": "Linux",
@@ -1594,21 +1594,43 @@
     },
     {
       "day": "2026-12-23",
-      "n": 84
+      "n": 86
     }
   ],
   "periods": {
-    "today": 84,
+    "today": 86,
     "yesterday": 132,
-    "d7": 792,
+    "d7": 794,
     "d7_prev": 561,
-    "d30": 6524,
+    "d30": 6526,
     "d30_prev": 2448,
-    "day_frac": 0.263,
+    "day_frac": 0.267,
     "yesterday_day": "2026-12-22"
   },
-  "_last_visit": "2026-12-23 06:09",
+  "_last_visit": "2026-12-23 06:23",
   "recent": [
+    {
+      "date": "2026-12-23 06:23",
+      "ts": "2026-12-23T14:23:52Z",
+      "loc": "India",
+      "path": "/",
+      "ref": "com.linkedin.android",
+      "browser": "Chrome 159",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": true
+    },
+    {
+      "date": "2026-12-23 06:21",
+      "ts": "2026-12-23T14:21:35Z",
+      "loc": "Illinois, US",
+      "path": "/",
+      "ref": "www.linkedin.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 18.7",
+      "screen": "420px",
+      "first": true
+    },
     {
       "date": "2026-12-23 06:09",
       "ts": "2026-12-23T14:09:11Z",
@@ -1916,30 +1938,8 @@
       "system": "Android 10",
       "screen": "364px",
       "first": true
-    },
-    {
-      "date": "2026-12-23 03:33",
-      "ts": "2026-12-23T11:33:17Z",
-      "loc": "Japan",
-      "path": "/",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 159",
-      "system": "Android 10",
-      "screen": "360px",
-      "first": true
-    },
-    {
-      "date": "2026-12-23 03:33",
-      "ts": "2026-12-23T11:33:18Z",
-      "loc": "Japan",
-      "path": "/publications",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 159",
-      "system": "Android 10",
-      "screen": "360px",
-      "first": true
     }
   ],
-  "_recent_total": 16554,
+  "_recent_total": 16556,
   "_recent_shown": 30
 }
