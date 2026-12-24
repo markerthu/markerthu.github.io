@@ -2063,7 +2063,6 @@ Today's AI is frozen after training. I work to change that: AI that <strong>neve
   <div>
     <p class="awards-col-title"><i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/h-megaphone.png);mask-image:url(/images/icons/h-megaphone.png)"></i>Invited Talks</p>
     <ul class="awards-col-list">
-      <li><a href="https://hub.baai.ac.cn/view/60918"><strong>BAAI Hub</strong></a> live talk · Dec 2026</li>
       <li><strong>Abundant</strong> Frontier Forum, San Francisco (remote) · Dec 2026</li>
       <li><strong>Rocky Mountain AI Interest Group</strong>, Boulder (remote) · Dec 2026</li>
       <li>Fireside chat on <strong>Ploutos &amp; Clubhouse</strong> (Self-Upgrading Embodied Agents) · Dec 2026</li>
