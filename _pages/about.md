@@ -2029,7 +2029,7 @@ Today's AI is frozen after training. I work to change that: AI that <strong>neve
 {% include anim/strip_vision.html %}
 
 <!-- ═══════════════════════════════ AWARDS ════════════════════════════ -->
-<h2 class="section-header" id="awards"><img class="sh-icon" src="/images/icons/sh-awards.png" alt="">Awards &amp; Academic Service</h2>
+<h2 class="section-header" id="awards"><img class="sh-icon" src="/images/icons/sh-awards.png" alt="">Awards, Talks &amp; Academic Service</h2>
 
 <div class="awards-grid">
   <div>
@@ -2055,6 +2055,27 @@ Today's AI is frozen after training. I work to change that: AI that <strong>neve
       <li>AAAI Program Committee 2025 · <strong>2026 · 2027</strong></li>
       <li>AISTATS 2025 · <strong>2026</strong> · KDD 2024 · TMLR</li>
       <li>ACL Rolling Review <strong>2026</strong> · 3 cycles</li>
+    </ul>
+  </div>
+</div>
+
+<div class="awards-grid">
+  <div>
+    <p class="awards-col-title"><i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/h-megaphone.png);mask-image:url(/images/icons/h-megaphone.png)"></i>Invited Talks</p>
+    <ul class="awards-col-list">
+      <li><a href="https://hub.baai.ac.cn/view/60918"><strong>BAAI Hub</strong></a> live talk · Dec 2026</li>
+      <li><strong>Abundant</strong> Frontier Forum, San Francisco (remote) · Dec 2026</li>
+      <li><strong>Rocky Mountain AI Interest Group</strong>, Boulder (remote) · Dec 2026</li>
+      <li>Fireside chat on <strong>Ploutos &amp; Clubhouse</strong> (Self-Upgrading Embodied Agents) · Dec 2026</li>
+      <li><strong>IGB, UIUC</strong> Lunch with CNRG · Oct 2026</li>
+    </ul>
+  </div>
+  <div>
+    <p class="awards-col-title"><i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/h-music.png);mask-image:url(/images/icons/h-music.png)"></i>Podcast Interviews</p>
+    <ul class="awards-col-list">
+      <li><a href="https://www.youtube.com/watch?v=_Fzmfsmu_9w"><strong>Data Science at Home</strong></a> · Dec 2026</li>
+      <li><a href="https://www.youtube.com/watch?v=yEnx2ShDHnc"><strong>Socratic Embers</strong></a> · Dec 2026</li>
+      <li><a href="https://www.youtube.com/watch?v=qKFT6w_zxNw"><strong>Chaos Agents</strong></a> · Dec 2026</li>
     </ul>
   </div>
 </div>
