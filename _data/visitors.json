@@ -1,26 +1,26 @@
 {
   "_updated": "2026-12-25",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-25T18:18:19Z",
+  "_refreshed": "2026-12-25T19:18:12Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6275,
+  "_total": 6278,
   "_days": 30,
   "_range": "Nov. 26th - Dec. 25th",
   "locations": [
+    {
+      "code": "US",
+      "name": "California, US",
+      "count": 813,
+      "cx": 60.0,
+      "cy": 46.9,
+      "r": 4.2
+    },
     {
       "code": "US",
       "name": "Illinois, US",
       "count": 813,
       "cx": 90.8,
       "cy": 44.6,
-      "r": 4.2
-    },
-    {
-      "code": "US",
-      "name": "California, US",
-      "count": 812,
-      "cx": 60.0,
-      "cy": 46.9,
       "r": 4.2
     },
     {
@@ -66,7 +66,7 @@
     {
       "code": "DE",
       "name": "Germany",
-      "count": 179,
+      "count": 180,
       "cx": 190.7,
       "cy": 33.0,
       "r": 2.93
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3623
+      "count": 3624
     },
     {
       "code": "IN",
@@ -522,7 +522,7 @@
     {
       "code": "DE",
       "name": "Germany",
-      "count": 179
+      "count": 180
     },
     {
       "code": "KR",
@@ -710,13 +710,13 @@
       "count": 11
     },
     {
-      "code": "KE",
-      "name": "Kenya",
-      "count": 9
-    },
-    {
       "code": "PT",
       "name": "Portugal",
+      "count": 10
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
       "count": 9
     },
     {
@@ -994,15 +994,15 @@
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Illinois",
+      "name": "California",
       "count": 813,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
-      "name": "California",
-      "count": 812,
+      "name": "Illinois",
+      "count": 813,
       "located": true
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3144
+      "count": 3147
     },
     {
       "path": "/",
@@ -1298,12 +1298,12 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 1831
+      "count": 1832
     },
     {
       "name": "www.linkedin.com",
       "id": "www.linkedin.com",
-      "count": 909
+      "count": 910
     },
     {
       "name": "www.jiajunfan.com",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 740
+      "count": 741
     },
     {
       "name": "t.co",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4132
+      "count": 4133
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2158
+      "count": 2160
     },
     {
       "name": "(unknown)",
@@ -1447,17 +1447,17 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2260
+      "count": 2261
     },
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1990
+      "count": 1991
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1366
+      "count": 1367
     },
     {
       "name": "Android",
@@ -1594,21 +1594,65 @@
     },
     {
       "day": "2026-12-25",
-      "n": 44
+      "n": 47
     }
   ],
   "periods": {
-    "today": 44,
+    "today": 47,
     "yesterday": 87,
-    "d7": 945,
+    "d7": 948,
     "d7_prev": 500,
-    "d30": 6275,
+    "d30": 6278,
     "d30_prev": 2948,
-    "day_frac": 0.429,
+    "day_frac": 0.471,
     "yesterday_day": "2026-12-24"
   },
-  "_last_visit": "2026-12-25 09:39",
+  "_last_visit": "2026-12-25 10:38",
   "recent": [
+    {
+      "date": "2026-12-25 10:38",
+      "ts": "2026-12-25T18:38:47Z",
+      "loc": "California, US",
+      "path": "/projects/self-rewriting",
+      "ref": "www.linkedin.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 18.7",
+      "screen": "393px",
+      "first": true
+    },
+    {
+      "date": "2026-12-25 10:37",
+      "ts": "2026-12-25T18:37:00Z",
+      "loc": "Portugal",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Safari 27.2",
+      "system": "macOS 10.15",
+      "screen": "1728px",
+      "first": false
+    },
+    {
+      "date": "2026-12-25 10:26",
+      "ts": "2026-12-25T18:26:58Z",
+      "loc": "Portugal",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Safari 27.2",
+      "system": "macOS 10.15",
+      "screen": "1728px",
+      "first": true
+    },
+    {
+      "date": "2026-12-25 10:24",
+      "ts": "2026-12-25T18:24:36Z",
+      "loc": "Germany",
+      "path": "/projects/self-rewriting",
+      "ref": "Google",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "1920px",
+      "first": true
+    },
     {
       "date": "2026-12-25 09:39",
       "ts": "2026-12-25T17:39:09Z",
@@ -1894,52 +1938,8 @@
       "system": "macOS 10.15",
       "screen": "1440px",
       "first": true
-    },
-    {
-      "date": "2026-12-25 04:27",
-      "ts": "2026-12-25T12:27:25Z",
-      "loc": "Australia",
-      "path": "/",
-      "ref": "com.linkedin.android",
-      "browser": "Chrome 159",
-      "system": "Android 10",
-      "screen": "384px",
-      "first": true
-    },
-    {
-      "date": "2026-12-25 04:06",
-      "ts": "2026-12-25T12:06:01Z",
-      "loc": "United Kingdom",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "Safari 18.6",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
-    },
-    {
-      "date": "2026-12-25 03:16",
-      "ts": "2026-12-25T11:16:11Z",
-      "loc": "Singapore",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "",
-      "system": "iOS 27.2",
-      "screen": "393px",
-      "first": true
-    },
-    {
-      "date": "2026-12-25 03:06",
-      "ts": "2026-12-25T11:06:15Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
     }
   ],
-  "_recent_total": 16937,
+  "_recent_total": 16941,
   "_recent_shown": 30
 }
