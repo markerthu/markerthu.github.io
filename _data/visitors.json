@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-25",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-25T16:18:48Z",
+  "_refreshed": "2026-12-25T16:53:09Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6271,
+  "_total": 6273,
   "_days": 30,
   "_range": "Nov. 26th - Dec. 25th",
   "locations": [
@@ -464,6 +464,14 @@
       "r": 2.15
     },
     {
+      "code": "MA",
+      "name": "Morocco",
+      "count": 16,
+      "cx": 170.6,
+      "cy": 55.2,
+      "r": 2.14
+    },
+    {
       "code": "US",
       "name": "Hawaii, US",
       "count": 15,
@@ -478,14 +486,6 @@
       "cx": 68.1,
       "cy": 44.3,
       "r": 2.13
-    },
-    {
-      "code": "BD",
-      "name": "Bangladesh",
-      "count": 14,
-      "cx": 270.6,
-      "cy": 60.6,
-      "r": 2.11
     }
   ],
   "countries": [
@@ -645,6 +645,11 @@
       "count": 17
     },
     {
+      "code": "MA",
+      "name": "Morocco",
+      "count": 16
+    },
+    {
       "code": "BD",
       "name": "Bangladesh",
       "count": 14
@@ -657,11 +662,6 @@
     {
       "code": "ID",
       "name": "Indonesia",
-      "count": 14
-    },
-    {
-      "code": "MA",
-      "name": "Morocco",
       "count": 14
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3140
+      "count": 3142
     },
     {
       "path": "/",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 1828
+      "count": 1830
     },
     {
       "name": "www.linkedin.com",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4128
+      "count": 4130
     },
     {
       "name": "Safari",
@@ -1462,7 +1462,7 @@
     {
       "name": "Android",
       "id": "Android",
-      "count": 709
+      "count": 711
     },
     {
       "name": "Linux",
@@ -1594,21 +1594,54 @@
     },
     {
       "day": "2026-12-25",
-      "n": 40
+      "n": 42
     }
   ],
   "periods": {
-    "today": 40,
+    "today": 42,
     "yesterday": 87,
-    "d7": 941,
+    "d7": 943,
     "d7_prev": 500,
-    "d30": 6271,
+    "d30": 6273,
     "d30_prev": 2948,
-    "day_frac": 0.346,
+    "day_frac": 0.37,
     "yesterday_day": "2026-12-24"
   },
-  "_last_visit": "2026-12-25 08:15",
+  "_last_visit": "2026-12-25 08:22",
   "recent": [
+    {
+      "date": "2026-12-25 08:22",
+      "ts": "2026-12-25T16:22:47Z",
+      "loc": "Morocco",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Android 10",
+      "screen": "384px",
+      "first": true
+    },
+    {
+      "date": "2026-12-25 08:22",
+      "ts": "2026-12-25T16:22:57Z",
+      "loc": "Morocco",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Android 10",
+      "screen": "384px",
+      "first": false
+    },
+    {
+      "date": "2026-12-25 08:21",
+      "ts": "2026-12-25T16:21:20Z",
+      "loc": "Morocco",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Android 10",
+      "screen": "424px",
+      "first": true
+    },
     {
       "date": "2026-12-25 08:15",
       "ts": "2026-12-25T16:15:51Z",
@@ -1905,41 +1938,8 @@
       "system": "iOS 27.3",
       "screen": "393px",
       "first": true
-    },
-    {
-      "date": "2026-12-25 02:36",
-      "ts": "2026-12-25T10:36:13Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": true
-    },
-    {
-      "date": "2026-12-25 02:35",
-      "ts": "2026-12-25T10:35:02Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": false
-    },
-    {
-      "date": "2026-12-25 01:44",
-      "ts": "2026-12-25T09:44:28Z",
-      "loc": "Greece",
-      "path": "/projects/self-rewriting",
-      "ref": "www.youtube.com",
-      "browser": "Safari 27.2",
-      "system": "iOS 18.7",
-      "screen": "420px",
-      "first": true
     }
   ],
-  "_recent_total": 16931,
+  "_recent_total": 16934,
   "_recent_shown": 30
 }
