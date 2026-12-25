@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-25",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-25T13:18:15Z",
+  "_refreshed": "2026-12-25T14:18:31Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6258,
+  "_total": 6261,
   "_days": 30,
   "_range": "Nov. 26th - Dec. 25th",
   "locations": [
@@ -26,10 +26,10 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 386,
+      "count": 388,
       "cx": 263.6,
       "cy": 60.0,
-      "r": 3.45
+      "r": 3.46
     },
     {
       "code": "JP",
@@ -497,7 +497,7 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 386
+      "count": 388
     },
     {
       "code": "JP",
@@ -705,6 +705,11 @@
       "count": 11
     },
     {
+      "code": "KE",
+      "name": "Kenya",
+      "count": 9
+    },
+    {
       "code": "PT",
       "name": "Portugal",
       "count": 9
@@ -713,11 +718,6 @@
       "code": "RU",
       "name": "Russia",
       "count": 9
-    },
-    {
-      "code": "KE",
-      "name": "Kenya",
-      "count": 8
     },
     {
       "code": "MA",
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3129
+      "count": 3132
     },
     {
       "path": "/",
@@ -1298,12 +1298,12 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 1818
+      "count": 1820
     },
     {
       "name": "www.linkedin.com",
       "id": "www.linkedin.com",
-      "count": 905
+      "count": 906
     },
     {
       "name": "www.jiajunfan.com",
@@ -1425,12 +1425,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 4119
+      "count": 4120
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2154
+      "count": 2156
     },
     {
       "name": "(unknown)",
@@ -1452,12 +1452,12 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1986
+      "count": 1988
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1361
+      "count": 1362
     },
     {
       "name": "Android",
@@ -1594,21 +1594,54 @@
     },
     {
       "day": "2026-12-25",
-      "n": 27
+      "n": 30
     }
   ],
   "periods": {
-    "today": 27,
+    "today": 30,
     "yesterday": 87,
-    "d7": 928,
+    "d7": 931,
     "d7_prev": 500,
-    "d30": 6258,
+    "d30": 6261,
     "d30_prev": 2948,
-    "day_frac": 0.221,
+    "day_frac": 0.263,
     "yesterday_day": "2026-12-24"
   },
-  "_last_visit": "2026-12-25 05:10",
+  "_last_visit": "2026-12-25 06:11",
   "recent": [
+    {
+      "date": "2026-12-25 06:11",
+      "ts": "2026-12-25T14:11:46Z",
+      "loc": "Kenya",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "1366px",
+      "first": true
+    },
+    {
+      "date": "2026-12-25 05:48",
+      "ts": "2026-12-25T13:48:15Z",
+      "loc": "India",
+      "path": "/projects/self-rewriting",
+      "ref": "www.linkedin.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 18.7",
+      "screen": "375px",
+      "first": true
+    },
+    {
+      "date": "2026-12-25 05:48",
+      "ts": "2026-12-25T13:48:45Z",
+      "loc": "India",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.4",
+      "screen": "386px",
+      "first": true
+    },
     {
       "date": "2026-12-25 05:10",
       "ts": "2026-12-25T13:10:33Z",
@@ -1905,41 +1938,8 @@
       "system": "macOS 10.15",
       "screen": "1920px",
       "first": true
-    },
-    {
-      "date": "2026-12-25 00:28",
-      "ts": "2026-12-25T08:28:25Z",
-      "loc": "Arizona, US",
-      "path": "/publications",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 26.6",
-      "system": "macOS 10.15",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-25 00:28",
-      "ts": "2026-12-25T08:28:35Z",
-      "loc": "Arizona, US",
-      "path": "/projects/audiorsi",
-      "ref": "www.jiajunfan.com/publications",
-      "browser": "Safari 26.6",
-      "system": "macOS 10.15",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-25 00:27",
-      "ts": "2026-12-25T08:27:05Z",
-      "loc": "Texas, US",
-      "path": "/",
-      "ref": "www.linkedin.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 18.7",
-      "screen": "430px",
-      "first": true
     }
   ],
-  "_recent_total": 16912,
+  "_recent_total": 16915,
   "_recent_shown": 30
 }
