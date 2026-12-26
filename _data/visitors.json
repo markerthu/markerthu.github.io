@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-26",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-26T20:30:31Z",
+  "_refreshed": "2026-12-26T21:18:24Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6056,
+  "_total": 6058,
   "_days": 30,
   "_range": "Nov. 27th - Dec. 26th",
   "locations": [
@@ -161,18 +161,18 @@
     },
     {
       "code": "US",
-      "name": "Oregon, US",
-      "count": 73,
-      "cx": 59.2,
-      "cy": 39.7,
+      "name": "Pennsylvania, US",
+      "count": 74,
+      "cx": 102.5,
+      "cy": 43.0,
       "r": 2.53
     },
     {
       "code": "US",
-      "name": "Pennsylvania, US",
+      "name": "Oregon, US",
       "count": 73,
-      "cx": 102.5,
-      "cy": 43.0,
+      "cx": 59.2,
+      "cy": 39.7,
       "r": 2.53
     },
     {
@@ -408,6 +408,14 @@
       "r": 2.18
     },
     {
+      "code": "MA",
+      "name": "Morocco",
+      "count": 20,
+      "cx": 170.6,
+      "cy": 55.2,
+      "r": 2.18
+    },
+    {
       "code": "TR",
       "name": "Turkey",
       "count": 20,
@@ -437,14 +445,6 @@
       "count": 19,
       "cx": 193.5,
       "cy": 36.4,
-      "r": 2.17
-    },
-    {
-      "code": "MA",
-      "name": "Morocco",
-      "count": 19,
-      "cx": 170.6,
-      "cy": 55.2,
       "r": 2.17
     },
     {
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3533
+      "count": 3534
     },
     {
       "code": "IN",
@@ -625,6 +625,11 @@
       "count": 20
     },
     {
+      "code": "MA",
+      "name": "Morocco",
+      "count": 20
+    },
+    {
       "code": "TR",
       "name": "Turkey",
       "count": 20
@@ -637,11 +642,6 @@
     {
       "code": "AT",
       "name": "Austria",
-      "count": 19
-    },
-    {
-      "code": "MA",
-      "name": "Morocco",
       "count": 19
     },
     {
@@ -1057,14 +1057,14 @@
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Oregon",
-      "count": 73,
+      "name": "Pennsylvania",
+      "count": 74,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Pennsylvania",
+      "name": "Oregon",
       "count": 73,
       "located": true
     },
@@ -1171,12 +1171,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 3019
+      "count": 3020
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1362
+      "count": 1363
     },
     {
       "path": "/cv",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 1747
+      "count": 1748
     },
     {
       "name": "www.linkedin.com",
@@ -1318,7 +1318,7 @@
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 420
+      "count": 421
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3982
+      "count": 3984
     },
     {
       "name": "Safari",
@@ -1457,12 +1457,12 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1322
+      "count": 1323
     },
     {
       "name": "Android",
       "id": "Android",
-      "count": 690
+      "count": 691
     },
     {
       "name": "Linux",
@@ -1594,21 +1594,43 @@
     },
     {
       "day": "2026-12-26",
-      "n": 17
+      "n": 19
     }
   ],
   "periods": {
-    "today": 17,
+    "today": 19,
     "yesterday": 89,
-    "d7": 932,
+    "d7": 934,
     "d7_prev": 526,
-    "d30": 6056,
+    "d30": 6058,
     "d30_prev": 3203,
-    "day_frac": 0.521,
+    "day_frac": 0.554,
     "yesterday_day": "2026-12-25"
   },
-  "_last_visit": "2026-12-26 11:36",
+  "_last_visit": "2026-12-26 13:02",
   "recent": [
+    {
+      "date": "2026-12-26 13:02",
+      "ts": "2026-12-26T21:02:50Z",
+      "loc": "Pennsylvania, US",
+      "path": "/",
+      "ref": "t.co",
+      "browser": "Chrome 159",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": true
+    },
+    {
+      "date": "2026-12-26 12:33",
+      "ts": "2026-12-26T20:33:43Z",
+      "loc": "Morocco",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "1536px",
+      "first": true
+    },
     {
       "date": "2026-12-26 11:36",
       "ts": "2026-12-26T19:36:29Z",
@@ -1916,30 +1938,8 @@
       "system": "Android 17",
       "screen": "412px",
       "first": true
-    },
-    {
-      "date": "2026-12-25 22:18",
-      "ts": "2026-12-26T06:18:31Z",
-      "loc": "Virginia, US",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "",
-      "system": "iOS 26.5",
-      "screen": "393px",
-      "first": false
-    },
-    {
-      "date": "2026-12-25 22:00",
-      "ts": "2026-12-26T06:00:02Z",
-      "loc": "Canada",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "",
-      "system": "iOS 27.3",
-      "screen": "430px",
-      "first": true
     }
   ],
-  "_recent_total": 17015,
+  "_recent_total": 17017,
   "_recent_shown": 30
 }
