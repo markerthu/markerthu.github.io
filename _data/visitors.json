@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-26",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-26T15:18:23Z",
+  "_refreshed": "2026-12-26T15:56:00Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6048,
+  "_total": 6049,
   "_days": 30,
   "_range": "Nov. 27th - Dec. 26th",
   "locations": [
@@ -128,19 +128,19 @@
       "r": 2.77
     },
     {
+      "code": "US",
+      "name": "New Jersey, US",
+      "count": 115,
+      "cx": 105.3,
+      "cy": 43.8,
+      "r": 2.71
+    },
+    {
       "code": "FR",
       "name": "France",
       "count": 115,
       "cx": 183.3,
       "cy": 37.0,
-      "r": 2.71
-    },
-    {
-      "code": "US",
-      "name": "New Jersey, US",
-      "count": 114,
-      "cx": 105.3,
-      "cy": 43.8,
       "r": 2.71
     },
     {
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3527
+      "count": 3528
     },
     {
       "code": "IN",
@@ -1044,7 +1044,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "New Jersey",
-      "count": 114,
+      "count": 115,
       "located": true
     },
     {
@@ -1176,7 +1176,7 @@
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1359
+      "count": 1360
     },
     {
       "path": "/cv",
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 1744
+      "count": 1745
     },
     {
       "name": "www.linkedin.com",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3980
+      "count": 3981
     },
     {
       "name": "Safari",
@@ -1447,7 +1447,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2187
+      "count": 2188
     },
     {
       "name": "iOS",
@@ -1594,21 +1594,43 @@
     },
     {
       "day": "2026-12-26",
-      "n": 9
+      "n": 10
     }
   ],
   "periods": {
-    "today": 9,
+    "today": 10,
     "yesterday": 89,
-    "d7": 924,
+    "d7": 925,
     "d7_prev": 526,
-    "d30": 6048,
+    "d30": 6049,
     "d30_prev": 3203,
-    "day_frac": 0.304,
+    "day_frac": 0.33,
     "yesterday_day": "2026-12-25"
   },
-  "_last_visit": "2026-12-26 06:35",
+  "_last_visit": "2026-12-26 07:23",
   "recent": [
+    {
+      "date": "2026-12-26 07:23",
+      "ts": "2026-12-26T15:23:01Z",
+      "loc": "New Jersey, US",
+      "path": "/",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1710px",
+      "first": true
+    },
+    {
+      "date": "2026-12-26 07:23",
+      "ts": "2026-12-26T15:23:35Z",
+      "loc": "New Jersey, US",
+      "path": "/",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1710px",
+      "first": false
+    },
     {
       "date": "2026-12-26 06:35",
       "ts": "2026-12-26T14:35:16Z",
@@ -1916,30 +1938,8 @@
       "system": "macOS 10.15",
       "screen": "1920px",
       "first": true
-    },
-    {
-      "date": "2026-12-25 21:05",
-      "ts": "2026-12-26T05:05:18Z",
-      "loc": "India",
-      "path": "/projects",
-      "ref": "www.jiajunfan.com/publications",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1920px",
-      "first": true
-    },
-    {
-      "date": "2026-12-25 21:05",
-      "ts": "2026-12-26T05:05:26Z",
-      "loc": "India",
-      "path": "/projects/self-upgrading",
-      "ref": "www.jiajunfan.com/projects",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1920px",
-      "first": true
     }
   ],
-  "_recent_total": 17004,
+  "_recent_total": 17006,
   "_recent_shown": 30
 }
