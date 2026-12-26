@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-26",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-26T13:18:29Z",
+  "_refreshed": "2026-12-26T14:18:23Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 6046,
+  "_total": 6047,
   "_days": 30,
   "_range": "Nov. 27th - Dec. 26th",
   "locations": [
@@ -66,10 +66,10 @@
     {
       "code": "DE",
       "name": "Germany",
-      "count": 174,
+      "count": 175,
       "cx": 190.7,
       "cy": 33.0,
-      "r": 2.92
+      "r": 2.93
     },
     {
       "code": "KR",
@@ -522,7 +522,7 @@
     {
       "code": "DE",
       "name": "Germany",
-      "count": 174
+      "count": 175
     },
     {
       "code": "KR",
@@ -1236,7 +1236,7 @@
     {
       "path": "/projects/cesar",
       "title": "CESAR — Audio LLM Reasoning | ICLR 2026",
-      "count": 25
+      "count": 26
     },
     {
       "path": "/projects/lbc",
@@ -1313,7 +1313,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 728
+      "count": 729
     },
     {
       "name": "t.co",
@@ -1430,7 +1430,7 @@
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 2115
+      "count": 2116
     },
     {
       "name": "(unknown)",
@@ -1452,7 +1452,7 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1955
+      "count": 1956
     },
     {
       "name": "Windows",
@@ -1594,21 +1594,32 @@
     },
     {
       "day": "2026-12-26",
-      "n": 7
+      "n": 8
     }
   ],
   "periods": {
-    "today": 7,
+    "today": 8,
     "yesterday": 89,
-    "d7": 922,
+    "d7": 923,
     "d7_prev": 526,
-    "d30": 6046,
+    "d30": 6047,
     "d30_prev": 3203,
-    "day_frac": 0.221,
+    "day_frac": 0.263,
     "yesterday_day": "2026-12-25"
   },
-  "_last_visit": "2026-12-26 04:52",
+  "_last_visit": "2026-12-26 06:00",
   "recent": [
+    {
+      "date": "2026-12-26 06:00",
+      "ts": "2026-12-26T14:00:46Z",
+      "loc": "Germany",
+      "path": "/projects/cesar",
+      "ref": "Google",
+      "browser": "Safari 11.0",
+      "system": "iOS 26.6",
+      "screen": "402px",
+      "first": true
+    },
     {
       "date": "2026-12-26 04:52",
       "ts": "2026-12-26T12:52:58Z",
@@ -1927,19 +1938,8 @@
       "system": "macOS 10.15",
       "screen": "1920px",
       "first": true
-    },
-    {
-      "date": "2026-12-25 21:05",
-      "ts": "2026-12-26T05:05:42Z",
-      "loc": "India",
-      "path": "/posts/2026/08/read-the-mind-audio-llm",
-      "ref": "www.jiajunfan.com/year-archive",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1920px",
-      "first": true
     }
   ],
-  "_recent_total": 17002,
+  "_recent_total": 17003,
   "_recent_shown": 30
 }
