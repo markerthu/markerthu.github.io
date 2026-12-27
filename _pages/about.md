@@ -1529,7 +1529,7 @@ I am a CS Ph.D. student at <strong>UIUC</strong>, where I study how to train <st
     <div class="pub-abstract-preview">Training tool-augmented large language models has evolved from supervised fine-tuning (SFT) to reinforcement learning with verifiable rewards (RLVR). Yet existing methods rarely examine whether intermediate execution logic—specifically, the procedural fidelity of multi-turn tool invocations—requires explicit supervision. We hypothesize that enforcing sequential validity at the turn level is a prerequisite for robust multi-turn task completion. To this end, we introduce a Procedure-Aware Reinforcement Learning Framework that explicitly evaluates procedural validity through both invocation chain quality and final system state correctness. Using Group Relative Policy Optimization (GRPO) with KL regularization to fine-tune Qwen2.5-3B-Instruct, we demonstrate on API-Bank, Bamboogle, and BFCL-V3 that our approach consistently outperforms correctness-only baselines. Despite operating at a substantially smaller scale, our 3B model achieves average accuracy competitive with proprietary models such as GPT-5-mini, GPT-4.1-mini, Claude-Haiku-4.5, and Gemini-2.5-Flash-Lite, whose scores are obtained under BFCL’s official per-model evaluation protocols. Qualitative analysis reveals that optimizing tool sequencing yields emergent benefits, simultaneously enhancing multi-turn performance and error recovery from failed tool calls.</div></div>
     <div class="pub-authors">Q. Zheng*, <strong>J. Fan*</strong>, C. Cheng, G. Liu</div>
     <div class="pub-desc">Procedure-Aware RL: a procedural reward and an error-aware penalty on top of GRPO, so tool-using agents learn to order their calls.</div>
-    <div class="pub-hl"><i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/sh-awards.png);mask-image:url(/images/icons/sh-awards.png)"></i>3B model competitive with GPT-5-mini and Claude-Haiku-4.5 on BFCL-V3</div>
+    <div class="pub-hl"><i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/sh-awards.png);mask-image:url(/images/icons/sh-awards.png)"></i>3B model outscores GPT-4.1-mini, GPT-5-mini, Gemini-2.5-Flash-Lite &amp; Claude-Haiku-4.5 on BFCL-V3 (leaderboard scores)</div>
     <div class="pub-links">
       <a class="pub-link pl-paper" href="https://openreview.net/forum?id=d4wrBuJ4xo" target="_blank" rel="noopener noreferrer"><i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/sh-pubs.png);mask-image:url(/images/icons/sh-pubs.png)"></i>Paper</a>
       <a class="pub-link pl-project" href="/projects/procedure-aware-rl/"><i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/h-link.png);mask-image:url(/images/icons/h-link.png)"></i>Project</a>
@@ -2037,7 +2037,7 @@ Today's AI is frozen after training. I work to change that: AI that <strong>neve
     <ul class="awards-col-list">
       <li>National Scholarship ×2, Top 1% — Nankai Univ.</li>
       <li>Ranked <strong>1st / 83</strong> in major — Nankai Univ.</li>
-      <li>Outstanding Graduates (Top 1%) — Nankai Univ.</li>
+      <li>Outstanding Graduate (Top 1%) — Nankai Univ.</li>
       <li>Tang Lixin Scholarship (Top 1%)</li>
       <li>GPA <strong>4.0/4.0</strong> — UIUC Ph.D.</li>
       <li>ICLR 2023 Oral (notable top 5%; ranked <strong>5/4176</strong>) — LBC paper</li>
