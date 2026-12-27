@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-27",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-27T16:18:10Z",
+  "_refreshed": "2026-12-27T17:18:43Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 5862,
+  "_total": 5866,
   "_days": 30,
   "_range": "Nov. 28th - Dec. 27th",
   "locations": [
@@ -26,7 +26,7 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 380,
+      "count": 382,
       "cx": 263.6,
       "cy": 60.0,
       "r": 3.49
@@ -306,10 +306,10 @@
     {
       "code": "PL",
       "name": "Poland",
-      "count": 31,
+      "count": 32,
       "cx": 199.5,
       "cy": 32.3,
-      "r": 2.28
+      "r": 2.29
     },
     {
       "code": "BR",
@@ -416,6 +416,14 @@
       "r": 2.18
     },
     {
+      "code": "MA",
+      "name": "Morocco",
+      "count": 19,
+      "cx": 170.6,
+      "cy": 55.2,
+      "r": 2.18
+    },
+    {
       "code": "US",
       "name": "South Carolina, US",
       "count": 18,
@@ -437,14 +445,6 @@
       "count": 18,
       "cx": 184.4,
       "cy": 33.3,
-      "r": 2.17
-    },
-    {
-      "code": "MA",
-      "name": "Morocco",
-      "count": 18,
-      "cx": 170.6,
-      "cy": 55.2,
       "r": 2.17
     },
     {
@@ -497,7 +497,7 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 380
+      "count": 382
     },
     {
       "code": "JP",
@@ -587,7 +587,7 @@
     {
       "code": "PL",
       "name": "Poland",
-      "count": 31
+      "count": 32
     },
     {
       "code": "BR",
@@ -625,6 +625,11 @@
       "count": 20
     },
     {
+      "code": "MA",
+      "name": "Morocco",
+      "count": 19
+    },
+    {
       "code": "AT",
       "name": "Austria",
       "count": 18
@@ -632,11 +637,6 @@
     {
       "code": "BE",
       "name": "Belgium",
-      "count": 18
-    },
-    {
-      "code": "MA",
-      "name": "Morocco",
       "count": 18
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 2855
+      "count": 2857
     },
     {
       "path": "/",
@@ -1191,7 +1191,7 @@
     {
       "path": "/projects",
       "title": "",
-      "count": 185
+      "count": 186
     },
     {
       "path": "/projects/self-upgrading",
@@ -1239,13 +1239,13 @@
       "count": 26
     },
     {
-      "path": "/publication/2025-04-14-alpha-Flow",
-      "title": "α-Flow: A Unified Framework for Continuous-State Discrete Flow Matching Models | Jiajun Fan",
-      "count": 24
-    },
-    {
       "path": "/projects/looped-transformers",
       "title": "Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting | Jiajun Fan",
+      "count": 25
+    },
+    {
+      "path": "/publication/2025-04-14-alpha-Flow",
+      "title": "α-Flow: A Unified Framework for Continuous-State Discrete Flow Matching Models | Jiajun Fan",
       "count": 24
     },
     {
@@ -1298,7 +1298,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 1687
+      "count": 1691
     },
     {
       "name": "www.linkedin.com",
@@ -1425,7 +1425,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3857
+      "count": 3861
     },
     {
       "name": "Safari",
@@ -1447,7 +1447,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2146
+      "count": 2149
     },
     {
       "name": "iOS",
@@ -1462,7 +1462,7 @@
     {
       "name": "Android",
       "id": "Android",
-      "count": 670
+      "count": 671
     },
     {
       "name": "Linux",
@@ -1594,21 +1594,65 @@
     },
     {
       "day": "2026-12-27",
-      "n": 30
+      "n": 34
     }
   ],
   "periods": {
-    "today": 30,
+    "today": 34,
     "yesterday": 62,
-    "d7": 789,
+    "d7": 793,
     "d7_prev": 654,
-    "d30": 5862,
+    "d30": 5866,
     "d30_prev": 3447,
-    "day_frac": 0.346,
+    "day_frac": 0.388,
     "yesterday_day": "2026-12-26"
   },
-  "_last_visit": "2026-12-27 07:50",
+  "_last_visit": "2026-12-27 08:36",
   "recent": [
+    {
+      "date": "2026-12-27 08:36",
+      "ts": "2026-12-27T16:36:51Z",
+      "loc": "Poland",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Android 10",
+      "screen": "388px",
+      "first": true
+    },
+    {
+      "date": "2026-12-27 08:28",
+      "ts": "2026-12-27T16:28:05Z",
+      "loc": "India",
+      "path": "/projects/looped-transformers",
+      "ref": "",
+      "browser": "Chrome 152",
+      "system": "macOS 10.15",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2026-12-27 08:28",
+      "ts": "2026-12-27T16:28:19Z",
+      "loc": "India",
+      "path": "/projects",
+      "ref": "",
+      "browser": "Chrome 152",
+      "system": "macOS 10.15",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2026-12-27 08:24",
+      "ts": "2026-12-27T16:24:44Z",
+      "loc": "Morocco",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 150",
+      "system": "macOS 10.15",
+      "screen": "1440px",
+      "first": true
+    },
     {
       "date": "2026-12-27 07:50",
       "ts": "2026-12-27T15:50:03Z",
@@ -1894,52 +1938,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": true
-    },
-    {
-      "date": "2026-12-27 02:40",
-      "ts": "2026-12-27T10:40:19Z",
-      "loc": "Brazil",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Safari 27.4",
-      "system": "macOS 10.15",
-      "screen": "1470px",
-      "first": true
-    },
-    {
-      "date": "2026-12-27 02:32",
-      "ts": "2026-12-27T10:32:34Z",
-      "loc": "Poland",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Android 10",
-      "screen": "388px",
-      "first": true
-    },
-    {
-      "date": "2026-12-27 02:27",
-      "ts": "2026-12-27T10:27:36Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1536px",
-      "first": true
-    },
-    {
-      "date": "2026-12-27 02:16",
-      "ts": "2026-12-27T10:16:01Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
     }
   ],
-  "_recent_total": 17139,
+  "_recent_total": 17143,
   "_recent_shown": 30
 }
