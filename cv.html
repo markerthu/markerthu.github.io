@@ -254,7 +254,9 @@ p a:not([class]),li a:not([class]),.authors a,.tl-desc a,.note a,.affil a,figcap
       <div class="edu-degree">Applied Scientist Intern (Returning Intern)</div>
       <div class="edu-meta"><span><i class="lbl-ico" style="-webkit-mask-image:url(/images/icons/h-pin.png);mask-image:url(/images/icons/h-pin.png)"></i>Seattle, WA, USA</span><span>May 2026 &ndash; Present</span></div>
       <ul class="edu-notes">
-        <li><strong>Full-stack RL for multimodal agentic systems:</strong> invited back as a returning intern; building full-stack distributed RL training for multimodal agentic systems.</li>
+        <li><strong>Full-stack RL for voice agents:</strong> invited back as a returning intern; built <a href="/projects/speechgym/">SpeechGym</a>, to our knowledge the first trainable audio-native agentic gym: two omni-modal models converse in native audio over multi-turn tool-use tasks, with no external ASR/TTS and no API in the loop, so voice agents can be trained rather than only evaluated. First author of the resulting paper.</li>
+        <li>Built a <strong>vLLM-based omni-modal rollout server</strong> on one 8&times;H200 node (5.4&times; faster end-to-end training epochs, $0 API cost); showed that the dominant speech failures are perceptual rather than reasoning deficits (the base 30B omni model mishears a slot value in 32% of speech rollouts vs. 2% in text), and designed a <strong>per-turn process reward</strong> that raises the share of GRPO groups carrying gradient from 16% to 99.6%.</li>
+        <li><strong>Impact:</strong> with no further tuning on the independently implemented &tau;-Voice benchmark, more than doubled pass@1 (24% &rarr; 53%), moving an open 30B model from last place to second on its leaderboard, ahead of both GPT-Realtime versions and Gemini-Live (scores as reported by their providers); unauthorised writes fell from 23% to 10% of tasks, with fewer turns and tokens.</li>
       </ul>
     </div>
 
