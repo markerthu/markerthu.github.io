@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-28",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-28T11:18:21Z",
+  "_refreshed": "2026-12-28T12:18:22Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 5573,
+  "_total": 5575,
   "_days": 30,
   "_range": "Nov. 29th - Dec. 28th",
   "locations": [
@@ -26,7 +26,7 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 359,
+      "count": 360,
       "cx": 263.6,
       "cy": 60.0,
       "r": 3.48
@@ -497,7 +497,7 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 359
+      "count": 360
     },
     {
       "code": "SG",
@@ -750,6 +750,11 @@
       "count": 5
     },
     {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "count": 5
+    },
+    {
       "code": "LV",
       "name": "Latvia",
       "count": 5
@@ -777,11 +782,6 @@
     {
       "code": "CR",
       "name": "Costa Rica",
-      "count": 4
-    },
-    {
-      "code": "KZ",
-      "name": "Kazakhstan",
       "count": 4
     },
     {
@@ -1166,7 +1166,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 2717
+      "count": 2718
     },
     {
       "path": "/",
@@ -1264,13 +1264,13 @@
       "count": 15
     },
     {
-      "path": "/projects/tf-opd",
-      "title": "TF-OPD — Training-Free On-Policy Distillation | Jiajun Fan",
-      "count": 13
-    },
-    {
       "path": "/projects/procedure-aware-rl",
       "title": "Procedure-Aware RL for Tool-Augmented LLMs | COLM 2026",
+      "count": 14
+    },
+    {
+      "path": "/projects/tf-opd",
+      "title": "TF-OPD — Training-Free On-Policy Distillation | Jiajun Fan",
       "count": 13
     },
     {
@@ -1293,7 +1293,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 1614
+      "count": 1616
     },
     {
       "name": "www.linkedin.com",
@@ -1420,12 +1420,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3728
+      "count": 3729
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 1980
+      "count": 1981
     },
     {
       "name": "(unknown)",
@@ -1447,12 +1447,12 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1814
+      "count": 1815
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1214
+      "count": 1215
     },
     {
       "name": "Android",
@@ -1589,21 +1589,43 @@
     },
     {
       "day": "2026-12-28",
-      "n": 7
+      "n": 9
     }
   ],
   "periods": {
-    "today": 7,
+    "today": 9,
     "yesterday": 80,
-    "d7": 691,
+    "d7": 693,
     "d7_prev": 722,
-    "d30": 5573,
+    "d30": 5575,
     "d30_prev": 3770,
-    "day_frac": 0.138,
+    "day_frac": 0.179,
     "yesterday_day": "2026-12-27"
   },
-  "_last_visit": "2026-12-28 03:11",
+  "_last_visit": "2026-12-28 03:52",
   "recent": [
+    {
+      "date": "2026-12-28 03:52",
+      "ts": "2026-12-28T11:52:48Z",
+      "loc": "India",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Safari 27.2",
+      "system": "iOS 18.7",
+      "screen": "390px",
+      "first": true
+    },
+    {
+      "date": "2026-12-28 03:26",
+      "ts": "2026-12-28T11:26:58Z",
+      "loc": "Kazakhstan",
+      "path": "/projects/procedure-aware-rl",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "1707px",
+      "first": true
+    },
     {
       "date": "2026-12-28 03:11",
       "ts": "2026-12-28T11:11:44Z",
@@ -1911,30 +1933,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": false
-    },
-    {
-      "date": "2026-12-27 16:23",
-      "ts": "2026-12-28T00:23:49Z",
-      "loc": "Illinois, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
-    },
-    {
-      "date": "2026-12-27 16:21",
-      "ts": "2026-12-28T00:21:53Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
     }
   ],
-  "_recent_total": 17220,
+  "_recent_total": 17222,
   "_recent_shown": 30
 }
