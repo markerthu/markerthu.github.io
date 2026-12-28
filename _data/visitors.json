@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-28",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-28T15:18:40Z",
+  "_refreshed": "2026-12-28T16:18:24Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 5576,
+  "_total": 5577,
   "_days": 30,
   "_range": "Nov. 29th - Dec. 28th",
   "locations": [
@@ -336,19 +336,19 @@
       "r": 2.26
     },
     {
+      "code": "CN",
+      "name": "China, other regions",
+      "count": 26,
+      "cx": 285.7,
+      "cy": 46.7,
+      "r": 2.25
+    },
+    {
       "code": "US",
       "name": "Connecticut, US",
       "count": 25,
       "cx": 107.3,
       "cy": 42.4,
-      "r": 2.24
-    },
-    {
-      "code": "CN",
-      "name": "China, other regions",
-      "count": 25,
-      "cx": 285.7,
-      "cy": 46.7,
       "r": 2.24
     },
     {
@@ -562,7 +562,7 @@
     {
       "code": "CN",
       "name": "China",
-      "count": 47
+      "count": 48
     },
     {
       "code": "NL",
@@ -1181,7 +1181,7 @@
     {
       "path": "/publications",
       "title": "Publications — Jiajun Fan",
-      "count": 233
+      "count": 234
     },
     {
       "path": "/projects",
@@ -1293,7 +1293,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 1616
+      "count": 1617
     },
     {
       "name": "www.linkedin.com",
@@ -1420,7 +1420,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3730
+      "count": 3731
     },
     {
       "name": "Safari",
@@ -1452,7 +1452,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1215
+      "count": 1216
     },
     {
       "name": "Android",
@@ -1589,21 +1589,32 @@
     },
     {
       "day": "2026-12-28",
-      "n": 10
+      "n": 11
     }
   ],
   "periods": {
-    "today": 10,
+    "today": 11,
     "yesterday": 80,
-    "d7": 694,
+    "d7": 695,
     "d7_prev": 722,
-    "d30": 5576,
+    "d30": 5577,
     "d30_prev": 3770,
-    "day_frac": 0.304,
+    "day_frac": 0.346,
     "yesterday_day": "2026-12-27"
   },
-  "_last_visit": "2026-12-28 07:07",
+  "_last_visit": "2026-12-28 08:02",
   "recent": [
+    {
+      "date": "2026-12-28 08:02",
+      "ts": "2026-12-28T16:02:03Z",
+      "loc": "China",
+      "path": "/publications",
+      "ref": "",
+      "browser": "Chrome 148",
+      "system": "Windows 10",
+      "screen": "1800px",
+      "first": true
+    },
     {
       "date": "2026-12-28 07:07",
       "ts": "2026-12-28T15:07:52Z",
@@ -1922,19 +1933,8 @@
       "system": "macOS 10.15",
       "screen": "2560px",
       "first": true
-    },
-    {
-      "date": "2026-12-27 16:57",
-      "ts": "2026-12-28T00:57:52Z",
-      "loc": "South Carolina, US",
-      "path": "/projects/self-rewriting",
-      "ref": "Google",
-      "browser": "Chrome 158",
-      "system": "macOS 10.15",
-      "screen": "2560px",
-      "first": true
     }
   ],
-  "_recent_total": 17225,
+  "_recent_total": 17226,
   "_recent_shown": 30
 }
