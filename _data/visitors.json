@@ -1,16 +1,16 @@
 {
   "_updated": "2026-12-28",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-28T20:18:28Z",
+  "_refreshed": "2026-12-28T21:18:18Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 5584,
+  "_total": 5586,
   "_days": 30,
   "_range": "Nov. 29th - Dec. 28th",
   "locations": [
     {
       "code": "US",
       "name": "Illinois, US",
-      "count": 735,
+      "count": 736,
       "cx": 90.8,
       "cy": 44.6,
       "r": 4.2
@@ -149,7 +149,7 @@
       "count": 100,
       "cx": 81.4,
       "cy": 52.8,
-      "r": 2.69
+      "r": 2.68
     },
     {
       "code": "HK",
@@ -416,6 +416,14 @@
       "r": 2.19
     },
     {
+      "code": "ZA",
+      "name": "South Africa",
+      "count": 18,
+      "cx": 204.7,
+      "cy": 112.6,
+      "r": 2.18
+    },
+    {
       "code": "US",
       "name": "South Carolina, US",
       "count": 17,
@@ -437,14 +445,6 @@
       "count": 17,
       "cx": 184.4,
       "cy": 33.3,
-      "r": 2.16
-    },
-    {
-      "code": "ZA",
-      "name": "South Africa",
-      "count": 17,
-      "cx": 204.7,
-      "cy": 112.6,
       "r": 2.16
     },
     {
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 3303
+      "count": 3304
     },
     {
       "code": "IN",
@@ -625,6 +625,11 @@
       "count": 19
     },
     {
+      "code": "ZA",
+      "name": "South Africa",
+      "count": 18
+    },
+    {
       "code": "AT",
       "name": "Austria",
       "count": 17
@@ -632,11 +637,6 @@
     {
       "code": "BE",
       "name": "Belgium",
-      "count": 17
-    },
-    {
-      "code": "ZA",
-      "name": "South Africa",
       "count": 17
     },
     {
@@ -990,7 +990,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Illinois",
-      "count": 735,
+      "count": 736,
       "located": true
     },
     {
@@ -1171,7 +1171,7 @@
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1302
+      "count": 1303
     },
     {
       "path": "/cv",
@@ -1221,7 +1221,7 @@
     {
       "path": "/projects/adrpo",
       "title": "ADRPO — Adaptive Divergence for Generative Models | NeurIPS 2025",
-      "count": 40
+      "count": 41
     },
     {
       "path": "/projects/looped-transformers",
@@ -1303,7 +1303,7 @@
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 822
+      "count": 823
     },
     {
       "name": "Google",
@@ -1420,12 +1420,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3735
+      "count": 3736
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 1982
+      "count": 1983
     },
     {
       "name": "(unknown)",
@@ -1447,12 +1447,12 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1818
+      "count": 1819
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1217
+      "count": 1218
     },
     {
       "name": "Android",
@@ -1589,21 +1589,43 @@
     },
     {
       "day": "2026-12-28",
-      "n": 18
+      "n": 20
     }
   ],
   "periods": {
-    "today": 18,
+    "today": 20,
     "yesterday": 80,
-    "d7": 702,
+    "d7": 704,
     "d7_prev": 722,
-    "d30": 5584,
+    "d30": 5586,
     "d30_prev": 3770,
-    "day_frac": 0.512,
+    "day_frac": 0.554,
     "yesterday_day": "2026-12-27"
   },
-  "_last_visit": "2026-12-28 12:02",
+  "_last_visit": "2026-12-28 12:20",
   "recent": [
+    {
+      "date": "2026-12-28 12:20",
+      "ts": "2026-12-28T20:20:27Z",
+      "loc": "South Africa",
+      "path": "/projects/adrpo",
+      "ref": "www.jiajunfan.com",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2026-12-28 12:20",
+      "ts": "2026-12-28T20:20:41Z",
+      "loc": "Illinois, US",
+      "path": "/",
+      "ref": "duckduckgo.com",
+      "browser": "Safari 18.3",
+      "system": "iOS 18.3",
+      "screen": "390px",
+      "first": true
+    },
     {
       "date": "2026-12-28 12:02",
       "ts": "2026-12-28T20:02:34Z",
@@ -1911,30 +1933,8 @@
       "system": "macOS 10.15",
       "screen": "1728px",
       "first": true
-    },
-    {
-      "date": "2026-12-27 22:04",
-      "ts": "2026-12-28T06:04:48Z",
-      "loc": "Singapore",
-      "path": "/publications",
-      "ref": "Google",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1728px",
-      "first": true
-    },
-    {
-      "date": "2026-12-27 20:51",
-      "ts": "2026-12-28T04:51:35Z",
-      "loc": "Texas, US",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "Chrome 159",
-      "system": "Android 17",
-      "screen": "385px",
-      "first": true
     }
   ],
-  "_recent_total": 17236,
+  "_recent_total": 17238,
   "_recent_shown": 30
 }
