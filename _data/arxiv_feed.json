@@ -1,86 +1,86 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "papers": [
     {
-      "id": "2612.30834",
-      "title": "ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing",
-      "authors": "Guangqi Jiang, Guanxing Qu, Ningyue Wang et al.",
-      "summary": "Developing reliable manipulation policies requires human effort to collect demonstrations, reset scenes, and diagnose deployment failures. ManiCycle autonomously runs this cycle after task and worksta…",
-      "date": "2026-12-18",
-      "tag": "Self-Improvement",
-      "url": "https://arxiv.org/abs/2612.30834"
-    },
-    {
-      "id": "2612.30693",
-      "title": "Learning Dynamics for Feedback-Aware Recursive Self-Improvement",
-      "authors": "Xinrui Chen, Feihu Che, Ou Wu et al.",
-      "summary": "Language models can improve by repeatedly generating and learning from verified solutions. In this parameter-level recursive self-improvement (RSI) loop, each updated learner generates the next round'…",
-      "date": "2026-12-18",
-      "tag": "Self-Improvement",
-      "url": "https://arxiv.org/abs/2612.30693"
-    },
-    {
-      "id": "2612.30126",
-      "title": "SOCR: Applying CPU and Cluster Scheduling Strategies to Recursive Self-Improvement Workflow",
-      "authors": "Yanyu Ren, Xizheng Wang, Li Chen et al.",
-      "summary": "Recursive self-improvement (RSI) agents improve models and harnesses through repeated rounds of serving, sampling, grading, training, and evaluation. Each round mixes CPU-bound and GPU-bound phases an…",
-      "date": "2026-12-18",
-      "tag": "Self-Improvement",
-      "url": "https://arxiv.org/abs/2612.30126"
-    },
-    {
-      "id": "2612.28239",
-      "title": "Beyond Stage Isolation: Cross-Stage Encoder Reuse and I/O--Compute Orchestration for Open-Loop VLA RL Post-Training",
-      "authors": "Ming Li, Ziqi Shi, Jiaxin Lai et al.",
-      "summary": "Reinforcement learning (RL)-based post-training has become an important approach for improving multimodal models but incurs substantial overhead due to its iterative, multi-stage workflow. Existing sy…",
-      "date": "2026-12-17",
+      "id": "2612.40101",
+      "title": "Confidence Inflation from RL Post-Training in Video Language Models",
+      "authors": "Yunsoo Kim, Jiacheng Qiu, Charles B. Mikell et al.",
+      "summary": "Reinforcement learning with verifiable rewards (RLVR) can improve answer accuracy in video multimodal LLMs, but its effect on their confidence has not been measured. We compare two checkpoints item by…",
+      "date": "2026-12-24",
       "tag": "RL Training",
-      "url": "https://arxiv.org/abs/2612.28239"
+      "url": "https://arxiv.org/abs/2612.40101"
     },
     {
-      "id": "2612.27830",
-      "title": "PostSim: An Operator-Level Simulation Framework for Reinforcement Learning Post-Training",
-      "authors": "Daikang Kuang, Ruiyang Ma, Huijun Yu et al.",
-      "summary": "Reinforcement learning (RL) practitioners need simulation to explore software and hardware configurations for improving the efficiency of RL post-training without costly trials on each target system. …",
-      "date": "2026-12-17",
-      "tag": "RL Training",
-      "url": "https://arxiv.org/abs/2612.27830"
-    },
-    {
-      "id": "2612.28405",
-      "title": "Counterfactual Value-Guided Adversarial Training in Self-Play for Robust Autonomous Driving",
-      "authors": "Daniel Jost, Luca Paparusso, Jörg Wagner et al.",
-      "summary": "Driving policies trained in self-play can converge to behaviors that rely on overly cooperative patterns, causing them to fail in real-world testing, where surrounding agents are not controllable and …",
-      "date": "2026-12-17",
-      "tag": "Self-Improvement",
-      "url": "https://arxiv.org/abs/2612.28405"
-    },
-    {
-      "id": "2612.28290",
-      "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
-      "authors": "Siqi Miao, Xuehan Xiong, Youbao Tang et al.",
-      "summary": "Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence su…",
-      "date": "2026-12-17",
-      "tag": "Self-Improvement",
-      "url": "https://arxiv.org/abs/2612.28290"
-    },
-    {
-      "id": "2612.25436",
-      "title": "Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents",
-      "authors": "Woogyeol Jin, Juyong Lee, Zhiyuan He et al.",
-      "summary": "Process reward models (PRMs) are commonly employed to provide step-level rewards for training multi-turn LLM agents with reinforcement learning (RL). In this work, we show that process rewards are mor…",
-      "date": "2026-12-15",
+      "id": "2612.41009",
+      "title": "Creating Music as a Go Player: a Process Reward Model of Music Generation",
+      "authors": "Ziya Zhou, Hongrui Wang, Haotian Zhou et al.",
+      "summary": "Evaluating and aligning music generation systems remains challenged by the gap between static, outcome-level labels and the intrinsically dynamic, process-dependent nature of musical quality. Existing…",
+      "date": "2026-12-24",
       "tag": "Reasoning",
-      "url": "https://arxiv.org/abs/2612.25436"
+      "url": "https://arxiv.org/abs/2612.41009"
     },
     {
-      "id": "2612.19717",
-      "title": "KeyTree: Efficient RL Post-Training for Interactive Robot World Models with Adaptive Prefix Trees",
-      "authors": "Wenqi Jia, Sian Jin, Sheng Di et al.",
-      "summary": "Interactive robot world models let policies be trained and evaluated without real-world interaction, but a policy is only as good as the physics of its model. Reinforcement learning (RL) post-training…",
-      "date": "2026-12-12",
+      "id": "2612.38559",
+      "title": "ReTranDrive: A Reinforced Transition-Aware Framework for Vision-Language-Action Autonomous Driving",
+      "authors": "Rongjing Wang, Ji Song, Hao Chen et al.",
+      "summary": "Autonomous driving policies are commonly optimized by evaluating the quality of each predicted plan in isolation, despite being executed through continuous replanning. This formulation overlooks a dis…",
+      "date": "2026-12-23",
+      "tag": "Multimodal",
+      "url": "https://arxiv.org/abs/2612.38559"
+    },
+    {
+      "id": "2612.36734",
+      "title": "Experts, Generalists, or Distillation? Reinforcement Learning Post-Training Recipes for Planning",
+      "authors": "Augusto B. Corrêa, Luckeciano C. Melo, André G. Pereira et al.",
+      "summary": "LLMs have recently improved in their planning capabilities. The biggest improvements have occurred since reasoning models came into play. However, the reason for this improvement is not fully understo…",
+      "date": "2026-12-22",
       "tag": "RL Training",
-      "url": "https://arxiv.org/abs/2612.19717"
+      "url": "https://arxiv.org/abs/2612.36734"
+    },
+    {
+      "id": "2612.37014",
+      "title": "One Label to Identify, Not to Supervise: Escaping Majority Lock-in in Label-Free Self-Improvement",
+      "authors": "Paul-Peter Arslan",
+      "summary": "Label-free self-improvement rewards a language model for agreeing with itself. This breaks down on systematic errors: when the model counts both ends of every date interval, its majority answer is the…",
+      "date": "2026-12-22",
+      "tag": "Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.37014"
+    },
+    {
+      "id": "2612.34288",
+      "title": "Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement",
+      "authors": "Zixin Jia, Huixuan Liang, Chengzhu Zhang",
+      "summary": "Sequential reinforcement learning with verifiable rewards (RLVR) can cause large language models to forget earlier tasks and lose exploration capacity on unseen domains. Across four models from the Qw…",
+      "date": "2026-12-21",
+      "tag": "Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.34288"
+    },
+    {
+      "id": "2612.34913",
+      "title": "BalPRM: Balanced Multi-Domain Adaptation of Process Reward Models",
+      "authors": "Eunkyeong Lee, Mihyeon Kim, Ji-Eun Han et al.",
+      "summary": "A mathematical process reward model (PRM) can rank a correct line of code above a faulty alternative yet struggle to locate the first error in a program. How does adaptation change these abilities whe…",
+      "date": "2026-12-21",
+      "tag": "Reasoning",
+      "url": "https://arxiv.org/abs/2612.34913"
+    },
+    {
+      "id": "2612.33075",
+      "title": "Understanding the \"Recursive\" in Recursive Self-Improvement: Lessons from Automated Kernel Optimization",
+      "authors": "Chenxu Zhang, Jianchao Tan, Jiayu Qin et al.",
+      "summary": "Coding agents plateau in local optima during kernel optimization because successive edits tune around an unchanged hardware bottleneck. Recursive self-improvement asks whether execution experience can…",
+      "date": "2026-12-20",
+      "tag": "Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.33075"
+    },
+    {
+      "id": "2612.32725",
+      "title": "WBC-Agent: Scaling Self-Improving Agents for Humanoid Whole-Body Control",
+      "authors": "Siheng Zhao, Toan Nguyen, Ting-Hsuan Chen et al.",
+      "summary": "Scaling autonomous self-improvement offers a path toward general-purpose humanoids whose capabilities continually expand through experience. Existing agentic frameworks developed primarily for robotic…",
+      "date": "2026-12-20",
+      "tag": "Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.32725"
     }
   ]
 }
