@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-28",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-28T09:18:18Z",
+  "_refreshed": "2026-12-28T10:18:24Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 5569,
+  "_total": 5571,
   "_days": 30,
   "_range": "Nov. 29th - Dec. 28th",
   "locations": [
@@ -218,10 +218,10 @@
     {
       "code": "IT",
       "name": "Italy",
-      "count": 53,
+      "count": 54,
       "cx": 192.6,
       "cy": 40.9,
-      "r": 2.44
+      "r": 2.45
     },
     {
       "code": "VN",
@@ -232,19 +232,19 @@
       "r": 2.43
     },
     {
+      "code": "AU",
+      "name": "Australia",
+      "count": 50,
+      "cx": 313.2,
+      "cy": 107.8,
+      "r": 2.43
+    },
+    {
       "code": "US",
       "name": "Arizona, US",
       "count": 49,
       "cx": 67.2,
       "cy": 49.5,
-      "r": 2.42
-    },
-    {
-      "code": "AU",
-      "name": "Australia",
-      "count": 49,
-      "cx": 313.2,
-      "cy": 107.8,
       "r": 2.42
     },
     {
@@ -547,7 +547,7 @@
     {
       "code": "IT",
       "name": "Italy",
-      "count": 53
+      "count": 54
     },
     {
       "code": "VN",
@@ -557,7 +557,7 @@
     {
       "code": "AU",
       "name": "Australia",
-      "count": 49
+      "count": 50
     },
     {
       "code": "CN",
@@ -1166,7 +1166,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 2714
+      "count": 2716
     },
     {
       "path": "/",
@@ -1298,7 +1298,7 @@
     {
       "name": "www.linkedin.com",
       "id": "www.linkedin.com",
-      "count": 835
+      "count": 836
     },
     {
       "name": "www.jiajunfan.com",
@@ -1313,7 +1313,7 @@
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 329
+      "count": 330
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
@@ -1420,12 +1420,12 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3725
+      "count": 3726
     },
     {
       "name": "Safari",
       "id": "Safari",
-      "count": 1979
+      "count": 1980
     },
     {
       "name": "(unknown)",
@@ -1447,12 +1447,12 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1813
+      "count": 1814
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 1213
+      "count": 1214
     },
     {
       "name": "Android",
@@ -1589,21 +1589,43 @@
     },
     {
       "day": "2026-12-28",
-      "n": 3
+      "n": 5
     }
   ],
   "periods": {
-    "today": 3,
+    "today": 5,
     "yesterday": 80,
-    "d7": 687,
+    "d7": 689,
     "d7_prev": 722,
-    "d30": 5569,
+    "d30": 5571,
     "d30_prev": 3770,
-    "day_frac": 0.054,
+    "day_frac": 0.096,
     "yesterday_day": "2026-12-27"
   },
-  "_last_visit": "2026-12-28 00:48",
+  "_last_visit": "2026-12-28 01:43",
   "recent": [
+    {
+      "date": "2026-12-28 01:43",
+      "ts": "2026-12-28T09:43:47Z",
+      "loc": "Italy",
+      "path": "/projects/self-rewriting",
+      "ref": "www.linkedin.com",
+      "browser": "Safari 11.0",
+      "system": "iOS 27.2",
+      "screen": "393px",
+      "first": true
+    },
+    {
+      "date": "2026-12-28 01:41",
+      "ts": "2026-12-28T09:41:18Z",
+      "loc": "Australia",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "1536px",
+      "first": true
+    },
     {
       "date": "2026-12-28 00:48",
       "ts": "2026-12-28T08:48:18Z",
@@ -1911,30 +1933,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": true
-    },
-    {
-      "date": "2026-12-27 16:01",
-      "ts": "2026-12-28T00:01:59Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
-    },
-    {
-      "date": "2026-12-27 15:31",
-      "ts": "2026-12-27T23:31:49Z",
-      "loc": "California, US",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 156",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
     }
   ],
-  "_recent_total": 17216,
+  "_recent_total": 17218,
   "_recent_shown": 30
 }
