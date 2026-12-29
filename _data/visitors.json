@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-29",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-29T21:37:21Z",
+  "_refreshed": "2026-12-29T22:18:24Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 5001,
+  "_total": 5002,
   "_days": 30,
   "_range": "Nov. 30th - Dec. 29th",
   "locations": [
@@ -680,14 +680,14 @@
       "count": 11
     },
     {
-      "code": "TH",
-      "name": "Thailand",
+      "code": "NZ",
+      "name": "New Zealand",
       "count": 11
     },
     {
-      "code": "NZ",
-      "name": "New Zealand",
-      "count": 10
+      "code": "TH",
+      "name": "Thailand",
+      "count": 11
     },
     {
       "code": "PT",
@@ -1151,7 +1151,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 2396
+      "count": 2397
     },
     {
       "path": "/",
@@ -1278,7 +1278,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 1429
+      "count": 1430
     },
     {
       "name": "www.jiajunfan.com",
@@ -1405,7 +1405,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3609
+      "count": 3610
     },
     {
       "name": "Safari",
@@ -1427,7 +1427,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2016
+      "count": 2017
     },
     {
       "name": "iOS",
@@ -1574,21 +1574,32 @@
     },
     {
       "day": "2026-12-29",
-      "n": 31
+      "n": 32
     }
   ],
   "periods": {
-    "today": 31,
+    "today": 32,
     "yesterday": 48,
-    "d7": 631,
+    "d7": 632,
     "d7_prev": 785,
-    "d30": 5001,
+    "d30": 5002,
     "d30_prev": 4395,
-    "day_frac": 0.567,
+    "day_frac": 0.596,
     "yesterday_day": "2026-12-28"
   },
-  "_last_visit": "2026-12-29 13:28",
+  "_last_visit": "2026-12-29 13:43",
   "recent": [
+    {
+      "date": "2026-12-29 13:43",
+      "ts": "2026-12-29T21:43:34Z",
+      "loc": "New Zealand",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 160",
+      "system": "macOS 10.15",
+      "screen": "1710px",
+      "first": true
+    },
     {
       "date": "2026-12-29 13:28",
       "ts": "2026-12-29T21:28:32Z",
@@ -1907,19 +1918,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": false
-    },
-    {
-      "date": "2026-12-29 04:22",
-      "ts": "2026-12-29T12:22:00Z",
-      "loc": "Illinois, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": false
     }
   ],
-  "_recent_total": 17318,
+  "_recent_total": 17319,
   "_recent_shown": 30
 }
