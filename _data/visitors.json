@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-29",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-29T08:18:38Z",
+  "_refreshed": "2026-12-29T09:18:27Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 4971,
+  "_total": 4972,
   "_days": 30,
   "_range": "Nov. 30th - Dec. 29th",
   "locations": [
@@ -34,7 +34,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 222,
+      "count": 223,
       "cx": 283.8,
       "cy": 82.7,
       "r": 3.15
@@ -502,7 +502,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 222
+      "count": 223
     },
     {
       "code": "JP",
@@ -1246,7 +1246,7 @@
     {
       "path": "/blog/reading-papers",
       "title": "What’s Happening in My Field - Jiajun Fan",
-      "count": 13
+      "count": 14
     },
     {
       "path": "/projects/audiorsi",
@@ -1293,7 +1293,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 652
+      "count": 653
     },
     {
       "name": "t.co",
@@ -1405,7 +1405,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3590
+      "count": 3591
     },
     {
       "name": "Safari",
@@ -1427,7 +1427,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 2004
+      "count": 2005
     },
     {
       "name": "iOS",
@@ -1574,21 +1574,32 @@
     },
     {
       "day": "2026-12-29",
-      "n": 1
+      "n": 2
     }
   ],
   "periods": {
-    "today": 1,
+    "today": 2,
     "yesterday": 48,
-    "d7": 601,
+    "d7": 602,
     "d7_prev": 785,
-    "d30": 4971,
+    "d30": 4972,
     "d30_prev": 4395,
-    "day_frac": 0.013,
+    "day_frac": 0.054,
     "yesterday_day": "2026-12-28"
   },
-  "_last_visit": "2026-12-29 00:06",
+  "_last_visit": "2026-12-29 00:55",
   "recent": [
+    {
+      "date": "2026-12-29 00:55",
+      "ts": "2026-12-29T08:55:24Z",
+      "loc": "Singapore",
+      "path": "/blog/reading-papers",
+      "ref": "Google",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1920px",
+      "first": true
+    },
     {
       "date": "2026-12-29 00:06",
       "ts": "2026-12-29T08:06:10Z",
@@ -1907,19 +1918,8 @@
       "system": "macOS 10.15",
       "screen": "1920px",
       "first": true
-    },
-    {
-      "date": "2026-12-28 15:29",
-      "ts": "2026-12-28T23:29:34Z",
-      "loc": "California, US",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1920px",
-      "first": true
     }
   ],
-  "_recent_total": 17272,
+  "_recent_total": 17273,
   "_recent_shown": 30
 }
