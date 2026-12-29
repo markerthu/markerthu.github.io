@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-29",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-29T21:18:50Z",
+  "_refreshed": "2026-12-29T21:37:21Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 4999,
+  "_total": 5001,
   "_days": 30,
   "_range": "Nov. 30th - Dec. 29th",
   "locations": [
@@ -740,6 +740,11 @@
       "count": 5
     },
     {
+      "code": "DZ",
+      "name": "Algeria",
+      "count": 5
+    },
+    {
       "code": "HR",
       "name": "Croatia",
       "count": 5
@@ -832,11 +837,6 @@
     {
       "code": "DO",
       "name": "Dominican Republic",
-      "count": 3
-    },
-    {
-      "code": "DZ",
-      "name": "Algeria",
       "count": 3
     },
     {
@@ -1151,12 +1151,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 2395
+      "count": 2396
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1236
+      "count": 1237
     },
     {
       "path": "/cv",
@@ -1303,12 +1303,12 @@
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
       "id": "www.jiajunfan.com/projects/self-rewriting",
-      "count": 228
+      "count": 229
     },
     {
       "name": "com.linkedin.android",
       "id": "com.linkedin.android",
-      "count": 172
+      "count": 173
     },
     {
       "name": "scholar.google.com",
@@ -1405,7 +1405,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3607
+      "count": 3609
     },
     {
       "name": "Safari",
@@ -1442,7 +1442,7 @@
     {
       "name": "Android",
       "id": "Android",
-      "count": 621
+      "count": 623
     },
     {
       "name": "Linux",
@@ -1574,21 +1574,43 @@
     },
     {
       "day": "2026-12-29",
-      "n": 29
+      "n": 31
     }
   ],
   "periods": {
-    "today": 29,
+    "today": 31,
     "yesterday": 48,
-    "d7": 629,
+    "d7": 631,
     "d7_prev": 785,
-    "d30": 4999,
+    "d30": 5001,
     "d30_prev": 4395,
-    "day_frac": 0.554,
+    "day_frac": 0.567,
     "yesterday_day": "2026-12-28"
   },
-  "_last_visit": "2026-12-29 12:14",
+  "_last_visit": "2026-12-29 13:28",
   "recent": [
+    {
+      "date": "2026-12-29 13:28",
+      "ts": "2026-12-29T21:28:32Z",
+      "loc": "Algeria",
+      "path": "/",
+      "ref": "www.jiajunfan.com/projects/self-rewriting",
+      "browser": "Chrome 148",
+      "system": "Android 10",
+      "screen": "360px",
+      "first": true
+    },
+    {
+      "date": "2026-12-29 13:26",
+      "ts": "2026-12-29T21:26:46Z",
+      "loc": "Algeria",
+      "path": "/projects/self-rewriting",
+      "ref": "com.linkedin.android",
+      "browser": "Chrome 148",
+      "system": "Android 10",
+      "screen": "360px",
+      "first": true
+    },
     {
       "date": "2026-12-29 12:14",
       "ts": "2026-12-29T20:14:18Z",
@@ -1896,30 +1918,8 @@
       "system": "iOS 27.2",
       "screen": "430px",
       "first": false
-    },
-    {
-      "date": "2026-12-29 04:22",
-      "ts": "2026-12-29T12:22:18Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "www.jiajunfan.com/cv",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": false
-    },
-    {
-      "date": "2026-12-29 04:21",
-      "ts": "2026-12-29T12:21:03Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": true
     }
   ],
-  "_recent_total": 17316,
+  "_recent_total": 17318,
   "_recent_shown": 30
 }
