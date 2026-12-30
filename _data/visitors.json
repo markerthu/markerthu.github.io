@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-30",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-30T19:18:16Z",
+  "_refreshed": "2026-12-30T20:18:28Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 4308,
+  "_total": 4309,
   "_days": 30,
   "_range": "Dec. 1st - Dec. 30th",
   "locations": [
@@ -920,6 +920,11 @@
       "count": 1
     },
     {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "count": 1
+    },
+    {
       "code": "SR",
       "name": "Suriname",
       "count": 1
@@ -1121,7 +1126,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 2032
+      "count": 2033
     },
     {
       "path": "/",
@@ -1268,7 +1273,7 @@
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 289
+      "count": 290
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
@@ -1390,7 +1395,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 122
+      "count": 123
     }
   ],
   "systems": [
@@ -1402,7 +1407,7 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1540
+      "count": 1541
     },
     {
       "name": "Windows",
@@ -1544,21 +1549,32 @@
     },
     {
       "day": "2026-12-30",
-      "n": 44
+      "n": 45
     }
   ],
   "periods": {
-    "today": 44,
+    "today": 45,
     "yesterday": 55,
-    "d7": 465,
+    "d7": 466,
     "d7_prev": 942,
-    "d30": 4308,
+    "d30": 4309,
     "d30_prev": 5099,
-    "day_frac": 0.471,
+    "day_frac": 0.512,
     "yesterday_day": "2026-12-29"
   },
-  "_last_visit": "2026-12-30 10:23",
+  "_last_visit": "2026-12-30 11:30",
   "recent": [
+    {
+      "date": "2026-12-30 11:30",
+      "ts": "2026-12-30T19:30:39Z",
+      "loc": "Saudi Arabia",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "",
+      "system": "iOS 27.3",
+      "screen": "440px",
+      "first": true
+    },
     {
       "date": "2026-12-30 10:23",
       "ts": "2026-12-30T18:23:18Z",
@@ -1877,19 +1893,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": false
-    },
-    {
-      "date": "2026-12-30 03:28",
-      "ts": "2026-12-30T11:28:06Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
     }
   ],
-  "_recent_total": 17416,
+  "_recent_total": 17417,
   "_recent_shown": 30
 }
