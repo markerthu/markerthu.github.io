@@ -1,7 +1,7 @@
 {
   "_updated": "2026-12-29",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-30T01:36:09Z",
+  "_refreshed": "2026-12-30T02:18:11Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
   "_total": 5006,
   "_days": 30,
@@ -248,14 +248,6 @@
       "r": 2.43
     },
     {
-      "code": "CN",
-      "name": "China",
-      "count": 48,
-      "cx": 285.7,
-      "cy": 46.7,
-      "r": 2.43
-    },
-    {
       "code": "NL",
       "name": "Netherlands",
       "count": 48,
@@ -334,6 +326,14 @@
       "cx": 301.0,
       "cy": 60.3,
       "r": 2.27
+    },
+    {
+      "code": "CN",
+      "name": "China, other regions",
+      "count": 26,
+      "cx": 285.7,
+      "cy": 46.7,
+      "r": 2.26
     },
     {
       "code": "SE",
@@ -1156,12 +1156,12 @@
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 1237
+      "count": 1238
     },
     {
       "path": "/cv",
       "title": "CV — Jiajun Fan",
-      "count": 430
+      "count": 431
     },
     {
       "path": "/publications",
@@ -1283,7 +1283,7 @@
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 784
+      "count": 785
     },
     {
       "name": "www.linkedin.com",
@@ -1293,7 +1293,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 655
+      "count": 656
     },
     {
       "name": "t.co",
@@ -1583,12 +1583,45 @@
     "d7": 636,
     "d7_prev": 785,
     "d30": 5006,
-    "d30_prev": 0,
-    "day_frac": 0.733,
+    "d30_prev": 4395,
+    "day_frac": 0.762,
     "yesterday_day": "2026-12-28"
   },
-  "_last_visit": "2026-12-29 15:10",
+  "_last_visit": "2026-12-29 17:29",
   "recent": [
+    {
+      "date": "2026-12-29 17:29",
+      "ts": "2026-12-30T01:29:58Z",
+      "loc": "Massachusetts, US",
+      "path": "/",
+      "ref": "scholar.google.com.tw",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2026-12-29 16:49",
+      "ts": "2026-12-30T00:49:45Z",
+      "loc": "New Hampshire, US",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Safari 27.2",
+      "system": "iOS 18.7",
+      "screen": "402px",
+      "first": true
+    },
+    {
+      "date": "2026-12-29 16:49",
+      "ts": "2026-12-30T00:49:47Z",
+      "loc": "New Hampshire, US",
+      "path": "/cv",
+      "ref": "www.jiajunfan.com",
+      "browser": "Safari 27.2",
+      "system": "iOS 18.7",
+      "screen": "402px",
+      "first": true
+    },
     {
       "date": "2026-12-29 15:10",
       "ts": "2026-12-29T23:10:06Z",
@@ -1885,41 +1918,8 @@
       "system": "iOS 27.2",
       "screen": "430px",
       "first": false
-    },
-    {
-      "date": "2026-12-29 04:27",
-      "ts": "2026-12-29T12:27:37Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
-    },
-    {
-      "date": "2026-12-29 04:27",
-      "ts": "2026-12-29T12:27:45Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
-    },
-    {
-      "date": "2026-12-29 04:26",
-      "ts": "2026-12-29T12:26:01Z",
-      "loc": "Illinois, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": false
     }
   ],
-  "_recent_total": 17321,
+  "_recent_total": 17324,
   "_recent_shown": 30
 }
