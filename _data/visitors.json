@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-30",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-30T18:06:51Z",
+  "_refreshed": "2026-12-30T19:18:16Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 4307,
+  "_total": 4308,
   "_days": 30,
   "_range": "Dec. 1st - Dec. 30th",
   "locations": [
@@ -66,7 +66,7 @@
     {
       "code": "GB",
       "name": "United Kingdom",
-      "count": 147,
+      "count": 148,
       "cx": 176.9,
       "cy": 30.1,
       "r": 2.95
@@ -517,7 +517,7 @@
     {
       "code": "GB",
       "name": "United Kingdom",
-      "count": 147
+      "count": 148
     },
     {
       "code": "DE",
@@ -1121,7 +1121,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 2031
+      "count": 2032
     },
     {
       "path": "/",
@@ -1263,7 +1263,7 @@
     {
       "name": "Google",
       "id": "Google",
-      "count": 599
+      "count": 600
     },
     {
       "name": "t.co",
@@ -1375,7 +1375,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 3325
+      "count": 3326
     },
     {
       "name": "Safari",
@@ -1397,7 +1397,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 1864
+      "count": 1865
     },
     {
       "name": "iOS",
@@ -1544,21 +1544,32 @@
     },
     {
       "day": "2026-12-30",
-      "n": 43
+      "n": 44
     }
   ],
   "periods": {
-    "today": 43,
+    "today": 44,
     "yesterday": 55,
-    "d7": 464,
+    "d7": 465,
     "d7_prev": 942,
-    "d30": 4307,
+    "d30": 4308,
     "d30_prev": 5099,
-    "day_frac": 0.421,
+    "day_frac": 0.471,
     "yesterday_day": "2026-12-29"
   },
-  "_last_visit": "2026-12-30 09:49",
+  "_last_visit": "2026-12-30 10:23",
   "recent": [
+    {
+      "date": "2026-12-30 10:23",
+      "ts": "2026-12-30T18:23:18Z",
+      "loc": "United Kingdom",
+      "path": "/projects/self-rewriting",
+      "ref": "Google",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1728px",
+      "first": true
+    },
     {
       "date": "2026-12-30 09:49",
       "ts": "2026-12-30T17:49:35Z",
@@ -1877,19 +1888,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": true
-    },
-    {
-      "date": "2026-12-30 03:15",
-      "ts": "2026-12-30T11:15:09Z",
-      "loc": "South Korea",
-      "path": "/projects/self-rewriting",
-      "ref": "t.co",
-      "browser": "",
-      "system": "iOS 27.2",
-      "screen": "320px",
-      "first": true
     }
   ],
-  "_recent_total": 17415,
+  "_recent_total": 17416,
   "_recent_shown": 30
 }
