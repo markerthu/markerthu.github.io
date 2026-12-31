@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-31",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-31T08:18:22Z",
+  "_refreshed": "2026-12-31T09:18:19Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 3350,
+  "_total": 3351,
   "_days": 30,
   "_range": "Dec. 2nd - Dec. 31st",
   "locations": [
@@ -330,10 +330,10 @@
     {
       "code": "CN",
       "name": "China, other regions",
-      "count": 23,
+      "count": 24,
       "cx": 285.7,
       "cy": 46.7,
-      "r": 2.28
+      "r": 2.29
     },
     {
       "code": "CZ",
@@ -567,7 +567,7 @@
     {
       "code": "CN",
       "name": "China",
-      "count": 35
+      "count": 36
     },
     {
       "code": "AE",
@@ -1141,7 +1141,7 @@
     {
       "path": "/visitors",
       "title": "Visitors — Jiajun Fan",
-      "count": 81
+      "count": 82
     },
     {
       "path": "/year-archive",
@@ -1238,7 +1238,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 1013
+      "count": 1014
     },
     {
       "name": "www.jiajunfan.com",
@@ -1365,7 +1365,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 2997
+      "count": 2998
     },
     {
       "name": "Safari",
@@ -1397,7 +1397,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 979
+      "count": 980
     },
     {
       "name": "Android",
@@ -1534,21 +1534,32 @@
     },
     {
       "day": "2026-12-31",
-      "n": 1
+      "n": 2
     }
   ],
   "periods": {
-    "today": 1,
+    "today": 2,
     "yesterday": 65,
-    "d7": 400,
+    "d7": 401,
     "d7_prev": 948,
-    "d30": 3350,
+    "d30": 3351,
     "d30_prev": 6063,
-    "day_frac": 0.013,
+    "day_frac": 0.054,
     "yesterday_day": "2026-12-30"
   },
-  "_last_visit": "2026-12-31 00:00",
+  "_last_visit": "2026-12-31 00:59",
   "recent": [
+    {
+      "date": "2026-12-31 00:59",
+      "ts": "2026-12-31T08:59:32Z",
+      "loc": "China",
+      "path": "/visitors",
+      "ref": "",
+      "browser": "Chrome 148",
+      "system": "Windows 10",
+      "screen": "1800px",
+      "first": true
+    },
     {
       "date": "2026-12-31 00:00",
       "ts": "2026-12-31T08:00:24Z",
@@ -1867,19 +1878,8 @@
       "system": "macOS 10.15",
       "screen": "1728px",
       "first": true
-    },
-    {
-      "date": "2026-12-30 09:49",
-      "ts": "2026-12-30T17:49:35Z",
-      "loc": "New York, US",
-      "path": "/",
-      "ref": "scholar.google.com",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1470px",
-      "first": false
     }
   ],
-  "_recent_total": 17444,
+  "_recent_total": 17445,
   "_recent_shown": 30
 }
