@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-30",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-30T23:18:13Z",
+  "_refreshed": "2026-12-31T00:06:18Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 4312,
+  "_total": 4313,
   "_days": 30,
   "_range": "Dec. 1st - Dec. 30th",
   "locations": [
@@ -322,10 +322,10 @@
     {
       "code": "TW",
       "name": "Taiwan",
-      "count": 26,
+      "count": 27,
       "cx": 301.0,
       "cy": 60.3,
-      "r": 2.28
+      "r": 2.29
     },
     {
       "code": "CN",
@@ -597,7 +597,7 @@
     {
       "code": "TW",
       "name": "Taiwan",
-      "count": 26
+      "count": 27
     },
     {
       "code": "CZ",
@@ -1126,7 +1126,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 2036
+      "count": 2037
     },
     {
       "path": "/",
@@ -1273,7 +1273,7 @@
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 292
+      "count": 293
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
@@ -1395,7 +1395,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 123
+      "count": 124
     }
   ],
   "systems": [
@@ -1407,7 +1407,7 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1542
+      "count": 1543
     },
     {
       "name": "Windows",
@@ -1549,21 +1549,32 @@
     },
     {
       "day": "2026-12-30",
-      "n": 48
+      "n": 49
     }
   ],
   "periods": {
-    "today": 48,
+    "today": 49,
     "yesterday": 55,
-    "d7": 469,
+    "d7": 470,
     "d7_prev": 942,
-    "d30": 4312,
+    "d30": 4313,
     "d30_prev": 5099,
-    "day_frac": 0.637,
+    "day_frac": 0.671,
     "yesterday_day": "2026-12-29"
   },
-  "_last_visit": "2026-12-30 15:11",
+  "_last_visit": "2026-12-30 15:35",
   "recent": [
+    {
+      "date": "2026-12-30 15:35",
+      "ts": "2026-12-30T23:35:21Z",
+      "loc": "Taiwan",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "",
+      "system": "iOS 27.2",
+      "screen": "390px",
+      "first": true
+    },
     {
       "date": "2026-12-30 15:11",
       "ts": "2026-12-30T23:11:13Z",
@@ -1882,19 +1893,8 @@
       "system": "Windows 10",
       "screen": "2560px",
       "first": false
-    },
-    {
-      "date": "2026-12-30 05:52",
-      "ts": "2026-12-30T13:52:09Z",
-      "loc": "United States",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "2560px",
-      "first": true
     }
   ],
-  "_recent_total": 17421,
+  "_recent_total": 17422,
   "_recent_shown": 30
 }
