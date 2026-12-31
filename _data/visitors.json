@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-31",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2026-12-31T22:18:09Z",
+  "_refreshed": "2026-12-31T23:18:10Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 3377,
+  "_total": 3379,
   "_days": 30,
   "_range": "Dec. 2nd - Dec. 31st",
   "locations": [
@@ -18,7 +18,7 @@
     {
       "code": "US",
       "name": "California, US",
-      "count": 559,
+      "count": 560,
       "cx": 60.0,
       "cy": 46.9,
       "r": 4.16
@@ -145,18 +145,18 @@
     },
     {
       "code": "US",
+      "name": "Texas, US",
+      "count": 79,
+      "cx": 81.4,
+      "cy": 52.8,
+      "r": 2.69
+    },
+    {
+      "code": "US",
       "name": "New Jersey, US",
       "count": 78,
       "cx": 105.3,
       "cy": 43.8,
-      "r": 2.68
-    },
-    {
-      "code": "US",
-      "name": "Texas, US",
-      "count": 78,
-      "cx": 81.4,
-      "cy": 52.8,
       "r": 2.68
     },
     {
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 2636
+      "count": 2638
     },
     {
       "code": "IN",
@@ -942,7 +942,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "California",
-      "count": 559,
+      "count": 560,
       "located": true
     },
     {
@@ -983,14 +983,14 @@
     {
       "country": "US",
       "country_name": "United States",
-      "name": "New Jersey",
-      "count": 78,
+      "name": "Texas",
+      "count": 79,
       "located": true
     },
     {
       "country": "US",
       "country_name": "United States",
-      "name": "Texas",
+      "name": "New Jersey",
       "count": 78,
       "located": true
     },
@@ -1111,7 +1111,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 1413
+      "count": 1415
     },
     {
       "path": "/",
@@ -1258,7 +1258,7 @@
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 269
+      "count": 271
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
@@ -1375,7 +1375,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 120
+      "count": 122
     },
     {
       "name": "Firefox",
@@ -1392,7 +1392,7 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 1366
+      "count": 1368
     },
     {
       "name": "Windows",
@@ -1534,21 +1534,43 @@
     },
     {
       "day": "2026-12-31",
-      "n": 28
+      "n": 30
     }
   ],
   "periods": {
-    "today": 28,
+    "today": 30,
     "yesterday": 65,
-    "d7": 427,
+    "d7": 429,
     "d7_prev": 948,
-    "d30": 3377,
+    "d30": 3379,
     "d30_prev": 6063,
-    "day_frac": 0.596,
+    "day_frac": 0.637,
     "yesterday_day": "2026-12-30"
   },
-  "_last_visit": "2026-12-31 13:43",
+  "_last_visit": "2026-12-31 14:58",
   "recent": [
+    {
+      "date": "2026-12-31 14:58",
+      "ts": "2026-12-31T22:58:34Z",
+      "loc": "California, US",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "",
+      "system": "iOS 27.2",
+      "screen": "393px",
+      "first": true
+    },
+    {
+      "date": "2026-12-31 14:24",
+      "ts": "2026-12-31T22:24:55Z",
+      "loc": "Texas, US",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "",
+      "system": "iOS 26.6",
+      "screen": "393px",
+      "first": true
+    },
     {
       "date": "2026-12-31 13:43",
       "ts": "2026-12-31T21:43:05Z",
@@ -1856,30 +1878,8 @@
       "system": "macOS 10.15",
       "screen": "1512px",
       "first": true
-    },
-    {
-      "date": "2026-12-31 02:34",
-      "ts": "2026-12-31T10:34:51Z",
-      "loc": "California, US",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.3",
-      "screen": "393px",
-      "first": true
-    },
-    {
-      "date": "2026-12-31 02:16",
-      "ts": "2026-12-31T10:16:49Z",
-      "loc": "Brazil",
-      "path": "/projects/self-rewriting",
-      "ref": "com.linkedin.android",
-      "browser": "Chrome 159",
-      "system": "Android 10",
-      "screen": "388px",
-      "first": true
     }
   ],
-  "_recent_total": 17479,
+  "_recent_total": 17481,
   "_recent_shown": 30
 }
