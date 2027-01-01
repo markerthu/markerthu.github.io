@@ -1,9 +1,9 @@
 {
   "_updated": "2027-01-01",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2027-01-01T19:18:38Z",
+  "_refreshed": "2027-01-01T20:18:23Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 3132,
+  "_total": 3135,
   "_days": 30,
   "_range": "Dec. 3rd - Jan. 1st",
   "locations": [
@@ -26,10 +26,10 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 169,
+      "count": 170,
       "cx": 263.6,
       "cy": 60.0,
-      "r": 3.18
+      "r": 3.19
     },
     {
       "code": "SG",
@@ -80,19 +80,19 @@
       "r": 2.85
     },
     {
+      "code": "US",
+      "name": "Virginia, US",
+      "count": 90,
+      "cx": 101.3,
+      "cy": 46.3,
+      "r": 2.81
+    },
+    {
       "code": "GB",
       "name": "United Kingdom",
       "count": 89,
       "cx": 176.9,
       "cy": 30.1,
-      "r": 2.8
-    },
-    {
-      "code": "US",
-      "name": "Virginia, US",
-      "count": 88,
-      "cx": 101.3,
-      "cy": 46.3,
       "r": 2.8
     },
     {
@@ -492,12 +492,12 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 2076
+      "count": 2078
     },
     {
       "code": "IN",
       "name": "India",
-      "count": 169
+      "count": 170
     },
     {
       "code": "SG",
@@ -928,7 +928,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Virginia",
-      "count": 88,
+      "count": 90,
       "located": true
     },
     {
@@ -1081,7 +1081,7 @@
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 879
+      "count": 880
     },
     {
       "path": "/cv",
@@ -1134,19 +1134,19 @@
       "count": 28
     },
     {
+      "path": "/publication/2026-11-17-Self-Rewriting",
+      "title": "Language Models Can Rewrite Their Own Weights - Jiajun Fan",
+      "count": 25
+    },
+    {
       "path": "/publication/2025-04-14-alpha-Flow",
       "title": "α-Flow: A Unified Framework for Continuous-State Discrete Flow Matching Models | Jiajun Fan",
       "count": 24
     },
     {
-      "path": "/publication/2026-11-17-Self-Rewriting",
-      "title": "Language Models Can Rewrite Their Own Weights - Jiajun Fan",
-      "count": 24
-    },
-    {
       "path": "/projects/cesar",
       "title": "CESAR — Audio LLM Reasoning | ICLR 2026",
-      "count": 21
+      "count": 22
     },
     {
       "path": "/projects/proteinzero",
@@ -1208,7 +1208,7 @@
     {
       "name": "www.jiajunfan.com",
       "id": "www.jiajunfan.com",
-      "count": 551
+      "count": 552
     },
     {
       "name": "Google",
@@ -1233,7 +1233,7 @@
     {
       "name": "scholar.google.com",
       "id": "scholar.google.com",
-      "count": 77
+      "count": 78
     },
     {
       "name": "www.jiajunfan.com/projects",
@@ -1261,14 +1261,14 @@
       "count": 37
     },
     {
-      "name": "sentiers.media",
-      "id": "sentiers.media",
+      "name": "chatgpt.com",
+      "id": "chatgpt.com",
       "count": 35
     },
     {
-      "name": "chatgpt.com",
-      "id": "chatgpt.com",
-      "count": 34
+      "name": "sentiers.media",
+      "id": "sentiers.media",
+      "count": 35
     },
     {
       "name": "www.aocr.org",
@@ -1330,7 +1330,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 2362
+      "count": 2365
     },
     {
       "name": "Safari",
@@ -1352,7 +1352,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 1322
+      "count": 1324
     },
     {
       "name": "iOS",
@@ -1362,7 +1362,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 796
+      "count": 797
     },
     {
       "name": "Android",
@@ -1499,21 +1499,65 @@
     },
     {
       "day": "2027-01-01",
-      "n": 19
+      "n": 22
     }
   ],
   "periods": {
-    "today": 19,
+    "today": 22,
     "yesterday": 49,
-    "d7": 378,
+    "d7": 381,
     "d7_prev": 990,
-    "d30": 3132,
+    "d30": 3135,
     "d30_prev": 6306,
-    "day_frac": 0.471,
+    "day_frac": 0.512,
     "yesterday_day": "2026-12-31"
   },
-  "_last_visit": "2027-01-01 10:40",
+  "_last_visit": "2027-01-01 11:37",
   "recent": [
+    {
+      "date": "2027-01-01 11:37",
+      "ts": "2027-01-01T19:37:05Z",
+      "loc": "Virginia, US",
+      "path": "/",
+      "ref": "Google",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1920px",
+      "first": false
+    },
+    {
+      "date": "2027-01-01 11:36",
+      "ts": "2027-01-01T19:36:57Z",
+      "loc": "India",
+      "path": "/publication/2026-11-17-Self-Rewriting",
+      "ref": "chatgpt.com",
+      "browser": "Chrome 159",
+      "system": "Windows 10",
+      "screen": "1536px",
+      "first": true
+    },
+    {
+      "date": "2027-01-01 11:34",
+      "ts": "2027-01-01T19:34:42Z",
+      "loc": "Virginia, US",
+      "path": "/",
+      "ref": "scholar.google.com",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1920px",
+      "first": true
+    },
+    {
+      "date": "2027-01-01 11:34",
+      "ts": "2027-01-01T19:34:56Z",
+      "loc": "Virginia, US",
+      "path": "/projects/cesar",
+      "ref": "www.jiajunfan.com",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1920px",
+      "first": true
+    },
     {
       "date": "2027-01-01 10:40",
       "ts": "2027-01-01T18:40:20Z",
@@ -1799,52 +1843,8 @@
       "system": "iOS 27.2",
       "screen": "430px",
       "first": false
-    },
-    {
-      "date": "2026-12-31 22:55",
-      "ts": "2027-01-01T06:55:21Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": false
-    },
-    {
-      "date": "2026-12-31 22:55",
-      "ts": "2027-01-01T06:55:33Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": false
-    },
-    {
-      "date": "2026-12-31 22:46",
-      "ts": "2027-01-01T06:46:27Z",
-      "loc": "Illinois, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": true
-    },
-    {
-      "date": "2026-12-31 22:46",
-      "ts": "2027-01-01T06:46:31Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "www.jiajunfan.com/cv",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": true
     }
   ],
-  "_recent_total": 17530,
+  "_recent_total": 17534,
   "_recent_shown": 30
 }
