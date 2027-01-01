@@ -1,16 +1,16 @@
 {
   "_updated": "2027-01-01",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2027-01-01T14:18:36Z",
+  "_refreshed": "2027-01-01T15:18:10Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 3123,
+  "_total": 3125,
   "_days": 30,
   "_range": "Dec. 3rd - Jan. 1st",
   "locations": [
     {
       "code": "US",
       "name": "Illinois, US",
-      "count": 509,
+      "count": 510,
       "cx": 90.8,
       "cy": 44.6,
       "r": 4.2
@@ -37,12 +37,12 @@
       "count": 153,
       "cx": 283.8,
       "cy": 82.7,
-      "r": 3.12
+      "r": 3.11
     },
     {
       "code": "JP",
       "name": "Japan",
-      "count": 146,
+      "count": 147,
       "cx": 316.0,
       "cy": 48.3,
       "r": 3.09
@@ -125,7 +125,7 @@
       "count": 74,
       "cx": 88.9,
       "cy": 27.5,
-      "r": 2.72
+      "r": 2.71
     },
     {
       "code": "US",
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 2073
+      "count": 2074
     },
     {
       "code": "IN",
@@ -507,7 +507,7 @@
     {
       "code": "JP",
       "name": "Japan",
-      "count": 146
+      "count": 147
     },
     {
       "code": "KR",
@@ -900,7 +900,7 @@
       "country": "US",
       "country_name": "United States",
       "name": "Illinois",
-      "count": 509,
+      "count": 510,
       "located": true
     },
     {
@@ -1076,12 +1076,12 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 1224
+      "count": 1225
     },
     {
       "path": "/",
       "title": "Jiajun Fan",
-      "count": 877
+      "count": 878
     },
     {
       "path": "/cv",
@@ -1203,7 +1203,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 887
+      "count": 888
     },
     {
       "name": "www.jiajunfan.com",
@@ -1223,7 +1223,7 @@
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 267
+      "count": 268
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
@@ -1330,7 +1330,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 2358
+      "count": 2360
     },
     {
       "name": "Safari",
@@ -1352,7 +1352,7 @@
     {
       "name": "macOS",
       "id": "macOS",
-      "count": 1319
+      "count": 1321
     },
     {
       "name": "iOS",
@@ -1499,21 +1499,43 @@
     },
     {
       "day": "2027-01-01",
-      "n": 10
+      "n": 12
     }
   ],
   "periods": {
-    "today": 10,
+    "today": 12,
     "yesterday": 49,
-    "d7": 369,
+    "d7": 371,
     "d7_prev": 990,
-    "d30": 3123,
+    "d30": 3125,
     "d30_prev": 6306,
-    "day_frac": 0.263,
+    "day_frac": 0.304,
     "yesterday_day": "2026-12-31"
   },
-  "_last_visit": "2027-01-01 06:02",
+  "_last_visit": "2027-01-01 06:45",
   "recent": [
+    {
+      "date": "2027-01-01 06:45",
+      "ts": "2027-01-01T14:45:03Z",
+      "loc": "Japan",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1470px",
+      "first": true
+    },
+    {
+      "date": "2027-01-01 06:26",
+      "ts": "2027-01-01T14:26:58Z",
+      "loc": "Illinois, US",
+      "path": "/",
+      "ref": "",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
     {
       "date": "2027-01-01 06:02",
       "ts": "2027-01-01T14:02:31Z",
@@ -1821,30 +1843,8 @@
       "system": "iOS 27.2",
       "screen": "402px",
       "first": true
-    },
-    {
-      "date": "2026-12-31 19:42",
-      "ts": "2027-01-01T03:42:12Z",
-      "loc": "Washington, US",
-      "path": "/contact",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "402px",
-      "first": false
-    },
-    {
-      "date": "2026-12-31 19:42",
-      "ts": "2027-01-01T03:42:31Z",
-      "loc": "Washington, US",
-      "path": "/cv",
-      "ref": "www.jiajunfan.com/contact",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "402px",
-      "first": true
     }
   ],
-  "_recent_total": 17518,
+  "_recent_total": 17520,
   "_recent_shown": 30
 }
