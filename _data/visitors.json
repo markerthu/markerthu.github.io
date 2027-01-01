@@ -1,9 +1,9 @@
 {
   "_updated": "2027-01-01",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2027-01-01T17:18:37Z",
+  "_refreshed": "2027-01-01T18:18:22Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 3129,
+  "_total": 3131,
   "_days": 30,
   "_range": "Dec. 3rd - Jan. 1st",
   "locations": [
@@ -66,7 +66,7 @@
     {
       "code": "US",
       "name": "United States, other regions",
-      "count": 99,
+      "count": 100,
       "cx": 89.6,
       "cy": 45.7,
       "r": 2.86
@@ -80,19 +80,19 @@
       "r": 2.85
     },
     {
+      "code": "GB",
+      "name": "United Kingdom",
+      "count": 89,
+      "cx": 176.9,
+      "cy": 30.1,
+      "r": 2.8
+    },
+    {
       "code": "US",
       "name": "Virginia, US",
       "count": 88,
       "cx": 101.3,
       "cy": 46.3,
-      "r": 2.8
-    },
-    {
-      "code": "GB",
-      "name": "United Kingdom",
-      "count": 88,
-      "cx": 176.9,
-      "cy": 30.1,
       "r": 2.8
     },
     {
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 2074
+      "count": 2075
     },
     {
       "code": "IN",
@@ -517,7 +517,7 @@
     {
       "code": "GB",
       "name": "United Kingdom",
-      "count": 88
+      "count": 89
     },
     {
       "code": "DE",
@@ -1076,7 +1076,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 1225
+      "count": 1227
     },
     {
       "path": "/",
@@ -1203,7 +1203,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 888
+      "count": 889
     },
     {
       "name": "www.jiajunfan.com",
@@ -1223,7 +1223,7 @@
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 269
+      "count": 270
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
@@ -1330,7 +1330,7 @@
     {
       "name": "Chrome",
       "id": "Chrome",
-      "count": 2360
+      "count": 2361
     },
     {
       "name": "Safari",
@@ -1340,7 +1340,7 @@
     {
       "name": "(unknown)",
       "id": "",
-      "count": 113
+      "count": 114
     },
     {
       "name": "Firefox",
@@ -1357,12 +1357,12 @@
     {
       "name": "iOS",
       "id": "iOS",
-      "count": 994
+      "count": 995
     },
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 795
+      "count": 796
     },
     {
       "name": "Android",
@@ -1499,21 +1499,43 @@
     },
     {
       "day": "2027-01-01",
-      "n": 16
+      "n": 18
     }
   ],
   "periods": {
-    "today": 16,
+    "today": 18,
     "yesterday": 49,
-    "d7": 375,
+    "d7": 377,
     "d7_prev": 990,
-    "d30": 3129,
+    "d30": 3131,
     "d30_prev": 6306,
-    "day_frac": 0.388,
+    "day_frac": 0.429,
     "yesterday_day": "2026-12-31"
   },
-  "_last_visit": "2027-01-01 09:04",
+  "_last_visit": "2027-01-01 09:53",
   "recent": [
+    {
+      "date": "2027-01-01 09:53",
+      "ts": "2027-01-01T17:53:19Z",
+      "loc": "United States",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 83",
+      "system": "Windows 7",
+      "screen": "1024px",
+      "first": true
+    },
+    {
+      "date": "2027-01-01 09:23",
+      "ts": "2027-01-01T17:23:20Z",
+      "loc": "United Kingdom",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "",
+      "system": "iOS 27.2",
+      "screen": "402px",
+      "first": true
+    },
     {
       "date": "2027-01-01 09:04",
       "ts": "2027-01-01T17:04:28Z",
@@ -1821,30 +1843,8 @@
       "system": "iOS 27.2",
       "screen": "430px",
       "first": true
-    },
-    {
-      "date": "2026-12-31 22:05",
-      "ts": "2027-01-01T06:05:30Z",
-      "loc": "Illinois, US",
-      "path": "/visitors",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": true
-    },
-    {
-      "date": "2026-12-31 22:05",
-      "ts": "2027-01-01T06:05:35Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "Google",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": false
     }
   ],
-  "_recent_total": 17527,
+  "_recent_total": 17529,
   "_recent_shown": 30
 }
