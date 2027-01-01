@@ -1,9 +1,9 @@
 {
   "_updated": "2026-12-31",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2027-01-01T04:18:17Z",
+  "_refreshed": "2027-01-01T05:18:28Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 3389,
+  "_total": 3390,
   "_days": 30,
   "_range": "Dec. 2nd - Dec. 31st",
   "locations": [
@@ -1534,21 +1534,43 @@
     },
     {
       "day": "2026-12-31",
-      "n": 40
+      "n": 41
     }
   ],
   "periods": {
-    "today": 40,
+    "today": 41,
     "yesterday": 65,
-    "d7": 439,
+    "d7": 440,
     "d7_prev": 948,
-    "d30": 3389,
+    "d30": 3390,
     "d30_prev": 6063,
-    "day_frac": 0.846,
+    "day_frac": 0.887,
     "yesterday_day": "2026-12-30"
   },
-  "_last_visit": "2026-12-31 19:43",
+  "_last_visit": "2026-12-31 20:24",
   "recent": [
+    {
+      "date": "2026-12-31 20:24",
+      "ts": "2027-01-01T04:24:28Z",
+      "loc": "South Korea",
+      "path": "/projects/self-rewriting",
+      "ref": "com.linkedin.android",
+      "browser": "Chrome 159",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": true
+    },
+    {
+      "date": "2026-12-31 20:24",
+      "ts": "2027-01-01T04:24:47Z",
+      "loc": "South Korea",
+      "path": "/projects/self-rewriting",
+      "ref": "com.linkedin.android",
+      "browser": "Chrome 159",
+      "system": "Android 10",
+      "screen": "412px",
+      "first": false
+    },
     {
       "date": "2026-12-31 19:43",
       "ts": "2027-01-01T03:43:14Z",
@@ -1856,30 +1878,8 @@
       "system": "Windows 10",
       "screen": "1920px",
       "first": true
-    },
-    {
-      "date": "2026-12-31 07:34",
-      "ts": "2026-12-31T15:34:01Z",
-      "loc": "Canada",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Chrome 159",
-      "system": "Windows 10",
-      "screen": "1280px",
-      "first": true
-    },
-    {
-      "date": "2026-12-31 07:00",
-      "ts": "2026-12-31T15:00:05Z",
-      "loc": "Massachusetts, US",
-      "path": "/projects/self-rewriting",
-      "ref": "www.linkedin.com",
-      "browser": "Safari 11.0",
-      "system": "iOS 18.2",
-      "screen": "390px",
-      "first": true
     }
   ],
-  "_recent_total": 17493,
+  "_recent_total": 17495,
   "_recent_shown": 30
 }
