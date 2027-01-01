@@ -1,9 +1,9 @@
 {
   "_updated": "2027-01-01",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2027-01-01T22:18:12Z",
+  "_refreshed": "2027-01-01T23:18:16Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 3136,
+  "_total": 3137,
   "_days": 30,
   "_range": "Dec. 3rd - Jan. 1st",
   "locations": [
@@ -492,7 +492,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 2079
+      "count": 2080
     },
     {
       "code": "IN",
@@ -1076,7 +1076,7 @@
     {
       "path": "/projects/self-rewriting",
       "title": "Language Models Can Rewrite Their Own Weights | Jiajun Fan",
-      "count": 1228
+      "count": 1229
     },
     {
       "path": "/",
@@ -1223,7 +1223,7 @@
     {
       "name": "t.co",
       "id": "t.co",
-      "count": 271
+      "count": 272
     },
     {
       "name": "www.jiajunfan.com/projects/self-rewriting",
@@ -1345,7 +1345,7 @@
     {
       "name": "Firefox",
       "id": "Firefox",
-      "count": 69
+      "count": 70
     }
   ],
   "systems": [
@@ -1362,7 +1362,7 @@
     {
       "name": "Windows",
       "id": "Windows",
-      "count": 797
+      "count": 798
     },
     {
       "name": "Android",
@@ -1499,21 +1499,32 @@
     },
     {
       "day": "2027-01-01",
-      "n": 23
+      "n": 24
     }
   ],
   "periods": {
-    "today": 23,
+    "today": 24,
     "yesterday": 49,
-    "d7": 382,
+    "d7": 383,
     "d7_prev": 990,
-    "d30": 3136,
+    "d30": 3137,
     "d30_prev": 6306,
-    "day_frac": 0.596,
+    "day_frac": 0.637,
     "yesterday_day": "2026-12-31"
   },
-  "_last_visit": "2027-01-01 12:41",
+  "_last_visit": "2027-01-01 14:26",
   "recent": [
+    {
+      "date": "2027-01-01 14:26",
+      "ts": "2027-01-01T22:26:01Z",
+      "loc": "Rhode Island, US",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "Firefox 162",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
     {
       "date": "2027-01-01 12:41",
       "ts": "2027-01-01T20:41:07Z",
@@ -1832,19 +1843,8 @@
       "system": "iOS 27.2",
       "screen": "430px",
       "first": true
-    },
-    {
-      "date": "2026-12-31 22:55",
-      "ts": "2027-01-01T06:55:16Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "www.jiajunfan.com/cv",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": false
     }
   ],
-  "_recent_total": 17535,
+  "_recent_total": 17536,
   "_recent_shown": 30
 }
