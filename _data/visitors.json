@@ -1,9 +1,9 @@
 {
   "_updated": "2027-01-01",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2027-01-02T02:18:04Z",
+  "_refreshed": "2027-01-02T03:18:03Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 3137,
+  "_total": 3140,
   "_days": 30,
   "_range": "Dec. 3rd - Jan. 1st",
   "locations": [
@@ -1499,21 +1499,54 @@
     },
     {
       "day": "2027-01-01",
-      "n": 24
+      "n": 27
     }
   ],
   "periods": {
-    "today": 24,
+    "today": 27,
     "yesterday": 49,
-    "d7": 383,
+    "d7": 386,
     "d7_prev": 990,
-    "d30": 3137,
+    "d30": 3140,
     "d30_prev": 6306,
-    "day_frac": 0.762,
+    "day_frac": 0.803,
     "yesterday_day": "2026-12-31"
   },
-  "_last_visit": "2027-01-01 14:26",
+  "_last_visit": "2027-01-01 19:16",
   "recent": [
+    {
+      "date": "2027-01-01 19:16",
+      "ts": "2027-01-02T03:16:11Z",
+      "loc": "Singapore",
+      "path": "/",
+      "ref": "",
+      "browser": "Chrome 148",
+      "system": "Windows 10",
+      "screen": "1800px",
+      "first": true
+    },
+    {
+      "date": "2027-01-01 18:56",
+      "ts": "2027-01-02T02:56:32Z",
+      "loc": "Virginia, US",
+      "path": "/",
+      "ref": "",
+      "browser": "Chrome 148",
+      "system": "Android 12",
+      "screen": "1800px",
+      "first": true
+    },
+    {
+      "date": "2027-01-01 18:48",
+      "ts": "2027-01-02T02:48:24Z",
+      "loc": "California, US",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "Chrome 158",
+      "system": "macOS 10.15",
+      "screen": "1512px",
+      "first": true
+    },
     {
       "date": "2027-01-01 14:26",
       "ts": "2027-01-01T22:26:01Z",
@@ -1810,41 +1843,8 @@
       "system": "Linux",
       "screen": "1280px",
       "first": true
-    },
-    {
-      "date": "2027-01-01 00:17",
-      "ts": "2027-01-01T08:17:25Z",
-      "loc": "United States",
-      "path": "/projects/self-rewriting",
-      "ref": "bing.com",
-      "browser": "Chrome 117",
-      "system": "Windows 10",
-      "screen": "800px",
-      "first": true
-    },
-    {
-      "date": "2026-12-31 23:44",
-      "ts": "2027-01-01T07:44:42Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "t.co",
-      "browser": "Safari 26.6",
-      "system": "iOS 18.7",
-      "screen": "440px",
-      "first": true
-    },
-    {
-      "date": "2026-12-31 22:55",
-      "ts": "2027-01-01T06:55:07Z",
-      "loc": "Illinois, US",
-      "path": "/",
-      "ref": "www.jiajunfan.com/cv",
-      "browser": "Safari 11.0",
-      "system": "iOS 27.2",
-      "screen": "430px",
-      "first": true
     }
   ],
-  "_recent_total": 17536,
+  "_recent_total": 17539,
   "_recent_shown": 30
 }
