@@ -1,9 +1,9 @@
 {
   "_updated": "2027-01-01",
   "_timezone": "America/Los_Angeles",
-  "_refreshed": "2027-01-02T05:18:32Z",
+  "_refreshed": "2027-01-02T06:18:36Z",
   "_source": "GoatCounter API (https://jiajunfan.goatcounter.com)",
-  "_total": 3141,
+  "_total": 3143,
   "_days": 30,
   "_range": "Dec. 3rd - Jan. 1st",
   "locations": [
@@ -1499,21 +1499,43 @@
     },
     {
       "day": "2027-01-01",
-      "n": 28
+      "n": 30
     }
   ],
   "periods": {
-    "today": 28,
+    "today": 30,
     "yesterday": 49,
-    "d7": 387,
+    "d7": 389,
     "d7_prev": 990,
-    "d30": 3141,
+    "d30": 3143,
     "d30_prev": 6306,
-    "day_frac": 0.887,
+    "day_frac": 0.929,
     "yesterday_day": "2026-12-31"
   },
-  "_last_visit": "2027-01-01 19:47",
+  "_last_visit": "2027-01-01 22:16",
   "recent": [
+    {
+      "date": "2027-01-01 22:16",
+      "ts": "2027-01-02T06:16:24Z",
+      "loc": "California, US",
+      "path": "/projects/self-rewriting",
+      "ref": "t.co",
+      "browser": "Chrome 159",
+      "system": "macOS 10.15",
+      "screen": "1728px",
+      "first": true
+    },
+    {
+      "date": "2027-01-01 21:49",
+      "ts": "2027-01-02T05:49:31Z",
+      "loc": "California, US",
+      "path": "/projects/self-rewriting",
+      "ref": "",
+      "browser": "Chrome 152",
+      "system": "Windows 10",
+      "screen": "2560px",
+      "first": true
+    },
     {
       "date": "2027-01-01 19:47",
       "ts": "2027-01-02T03:47:03Z",
@@ -1821,30 +1843,8 @@
       "system": "macOS 10.15",
       "screen": "1440px",
       "first": true
-    },
-    {
-      "date": "2027-01-01 03:13",
-      "ts": "2027-01-01T11:13:24Z",
-      "loc": "California, US",
-      "path": "/projects/self-rewriting",
-      "ref": "",
-      "browser": "Chrome 159",
-      "system": "macOS 10.15",
-      "screen": "1512px",
-      "first": true
-    },
-    {
-      "date": "2027-01-01 03:00",
-      "ts": "2027-01-01T11:00:16Z",
-      "loc": "Illinois, US",
-      "path": "/publications",
-      "ref": "www.jiajunfan.com",
-      "browser": "Safari 26.5",
-      "system": "iOS 18.7",
-      "screen": "414px",
-      "first": true
     }
   ],
-  "_recent_total": 17540,
+  "_recent_total": 17542,
   "_recent_shown": 30
 }
